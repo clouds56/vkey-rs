@@ -4,6 +4,15 @@
 pub fn keysym_to_u32(value: &Keysym) -> u32 {
   #[allow(unused_parens)]
   const {
+    assert!((&{Keysym::XF86_Back            }).raw() == 0x1008FF26);
+    assert!((&{Keysym::XF86_Favorites       }).raw() == 0x1008FF30);
+    assert!((&{Keysym::XF86_Forward         }).raw() == 0x1008FF27);
+    assert!((&{Keysym::XF86_HomePage        }).raw() == 0x1008FF18);
+    assert!((&{Keysym::XF86_Refresh         }).raw() == 0x1008FF29);
+    assert!((&{Keysym::XF86_Search          }).raw() == 0x1008FF1B);
+    assert!((&{Keysym::XF86_Stop            }).raw() == 0x1008FF28);
+    assert!((&{Keysym::XF86_Mail            }).raw() == 0x1008FF19);
+    assert!((&{Keysym::XF86_AudioMedia      }).raw() == 0x1008FF32);
     assert!((&{Keysym::XF86_AudioMute       }).raw() == 0x1008FF12);
     assert!((&{Keysym::XF86_AudioPlay       }).raw() == 0x1008FF14);
     assert!((&{Keysym::XF86_AudioNext       }).raw() == 0x1008FF17);
@@ -11,6 +20,7 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::XF86_AudioStop       }).raw() == 0x1008FF15);
     assert!((&{Keysym::XF86_AudioLowerVolume}).raw() == 0x1008FF11);
     assert!((&{Keysym::XF86_AudioRaiseVolume}).raw() == 0x1008FF13);
+    assert!((&{Keysym::XF86_Sleep           }).raw() == 0x1008FF2F);
     assert!((&{Keysym::_0                   }).raw() == 0x30);
     assert!((&{Keysym::_1                   }).raw() == 0x31);
     assert!((&{Keysym::_2                   }).raw() == 0x32);
@@ -147,6 +157,8 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::Hangul_Hanja         }).raw() == 0xFF34);
     assert!((&{Keysym::Mode_switch          }).raw() == 0xFF7E);
     assert!((&{Keysym::Print                }).raw() == 0xFF61);
+    assert!((&{Keysym::XF86_Launch1         }).raw() == 0x1008FF41);
+    assert!((&{Keysym::XF86_Launch2         }).raw() == 0x1008FF42);
   }
   value.raw()
 }
@@ -159,6 +171,15 @@ impl crate::numeric::AsCode<Keysym> for crate::numeric::Coder {
   #[allow(unreachable_patterns)]
   fn from_code(code: Self::Code) -> Option<Keysym> {
     match code {
+      0x1008FF26 => Some(Keysym::XF86_Back            ),
+      0x1008FF30 => Some(Keysym::XF86_Favorites       ),
+      0x1008FF27 => Some(Keysym::XF86_Forward         ),
+      0x1008FF18 => Some(Keysym::XF86_HomePage        ),
+      0x1008FF29 => Some(Keysym::XF86_Refresh         ),
+      0x1008FF1B => Some(Keysym::XF86_Search          ),
+      0x1008FF28 => Some(Keysym::XF86_Stop            ),
+      0x1008FF19 => Some(Keysym::XF86_Mail            ),
+      0x1008FF32 => Some(Keysym::XF86_AudioMedia      ),
       0x1008FF12 => Some(Keysym::XF86_AudioMute       ),
       0x1008FF14 => Some(Keysym::XF86_AudioPlay       ),
       0x1008FF17 => Some(Keysym::XF86_AudioNext       ),
@@ -166,6 +187,7 @@ impl crate::numeric::AsCode<Keysym> for crate::numeric::Coder {
       0x1008FF15 => Some(Keysym::XF86_AudioStop       ),
       0x1008FF11 => Some(Keysym::XF86_AudioLowerVolume),
       0x1008FF13 => Some(Keysym::XF86_AudioRaiseVolume),
+      0x1008FF2F => Some(Keysym::XF86_Sleep           ),
       0x30 => Some(Keysym::_0                   ),
       0x31 => Some(Keysym::_1                   ),
       0x32 => Some(Keysym::_2                   ),
@@ -300,6 +322,8 @@ impl crate::numeric::AsCode<Keysym> for crate::numeric::Coder {
       0xFF21 => Some(Keysym::Kanji                ),
       0xFF34 => Some(Keysym::Hangul_Hanja         ),
       0xFF7E => Some(Keysym::Mode_switch          ),
+      0x1008FF41 => Some(Keysym::XF86_Launch1         ),
+      0x1008FF42 => Some(Keysym::XF86_Launch2         ),
       _ => None,
     }
   }

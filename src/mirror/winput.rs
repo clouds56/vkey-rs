@@ -666,8 +666,8 @@ impl Vk {
   /// use vkey::mirror::winput::Vk;
   ///
   /// // SAFETY: `0x0d` is a valid Virtual-Key Code.
-  /// let vk = unsafe { Vk::from_u8(0x0d) };
-  /// assert_eq!(vk, Some(Vk::Enter));
+  /// let vk = unsafe { Vk::from_u8_unchecked(0x0d) };
+  /// assert_eq!(vk, Vk::Enter);
   /// ```
   ///
   /// A safe way to use this function is to convert a Virtual-Key Code into a number.
