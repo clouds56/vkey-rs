@@ -1,9 +1,10 @@
 # %% import and const def
+import csv
 from dataclasses import dataclass
 from pathlib import Path
 import polars as pl
 
-from check_convert_csv import require_valid_table
+from check_convert_csv import NUMERIC_COLUMNS, require_valid_table
 
 workspace_dir = Path(__file__).parent.parent
 csv_filename = workspace_dir / 'src/convert/convert.csv'
@@ -45,33 +46,25 @@ def load_csv(filename: str):
   return df
 
 def save_csv(df: pl.DataFrame, filename: Path):
-  adj = 0
-  def get_col_name(col: str, length: int):
-    nonlocal adj
-    col_name = col_map.get(col, col)
-    padding = length - len(col_name) + adj
-    adj = min(0, padding)
-    if col.endswith('code') or col.endswith('_value'):
-      col_name = " " * (padding - 1) + col_name + " " * min(padding, 1)
-    else:
-      col_name = " " * min(padding, 1) + col_name + " " * (padding - 1)
-    return col_name
-  def pad_left_col(col: str, length: int):
-    if col.endswith('code') or col.endswith('_value'):
-      return pl.col(col).str.pad_start(length - 1 if length >= 10 else length - 2).str.pad_end(length)
-    return pl.col(col).str.pad_end(length - 1 if length >= 10 else length - 2).str.pad_start(length)
-  filename = str(filename) + ".new"
   df = df_fill_na(df)
-  max_col_lengths = df.select([
-    pl.col(col).str.len_chars().max().alias(col) for col in df.columns
-  ]).to_dicts()[0]
-  max_col_lengths = {
-    k: int((v + 1) * 1.1 + 2) if v > 10 else v + 4 for k, v in max_col_lengths.items()
-  }
+  lengths = df.select(pl.all().str.len_chars().max()).row(0)
+  headers = [col_map.get(column, column) for column in df.columns]
+  widths = []
+  for header, length in zip(headers, lengths, strict=True):
+    length = length or 0
+    padded = int((length + 1) * 1.1 + 2) if length > 10 else length + 4
+    widths.append(max(padded, len(header) + 2))
 
-  df.select([
-    pad_left_col(col, max_col_lengths[col]).alias(get_col_name(col, max_col_lengths[col])) for col in df.columns
-  ]+[pl.lit(None).alias(" ")]).write_csv(filename)
+  def format_row(row):
+    return [
+      f"{value:>{width - 1}} " if header in NUMERIC_COLUMNS else f" {value:<{width - 1}}"
+      for header, width, value in zip(headers, widths, row, strict=True)
+    ] + [""]
+
+  with filename.with_suffix(filename.suffix + ".new").open("w", encoding="utf-8", newline="") as output:
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(format_row(headers))
+    writer.writerows(format_row(row) for row in df.iter_rows())
 
 def parse_rs_blocking(code: str, blocking: tuple[str, str] | None = None) -> list[str]:
   result = []
