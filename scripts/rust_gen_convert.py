@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from pathlib import Path
 import polars as pl
 
+from check_convert_csv import require_valid_table
+
 workspace_dir = Path(__file__).parent.parent
 csv_filename = workspace_dir / 'src/convert/convert.csv'
 # https://github.com/enigo-rs/enigo/blob/v0.3.0/src/keycodes.rs
@@ -201,6 +203,7 @@ attr_map = {
 }
 
 # %% load csv
+require_valid_table(csv_filename)
 df = load_csv(csv_filename)
 save_csv(df, csv_filename)
 

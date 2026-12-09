@@ -9,7 +9,6 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::Alt_R                }).raw() == 0xFFEA);
     assert!((&{Keysym::Caps_Lock            }).raw() == 0xFFE5);
     assert!((&{Keysym::Control_L            }).raw() == 0xFFE3);
-    assert!((&{Keysym::Control_L            }).raw() == 0xFFE3);
     assert!((&{Keysym::Control_R            }).raw() == 0xFFE4);
     assert!((&{Keysym::Super_L              }).raw() == 0xFFEB);
     assert!((&{Keysym::Super_R              }).raw() == 0xFFEC);

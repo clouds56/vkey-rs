@@ -191,7 +191,6 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_JUNJA                          }).0 == 0x17);
     assert!((&{keys::VK_KANA                           }).0 == 0x15);
     assert!((&{keys::VK_KANJI                          }).0 == 0x19);
-    assert!((&{keys::VK_HANGEUL                        }).0 == 0x15);
     assert!((&{keys::VK_HANGUL                         }).0 == 0x15);
     assert!((&{keys::VK_HANJA                          }).0 == 0x19);
     assert!((&{keys::VK_MODECHANGE                     }).0 == 0x1F);
@@ -450,7 +449,6 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0x17 => Some(keys::VK_JUNJA                          ),
       0x15 => Some(keys::VK_KANA                           ),
       0x19 => Some(keys::VK_KANJI                          ),
-      0x15 => Some(keys::VK_HANGEUL                        ),
       0x15 => Some(keys::VK_HANGUL                         ),
       0x19 => Some(keys::VK_HANJA                          ),
       0x1F => Some(keys::VK_MODECHANGE                     ),
