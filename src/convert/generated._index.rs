@@ -75,7 +75,7 @@ mod generated_winput_to_enigodep {
   mod mirror_to_dep_1_1 {
     use crate::mirror::winput::Vk;
     use crate::deps::enigo_03::Key as Enigo;
-    include!("generated.Winput_to_EnigoDep.rs");
+    include!("generated.Winput_to_EnigoDep.enigo-0.3.0.rs");
   }
 
   #[cfg(all(mirror_winput_vk, dep_enigo_06))]
@@ -154,7 +154,7 @@ mod generated_enigodep_to_winput {
   mod dep_to_mirror_1_1 {
     use crate::deps::enigo_03::Key as Enigo;
     use crate::mirror::winput::Vk;
-    include!("generated.EnigoDep_to_Winput.rs");
+    include!("generated.EnigoDep_to_Winput.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_06, mirror_winput_vk))]
@@ -192,7 +192,7 @@ mod generated_enigodep_to_winvk {
   mod dep_to_mirror_1_1 {
     use crate::deps::enigo_03::Key as Enigo;
     use crate::mirror::windows::{self as keys, VIRTUAL_KEY};
-    include!("generated.EnigoDep_to_WinVk.rs");
+    include!("generated.EnigoDep_to_WinVk.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_06, mirror_windows_vk))]
@@ -205,14 +205,14 @@ mod generated_enigodep_to_winvk {
   mod dep_to_dep_1_1 {
     use crate::deps::enigo_03::Key as Enigo;
     use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};
-    include!("generated.EnigoDep_to_WinVk.rs");
+    include!("generated.EnigoDep_to_WinVk.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_03, dep_windows_0101))]
   mod dep_to_dep_1_2 {
     use crate::deps::enigo_03::Key as Enigo;
     use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};
-    include!("generated.EnigoDep_to_WinVk.rs");
+    include!("generated.EnigoDep_to_WinVk.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_06, dep_windows_061))]
@@ -244,7 +244,7 @@ mod generated_enigodep_to_keysym {
   mod dep_to_dep_1_1 {
     use crate::deps::enigo_03::Key as Enigo;
     use crate::deps::xkeysym::Keysym;
-    include!("generated.EnigoDep_to_Keysym.rs");
+    include!("generated.EnigoDep_to_Keysym.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_06, dep_xkeysym))]
@@ -279,7 +279,7 @@ mod generated_enigodep_to_cg {
     #[cfg(mirror_macos)]
     use crate::mirror::macos::KeyCode;
     use crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};
-    include!("generated.EnigoDep_to_CG.rs");
+    include!("generated.EnigoDep_to_CG.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_enigo_06, any(dep_macos, mirror_macos)))]
@@ -309,7 +309,7 @@ mod generated_keysym_to_enigodep {
   mod dep_to_dep_1_1 {
     use crate::deps::xkeysym::Keysym;
     use crate::deps::enigo_03::Key as Enigo;
-    include!("generated.Keysym_to_EnigoDep.rs");
+    include!("generated.Keysym_to_EnigoDep.enigo-0.3.0.rs");
   }
 
   #[cfg(all(dep_xkeysym, dep_enigo_06))]
@@ -344,7 +344,7 @@ mod generated_cg_to_enigodep {
     use crate::mirror::macos::KeyCode;
     use crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};
     use crate::deps::enigo_03::Key as Enigo;
-    include!("generated.CG_to_EnigoDep.rs");
+    include!("generated.CG_to_EnigoDep.enigo-0.3.0.rs");
   }
 
   #[cfg(all(any(dep_macos, mirror_macos), dep_enigo_06))]

@@ -4,7 +4,10 @@ use askama::Template;
 
 #[path = "table.rs"]
 mod table;
+#[path = "changelog.rs"]
+mod changelog;
 
+use changelog::{Backend, Binding, Changelog, Version};
 use table::{Cell, Line, Table};
 
 mod filters {
@@ -120,11 +123,17 @@ impl<'a> ConvertImplTemplate<'a> {
 pub struct ConvertImportEntry {
   pub gate: &'static str,
   pub import: &'static str,
+  pub binding: Option<Binding>,
 }
 
 impl ConvertImportEntry {
   pub fn new(gate: &'static str, import: &'static str) -> Self {
-    Self { gate, import }
+    Self { gate, import, binding: None }
+  }
+
+  pub fn versioned(mut self, backend: Backend, version: Version) -> Self {
+    self.binding = Some(Binding(backend, version));
+    self
   }
 }
 
@@ -138,15 +147,13 @@ impl ConvertImportEntry {
   mod {{from_source|lower}}_to_{{to_source|lower}}_{{i}}_{{j}} {
     {{f.import|indent(4)}}
     {{t.import|indent(4)}}
-    include!("{{filename}}");
+    include!("{{filenames[i - 1][j - 1]}}");
   }
 {% endfor -%}
 {% endfor -%}
 "#)]
 pub struct ConvertImport2Template {
-  pub filename: String,
-  pub from: &'static str,
-  pub to: &'static str,
+  pub filenames: Vec<Vec<String>>,
   pub from_source: &'static str,
   pub to_source: &'static str,
   pub from_imports: Vec<ConvertImportEntry>,
@@ -160,13 +167,12 @@ pub struct ConvertImport2Template {
   #[cfg({{f.gate}})]
   mod {{from_source|lower}}_{{i}} {
     {{f.import|indent(4)}}
-    include!("{{filename}}");
+    include!("{{filenames[i - 1]}}");
   }
 {% endfor -%}
 "#)]
 pub struct ConvertImport1Template {
-  pub filename: String,
-  pub from: &'static str,
+  pub filenames: Vec<String>,
   pub from_source: &'static str,
   pub from_imports: Vec<ConvertImportEntry>,
 }
@@ -294,24 +300,33 @@ impl KeyType {
   }
 
   pub fn import_dep(self) -> Vec<ConvertImportEntry> {
+    // Select the API guaranteed by each feature's minimum dependency version.
     match self {
       KeyType::HUT => vec![
-        ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
-        ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
-        ConvertImportEntry::new("dep_hut_06", "use crate::deps::hut_06::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
-        ConvertImportEntry::new("dep_hut_05", "use crate::deps::hut_05::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
+        ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
+          .versioned(Backend::Hut, Version(0, 4, 0)),
+        ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
+          .versioned(Backend::Hut, Version(0, 3, 0)),
+        ConvertImportEntry::new("dep_hut_06", "use crate::deps::hut_06::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
+          .versioned(Backend::Hut, Version(0, 6, 0)),
+        ConvertImportEntry::new("dep_hut_05", "use crate::deps::hut_05::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
+          .versioned(Backend::Hut, Version(0, 5, 0)),
       ],
       KeyType::Winput => vec![],
       KeyType::WinVk => vec![
-        ConvertImportEntry::new("dep_windows_061", "use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};"),
-        ConvertImportEntry::new("dep_windows_0101", "use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};"),
+        ConvertImportEntry::new("dep_windows_061", "use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};")
+          .versioned(Backend::Windows, Version(0, 61, 0)),
+        ConvertImportEntry::new("dep_windows_0101", "use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};")
+          .versioned(Backend::Windows, Version(0, 101, 0)),
       ],
       KeyType::WinScan => vec![
         ConvertImportEntry::new("dep_make1", "use crate::mirror::make1::Make1Code;"),
       ],
       KeyType::EnigoDep => vec![
-        ConvertImportEntry::new("dep_enigo_03", "use crate::deps::enigo_03::Key as Enigo;"),
-        ConvertImportEntry::new("dep_enigo_06", "use crate::deps::enigo_06::Key as Enigo;"),
+        ConvertImportEntry::new("dep_enigo_03", "use crate::deps::enigo_03::Key as Enigo;")
+          .versioned(Backend::Enigo, Version(0, 3, 0)),
+        ConvertImportEntry::new("dep_enigo_06", "use crate::deps::enigo_06::Key as Enigo;")
+          .versioned(Backend::Enigo, Version(0, 6, 1)),
       ],
       KeyType::Bevy => vec![
         ConvertImportEntry::new("dep_bevy", "use crate::deps::bevy::KeyCode as BevyKeyCode;"),
@@ -586,68 +601,42 @@ impl Gen {
       .build(map)
   }
 
-  pub fn build_imports1(self, filename: &str) -> String {
+  pub fn build_imports1(self, mut filename_for: impl FnMut([Option<Binding>; 2]) -> String) -> String {
     let from = self.0;
-    let content = vec![
-      ConvertImport1Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        from_source: "mirror",
-        from_imports: from.import_mirror(),
-      }.render().unwrap(),
-      ConvertImport1Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        from_source: "dep",
-        from_imports: from.import_dep(),
-      }.render().unwrap(),
-    ].into_iter().filter(|i| !i.trim().is_empty()).map(|i| i.trim_end().trim_start_matches('\n').to_string()).collect::<Vec<_>>().join("\n");
+    let content = [("mirror", from.import_mirror()), ("dep", from.import_dep())]
+      .into_iter()
+      .filter(|(_, imports)| !imports.is_empty())
+      .map(|(from_source, from_imports)| {
+        let filenames = from_imports.iter().map(|entry| filename_for([entry.binding, None])).collect();
+        ConvertImport1Template {
+          filenames, from_source, from_imports,
+        }.render().unwrap().trim_matches('\n').to_string()
+      }).collect::<Vec<_>>().join("\n");
     if content.trim().is_empty() {
       return String::new();
     }
     format!("#[allow(unused_imports)]\nmod generated_{} {{\n  {}\n}}\n\n", format!("{:?}", from).to_lowercase(), content.trim())
   }
 
-  pub fn build_imports2(self, filename: &str) -> String {
+  pub fn build_imports2(self, mut filename_for: impl FnMut([Option<Binding>; 2]) -> String) -> String {
     let (from, to) = (self.0, self.1);
-    let content = vec![
-      ConvertImport2Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        to: to.name(),
-        from_source: "mirror",
-        to_source: "mirror",
-        from_imports: from.import_mirror(),
-        to_imports: to.import_mirror(),
-      }.render().unwrap(),
-      ConvertImport2Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        to: to.name(),
-        from_source: "mirror",
-        to_source: "dep",
-        from_imports: from.import_mirror(),
-        to_imports: to.import_dep(),
-      }.render().unwrap(),
-      ConvertImport2Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        to: to.name(),
-        from_source: "dep",
-        to_source: "mirror",
-        from_imports: from.import_dep(),
-        to_imports: to.import_mirror(),
-      }.render().unwrap(),
-      ConvertImport2Template {
-        filename: filename.to_string(),
-        from: from.name(),
-        to: to.name(),
-        from_source: "dep",
-        to_source: "dep",
-        from_imports: from.import_dep(),
-        to_imports: to.import_dep(),
-      }.render().unwrap(),
-    ].into_iter().filter(|i| !i.trim().is_empty()).map(|i| i.trim_end().trim_start_matches('\n').to_string()).collect::<Vec<_>>().join("\n");
+    let mut sections = Vec::new();
+    let to_sources = [("mirror", to.import_mirror()), ("dep", to.import_dep())];
+    for (from_source, from_imports) in [("mirror", from.import_mirror()), ("dep", from.import_dep())] {
+      for (to_source, to_imports) in &to_sources {
+        if from_imports.is_empty() || to_imports.is_empty() {
+          continue;
+        }
+        let filenames = from_imports.iter().map(|from| {
+          to_imports.iter().map(|to| filename_for([from.binding, to.binding])).collect()
+        }).collect();
+        let section = ConvertImport2Template {
+          filenames, from_source, to_source, from_imports: from_imports.clone(), to_imports: to_imports.clone(),
+        }.render().unwrap();
+        sections.push(section.trim_matches('\n').to_string());
+      }
+    }
+    let content = sections.join("\n");
     if content.trim().is_empty() {
       return String::new();
     }
@@ -727,18 +716,50 @@ const INDEX_MOD_HEADER: &str = r#"
 
 "#;
 
+fn generate_files(
+  directory: &str,
+  stem: &str,
+  table: &Table<'_>,
+  changelog: &Changelog<'_>,
+  render: impl Fn(&Table<'_>) -> String,
+  imports: impl FnOnce(&mut dyn FnMut([Option<Binding>; 2]) -> String) -> String,
+) -> String {
+  let mut files = vec![(format!("{stem}.rs"), render(table))];
+  let index = imports(&mut |bindings| {
+    let Some((projected, changed)) = changelog.project(table, bindings.into_iter().flatten()) else {
+      return files[0].0.clone();
+    };
+    let body = render(&projected);
+    if let Some((filename, _)) = files.iter().find(|(_, existing)| *existing == body) {
+      return filename.clone();
+    }
+    let suffix = changed.iter().map(ToString::to_string).collect::<Vec<_>>().join(".");
+    let filename = format!("{stem}.{suffix}.rs");
+    files.push((filename.clone(), body));
+    filename
+  });
+  for (filename, body) in files {
+    save_file(format!("{directory}/{filename}"), body).unwrap_or_else(|error| panic!("{filename}: {error}"));
+  }
+  index
+}
+
 pub fn main() {
   if std::env::var("DOCS_RS").is_ok() {
     return;
   }
   let csv_path = "src/convert/convert.csv";
+  let changelog_path = "src/convert/changelog.csv";
   let output_path = "src/convert";
   let output_path2 = "src/numeric";
 
   println!("cargo:rerun-if-changed={csv_path}");
+  println!("cargo:rerun-if-changed={changelog_path}");
 
   let csv_content = std::fs::read_to_string(csv_path).expect("Failed to read convert.csv");
   let table = table::read(&csv_content).unwrap_or_else(|error| panic!("{error}"));
+  let changelog_content = std::fs::read_to_string(changelog_path).expect("Failed to read changelog.csv");
+  let changelog = Changelog::read(&changelog_content).unwrap_or_else(|error| panic!("{error}"));
 
   let mut index_mod = INDEX_MOD_HEADER.trim_start().to_string();
   for (from, to) in [
@@ -771,25 +792,21 @@ pub fn main() {
     (KeyType::Bevy, KeyType::Winit),
     (KeyType::Winit, KeyType::Bevy),
   ] {
-    let filename = format!("generated.{from:?}_to_{to:?}.rs");
-    let content = Gen(from, to).build_convert_impl(&table);
-    save_file(format!("{output_path}/{filename}"), content)
-      .expect("Failed to write generated.rs");
-
-    let imports_str = Gen(from, to).build_imports2(&filename);
-    index_mod.push_str(&imports_str);
+    let stem = format!("generated.{from:?}_to_{to:?}");
+    index_mod.push_str(&generate_files(output_path, &stem, &table, &changelog,
+      |table| Gen(from, to).build_convert_impl(table),
+      |filename_for| Gen(from, to).build_imports2(filename_for),
+    ));
   }
   save_file(format!("{output_path}/generated._index.rs"), index_mod).expect("failed to write index.rs");
 
   let mut index_mod = INDEX_MOD_HEADER.trim_start().to_string();
   for ty in [KeyType::HUT, KeyType::Winput, KeyType::WinVk, KeyType::WinScan, KeyType::Keysym, KeyType::CG] {
-    let filename = format!("generated.{ty:?}.rs");
-    let content = Gen(ty, ty).build_as_code(&table.lines);
-    save_file(format!("{output_path2}/{filename}"), content)
-      .expect("Failed to write generated.rs");
-
-    let imports_str = Gen(ty, ty).build_imports1(&filename);
-    index_mod.push_str(&imports_str);
+    let stem = format!("generated.{ty:?}");
+    index_mod.push_str(&generate_files(output_path2, &stem, &table, &changelog,
+      |table| Gen(ty, ty).build_as_code(&table.lines),
+      |filename_for| Gen(ty, ty).build_imports1(filename_for),
+    ));
   }
   save_file(format!("{output_path2}/generated._index.rs"), index_mod).expect("failed to write index.rs");
 }

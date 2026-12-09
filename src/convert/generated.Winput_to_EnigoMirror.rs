@@ -173,37 +173,22 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::F9               => Enigo::F9               ,
     #[cfg(any(for_windows, for_linux))]
     Vk::Numlock          => Enigo::Numlock          ,
-    #[cfg(for_windows)]
     Vk::Numpad0          => Enigo::Numpad0          ,
-    #[cfg(for_windows)]
     Vk::Numpad1          => Enigo::Numpad1          ,
-    #[cfg(for_windows)]
     Vk::Numpad2          => Enigo::Numpad2          ,
-    #[cfg(for_windows)]
     Vk::Numpad3          => Enigo::Numpad3          ,
-    #[cfg(for_windows)]
     Vk::Numpad4          => Enigo::Numpad4          ,
-    #[cfg(for_windows)]
     Vk::Numpad5          => Enigo::Numpad5          ,
-    #[cfg(for_windows)]
     Vk::Numpad6          => Enigo::Numpad6          ,
-    #[cfg(for_windows)]
     Vk::Numpad7          => Enigo::Numpad7          ,
-    #[cfg(for_windows)]
     Vk::Numpad8          => Enigo::Numpad8          ,
-    #[cfg(for_windows)]
     Vk::Numpad9          => Enigo::Numpad9          ,
-    #[cfg(for_windows)]
     Vk::Add              => Enigo::Add              ,
     #[cfg(for_windows)]
     Vk::Separator        => Enigo::Separator        ,
-    #[cfg(for_windows)]
     Vk::Decimal          => Enigo::Decimal          ,
-    #[cfg(for_windows)]
     Vk::Divide           => Enigo::Divide           ,
-    #[cfg(for_windows)]
     Vk::Multiply         => Enigo::Multiply         ,
-    #[cfg(for_windows)]
     Vk::Subtract         => Enigo::Subtract         ,
     #[cfg(for_windows)]
     Vk::Accept           => Enigo::Accept           ,

@@ -24,11 +24,13 @@ impl Cell<'_> {
   }
 }
 
+#[derive(Clone)]
 pub struct Line<'a> {
   pub key: &'a str,
   pub cells: [Cell<'a>; COLUMN_COUNT],
 }
 
+#[derive(Clone)]
 pub struct Table<'a> {
   pub lines: Vec<Line<'a>>,
   pub fallbacks: BTreeMap<&'a str, &'a str>,

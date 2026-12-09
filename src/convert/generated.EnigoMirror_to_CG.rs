@@ -162,39 +162,24 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::Function       => CGKeyCode( KeyCode::FUNCTION                   ),
     #[cfg(any(for_windows, for_linux))]
     Enigo::Numlock        => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadClear    ),
-    #[cfg(for_windows)]
     Enigo::Numpad0        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        ),
-    #[cfg(for_windows)]
     Enigo::Numpad1        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad1        ),
-    #[cfg(for_windows)]
     Enigo::Numpad2        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad2        ),
-    #[cfg(for_windows)]
     Enigo::Numpad3        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad3        ),
-    #[cfg(for_windows)]
     Enigo::Numpad4        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad4        ),
-    #[cfg(for_windows)]
     Enigo::Numpad5        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad5        ),
-    #[cfg(for_windows)]
     Enigo::Numpad6        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad6        ),
-    #[cfg(for_windows)]
     Enigo::Numpad7        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad7        ),
-    #[cfg(for_windows)]
     Enigo::Numpad8        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad8        ),
-    #[cfg(for_windows)]
     Enigo::Numpad9        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        ),
-    #[cfg(for_windows)]
     Enigo::Add            => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     ),
     #[cfg(for_windows)]
     Enigo::Separator      => CGKeyCode( CGKeyCode(0x5F).0                   ),
-    #[cfg(for_windows)]
     Enigo::Decimal        => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  ),
-    #[cfg(for_windows)]
     Enigo::Divide         => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   ),
     #[cfg(for_windows)]
     Enigo::OEMNECEqual    => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   ),
-    #[cfg(for_windows)]
     Enigo::Multiply       => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMultiply ),
-    #[cfg(for_windows)]
     Enigo::Subtract       => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMinus    ),
     Enigo::Help           => CGKeyCode( KeyCode::HELP                       ),
     Enigo::VolumeDown     => CGKeyCode( KeyCode::VOLUME_DOWN                ),

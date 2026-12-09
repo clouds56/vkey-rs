@@ -180,37 +180,22 @@ pub fn enigo_to_keysym(value: Enigo) -> Option<Keysym> {
     Enigo::Function           => Keysym::XF86_Fn               ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Numlock            => Keysym::Num_Lock              ,
-    #[cfg(for_windows)]
     Enigo::Numpad0            => Keysym::KP_0                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad1            => Keysym::KP_1                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad2            => Keysym::KP_2                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad3            => Keysym::KP_3                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad4            => Keysym::KP_4                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad5            => Keysym::KP_5                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad6            => Keysym::KP_6                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad7            => Keysym::KP_7                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad8            => Keysym::KP_8                  ,
-    #[cfg(for_windows)]
     Enigo::Numpad9            => Keysym::KP_9                  ,
-    #[cfg(for_windows)]
     Enigo::Add                => Keysym::KP_Add                ,
-    #[cfg(for_windows)]
     Enigo::Decimal            => Keysym::KP_Decimal            ,
-    #[cfg(for_windows)]
     Enigo::Divide             => Keysym::KP_Divide             ,
     #[cfg(for_windows)]
     Enigo::OEMNECEqual        => Keysym::KP_Equal              ,
-    #[cfg(for_windows)]
     Enigo::Multiply           => Keysym::KP_Multiply           ,
-    #[cfg(for_windows)]
     Enigo::Subtract           => Keysym::KP_Subtract           ,
     #[cfg(for_linux)]
     Enigo::Redo               => Keysym::Redo                  ,

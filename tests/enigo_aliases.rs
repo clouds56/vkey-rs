@@ -77,6 +77,12 @@ fn keypad_enter_uses_the_unsided_enigo_return() {
   assert_eq!(Key::Return.convert_key::<CGKeyCode>(), Some(CGKeyCode::new(KeyCode::RETURN)));
 }
 
+#[test]
+fn enigo_mirror_exposes_cross_platform_keypad_keys() {
+  assert_eq!(Keysym::KP_0.convert_key::<Key>(), Some(Key::Numpad0));
+  assert_eq!(Key::Divide.convert_key::<Keysym>(), Some(Keysym::KP_Divide));
+}
+
 #[cfg(feature = "target_windows")]
 #[test]
 #[allow(deprecated)]
@@ -106,6 +112,13 @@ fn enigo_versions_can_convert_in_the_same_build() {
 
   assert_eq!(old.convert_key::<Keysym>(), Some(Keysym::Return));
   assert_eq!(new.convert_key::<Keysym>(), Some(Keysym::Return));
+
+  assert_eq!(Keysym::KP_0.convert_key::<enigo_06::Key>(), Some(enigo_06::Key::Numpad0));
+  assert_eq!(enigo_06::Key::Divide.convert_key::<Keysym>(), Some(Keysym::KP_Divide));
+  #[cfg(target_os = "windows")]
+  assert_eq!(Keysym::KP_0.convert_key::<enigo_03::Key>(), Some(enigo_03::Key::Numpad0));
+  #[cfg(not(target_os = "windows"))]
+  assert_eq!(Keysym::KP_0.convert_key::<enigo_03::Key>(), None);
 }
 
 #[cfg(all(target_os = "macos", feature = "macos_024", feature = "macos_025"))]

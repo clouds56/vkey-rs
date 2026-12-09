@@ -52,3 +52,10 @@ fn native_scan_codes_round_trip() {
     assert_eq!(physical.convert_key::<BevyKeyCode>(), Some(key));
   }
 }
+
+#[test]
+fn winit_modifier_names_match_bevy() {
+  assert_eq!(BevyKeyCode::SuperLeft.convert_key::<KeyCode>(), Some(KeyCode::SuperLeft));
+  assert_eq!(BevyKeyCode::SuperRight.convert_key::<KeyCode>(), Some(KeyCode::SuperRight));
+  assert_eq!(BevyKeyCode::Meta.convert_key::<KeyCode>(), Some(KeyCode::Meta));
+}

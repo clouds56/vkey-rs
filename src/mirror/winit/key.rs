@@ -2,7 +2,7 @@
 #![cfg_attr(feature = "serde", allow(deprecated))] // https://github.com/serde-rs/serde/issues/2195
 
 /*
- * https://github.com/rust-windowing/winit/blob/cdbdd974fbf79b82b3fb1a4bc84ed717312a3bd2/src/keyboard.rs
+ * https://docs.rs/crate/winit/0.30.13/source/src/keyboard.rs
  *
  * Apache License
  *                           Version 2.0, January 2004
@@ -491,7 +491,8 @@ impl PartialEq<PhysicalKey> for NativeKeyCode {
 
 /// Code representing the location of a physical key
 ///
-/// This conforms to the UI Events Specification's [`KeyboardEvent.code`].
+/// Winit names the UI Events `MetaLeft` and `MetaRight` codes `SuperLeft` and `SuperRight`.
+/// Winit reports the UI Events `Super` code as unidentified.
 ///
 /// [`KeyboardEvent.code`]: https://w3c.github.io/uievents-code/#code-value-tables
 #[non_exhaustive]
@@ -624,7 +625,7 @@ pub enum KeyCode {
     /// <kbd>CapsLock</kbd> or <kbd>⇪</kbd>
     CapsLock,
     /// The application context menu key, which is typically found between the right
-    /// <kbd>Meta</kbd> key and the right <kbd>Control</kbd> key.
+    /// <kbd>Super</kbd> key and the right <kbd>Control</kbd> key.
     ContextMenu,
     /// <kbd>Control</kbd> or <kbd>⌃</kbd>
     ControlLeft,
@@ -633,9 +634,11 @@ pub enum KeyCode {
     /// <kbd>Enter</kbd> or <kbd>↵</kbd>. Labeled <kbd>Return</kbd> on Apple keyboards.
     Enter,
     /// The Windows, <kbd>⌘</kbd>, <kbd>Command</kbd>, or other OS symbol key.
-    MetaLeft,
+    #[cfg_attr(feature = "serde", serde(alias = "MetaLeft"))]
+    SuperLeft,
     /// The Windows, <kbd>⌘</kbd>, <kbd>Command</kbd>, or other OS symbol key.
-    MetaRight,
+    #[cfg_attr(feature = "serde", serde(alias = "MetaRight"))]
+    SuperRight,
     /// <kbd>Shift</kbd> or <kbd>⇧</kbd>
     ShiftLeft,
     /// <kbd>Shift</kbd> or <kbd>⇧</kbd>
@@ -817,11 +820,10 @@ pub enum KeyCode {
     AudioVolumeMute,
     AudioVolumeUp,
     WakeUp,
+    // Legacy modifier key. Also called "Super" in certain places.
+    #[cfg_attr(feature = "serde", serde(alias = "Super"))]
+    Meta,
     // Legacy modifier key.
-    #[deprecated = "marked as legacy in the spec, use Meta instead"]
-    Super,
-    // Legacy modifier key.
-    #[deprecated = "marked as legacy in the spec, use Meta instead"]
     Hyper,
     Turbo,
     Abort,
@@ -992,22 +994,23 @@ pub enum NamedKey {
     /// The Symbol modifier key (used on some virtual keyboards).
     Symbol,
     SymbolLock,
+    // Legacy modifier key. Also called "Super" in certain places.
+    Meta,
     // Legacy modifier key.
-    #[deprecated = "marked as legacy in the spec, use Meta instead"]
-    Super,
-    // Legacy modifier key.
-    #[deprecated = "marked as legacy in the spec, use Meta instead"]
     Hyper,
-    /// Used to enable "meta" modifier function for interpreting concurrent or subsequent keyboard
+    /// Used to enable "super" modifier function for interpreting concurrent or subsequent keyboard
     /// input. This key value is used for the "Windows Logo" key and the Apple `Command` or `⌘`
     /// key.
-    Meta,
+    /// The Web calls this the "Meta" key.
+    Super,
     /// The `Enter` or `↵` key. Used to activate current selection or accept current input. This
     /// key value is also used for the `Return` (Macintosh numpad) key. This key value is also
     /// used for the Android `KEYCODE_DPAD_CENTER`.
     Enter,
     /// The Horizontal Tabulation `Tab` key.
     Tab,
+    /// Used in text to insert a space between words. Usually located below the character keys.
+    Space,
     /// Navigate or traverse downward. (`KEYCODE_DPAD_DOWN`)
     ArrowDown,
     /// Navigate or traverse leftward. (`KEYCODE_DPAD_LEFT`)
@@ -1761,6 +1764,16 @@ impl Key<SmolStr> {
     }
 }
 
+#[allow(non_upper_case_globals)]
+impl KeyCode {
+    #[deprecated = "use SuperLeft instead"]
+    pub const MetaLeft: Self = Self::SuperLeft;
+    #[deprecated = "use SuperRight instead"]
+    pub const MetaRight: Self = Self::SuperRight;
+    #[deprecated = "use Meta instead"]
+    pub const Super: Self = Self::Meta;
+}
+
 impl NamedKey {
     /// Convert an action to its approximate textual equivalent.
     ///
@@ -1771,6 +1784,7 @@ impl NamedKey {
     /// use vkey::mirror::winit::NamedKey;
     ///
     /// assert_eq!(NamedKey::Enter.to_text(), Some("\r"));
+    /// assert_eq!(NamedKey::Space.to_text(), Some(" "));
     /// assert_eq!(NamedKey::F20.to_text(), None);
     /// # }
     /// ```
@@ -1779,6 +1793,7 @@ impl NamedKey {
             NamedKey::Enter => Some("\r"),
             NamedKey::Backspace => Some("\x08"),
             NamedKey::Tab => Some("\t"),
+            NamedKey::Space => Some(" "),
             NamedKey::Escape => Some("\x1b"),
             _ => None,
         }
@@ -1905,7 +1920,7 @@ bitflags! {
         const ALT = 0b100 << 6;
         /// This is the "windows" key on PC and "command" key on Mac.
         const META = 0b100 << 9;
-        #[deprecated = "use META instead"]
+        /// The Windows or Command key, called Super in Winit.
         const SUPER = Self::META.bits();
     }
 }
@@ -1926,9 +1941,14 @@ impl ModifiersState {
         self.intersects(Self::ALT)
     }
 
-    /// Returns `true` if the meta key is pressed.
+    /// Returns `true` if the super key is pressed.
+    pub fn super_key(&self) -> bool {
+        self.intersects(Self::SUPER)
+    }
+
+    /// Returns `true` if the super key is pressed.
     pub fn meta_key(&self) -> bool {
-        self.intersects(Self::META)
+        self.super_key()
     }
 }
 
@@ -1961,11 +1981,7 @@ bitflags! {
         const RCONTROL = 0b0000_1000;
         const LALT     = 0b0001_0000;
         const RALT     = 0b0010_0000;
-        const LMETA    = 0b0100_0000;
-        const RMETA    = 0b1000_0000;
-        #[deprecated = "use LMETA instead"]
-        const LSUPER   = Self::LMETA.bits();
-        #[deprecated = "use RMETA instead"]
-        const RSUPER   = Self::RMETA.bits();
+        const LSUPER   = 0b0100_0000;
+        const RSUPER   = 0b1000_0000;
     }
 }
