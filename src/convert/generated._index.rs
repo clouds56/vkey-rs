@@ -192,3 +192,21 @@ mod generated_enigodep_to_cg {
   }
 }
 
+mod generated_bevy_to_winit {
+  #[cfg(all(dep_bevy, mirror_winit))]
+  mod dep_to_mirror_1_1 {
+    use crate::deps::bevy::KeyCode as BevyKeyCode;
+    use crate::mirror::winit::KeyCode as WinitKeyCode;
+    include!("generated.Bevy_to_Winit.rs");
+  }
+}
+
+mod generated_winit_to_bevy {
+  #[cfg(all(mirror_winit, dep_bevy))]
+  mod mirror_to_dep_1_1 {
+    use crate::mirror::winit::KeyCode as WinitKeyCode;
+    use crate::deps::bevy::KeyCode as BevyKeyCode;
+    include!("generated.Winit_to_Bevy.rs");
+  }
+}
+

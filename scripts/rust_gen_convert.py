@@ -27,6 +27,8 @@ columns = [
   ("keysym_value","keysym_code"           , ""),
   ("cg",         "macos::KeyCode"         , "todo!(CG)"),
   ("cg_value",   "cgcode"                 , ""),
+  ("winit",      "winit::KeyCode"         , ""),
+  ("bevy",       "bevy_input::keyboard::KeyCode", ""),
 ]
 col_map = {col[0]: col[1] for col in columns}
 col_default = {col[0]: col[2] for col in columns}

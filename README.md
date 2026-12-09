@@ -26,7 +26,7 @@ Following conditions are considered as BUG:
 
 ## Bevy
 
-Enable the `bevy` feature to convert physical keyboard codes between Bevy 0.20 and the Winit types in `vkey::mirror::winit`. Use `PhysicalKey` to retain native scan codes for unidentified keys.
+Enable the `bevy` feature to convert physical keyboard codes between Bevy 0.20 and the Winit types in `vkey::mirror::winit`. Named keys use the mappings generated from `src/convert/convert.csv`. Use `PhysicalKey` to retain native scan codes for unidentified keys.
 
 ```rust
 use vkey::{ConvertExt, deps::bevy::KeyCode as BevyKeyCode, mirror::winit::PhysicalKey};
