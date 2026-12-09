@@ -13,7 +13,12 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCode::RIGHT_COMMAND              )}).0 == 0x36);
     assert!((&{CGKeyCode( KeyCode::SHIFT                      )}).0 == 0x38);
     assert!((&{CGKeyCode( KeyCode::RIGHT_SHIFT                )}).0 == 0x3C);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Grave          )}).0 == 0x32);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Backslash      )}).0 == 0x2A);
     assert!((&{CGKeyCode( KeyCode::DELETE                     )}).0 == 0x33);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_LeftBracket    )}).0 == 0x21);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_RightBracket   )}).0 == 0x1E);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Comma          )}).0 == 0x2B);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_0              )}).0 == 0x1D);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_1              )}).0 == 0x12);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_2              )}).0 == 0x13);
@@ -25,6 +30,8 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_8              )}).0 == 0x1C);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_9              )}).0 == 0x19);
     assert!((&{CGKeyCode( KeyCode::RETURN                     )}).0 == 0x24);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Equal          )}).0 == 0x18);
+    assert!((&{CGKeyCode( CGKeyCode(0x5E).0                   )}).0 == 0x5E);
     assert!((&{CGKeyCode( CGKeyCode(0x5D).0                   )}).0 == 0x5D);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_A              )}).0 == 0x00);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_B              )}).0 == 0x0B);
@@ -52,6 +59,11 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_X              )}).0 == 0x07);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Y              )}).0 == 0x10);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Z              )}).0 == 0x06);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Minus          )}).0 == 0x1B);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Period         )}).0 == 0x2F);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Quote          )}).0 == 0x27);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Semicolon      )}).0 == 0x29);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Slash          )}).0 == 0x2C);
     assert!((&{CGKeyCode( KeyCode::SPACE                      )}).0 == 0x31);
     assert!((&{CGKeyCode( KeyCode::TAB                        )}).0 == 0x30);
     assert!((&{CGKeyCode( KeyCode::DOWN_ARROW                 )}).0 == 0x7D);
@@ -85,6 +97,7 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCode::F8                         )}).0 == 0x64);
     assert!((&{CGKeyCode( KeyCode::F9                         )}).0 == 0x65);
     assert!((&{CGKeyCode( KeyCode::FUNCTION                   )}).0 == 0x3F);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadClear    )}).0 == 0x47);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        )}).0 == 0x52);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad1        )}).0 == 0x53);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad2        )}).0 == 0x54);
@@ -96,6 +109,7 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad8        )}).0 == 0x5B);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        )}).0 == 0x5C);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     )}).0 == 0x45);
+    assert!((&{CGKeyCode( CGKeyCode(0x5F).0                   )}).0 == 0x5F);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  )}).0 == 0x41);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   )}).0 == 0x4B);
     assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEnter    )}).0 == 0x4C);
@@ -129,7 +143,12 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x36 => Some(CGKeyCode( KeyCode::RIGHT_COMMAND              )),
       0x38 => Some(CGKeyCode( KeyCode::SHIFT                      )),
       0x3C => Some(CGKeyCode( KeyCode::RIGHT_SHIFT                )),
+      0x32 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Grave          )),
+      0x2A => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Backslash      )),
       0x33 => Some(CGKeyCode( KeyCode::DELETE                     )),
+      0x21 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_LeftBracket    )),
+      0x1E => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_RightBracket   )),
+      0x2B => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Comma          )),
       0x1D => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_0              )),
       0x12 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_1              )),
       0x13 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_2              )),
@@ -141,6 +160,8 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x1C => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_8              )),
       0x19 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_9              )),
       0x24 => Some(CGKeyCode( KeyCode::RETURN                     )),
+      0x18 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Equal          )),
+      0x5E => Some(CGKeyCode( CGKeyCode(0x5E).0                   )),
       0x5D => Some(CGKeyCode( CGKeyCode(0x5D).0                   )),
       0x00 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_A              )),
       0x0B => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_B              )),
@@ -168,6 +189,11 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x07 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_X              )),
       0x10 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Y              )),
       0x06 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Z              )),
+      0x1B => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Minus          )),
+      0x2F => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Period         )),
+      0x27 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Quote          )),
+      0x29 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Semicolon      )),
+      0x2C => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Slash          )),
       0x31 => Some(CGKeyCode( KeyCode::SPACE                      )),
       0x30 => Some(CGKeyCode( KeyCode::TAB                        )),
       0x7D => Some(CGKeyCode( KeyCode::DOWN_ARROW                 )),
@@ -201,6 +227,7 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x64 => Some(CGKeyCode( KeyCode::F8                         )),
       0x65 => Some(CGKeyCode( KeyCode::F9                         )),
       0x3F => Some(CGKeyCode( KeyCode::FUNCTION                   )),
+      0x47 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadClear    )),
       0x52 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        )),
       0x53 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad1        )),
       0x54 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad2        )),
@@ -212,6 +239,7 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x5B => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad8        )),
       0x5C => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        )),
       0x45 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     )),
+      0x5F => Some(CGKeyCode( CGKeyCode(0x5F).0                   )),
       0x41 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  )),
       0x4B => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   )),
       0x4C => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEnter    )),

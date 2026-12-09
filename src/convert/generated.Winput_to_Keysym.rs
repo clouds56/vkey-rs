@@ -108,6 +108,7 @@ pub fn vk_to_keysym(value: Vk) -> Option<Keysym> {
     Vk::Multiply         => Keysym::KP_Multiply          ,
     Vk::Subtract         => Keysym::KP_Subtract          ,
     Vk::Clear            => Keysym::Clear                ,
+    Vk::Apps             => Keysym::Menu                 ,
     Vk::Help             => Keysym::Help                 ,
     Vk::Execute          => Keysym::Execute              ,
     Vk::Print            => Keysym::Print                ,
@@ -134,8 +135,11 @@ pub fn vk_to_keysym(value: Vk) -> Option<Keysym> {
     Vk::Pause            => Keysym::Pause                ,
     Vk::PrintScreen      => Keysym::Print                ,
     Vk::Sleep            => Keysym::XF86_Sleep           ,
+    Vk::Convert          => Keysym::Henkan               ,
+    Vk::Kana             => Keysym::Hiragana_Katakana    ,
     Vk::Kanji            => Keysym::Kanji                ,
     Vk::ModeChange       => Keysym::Mode_switch          ,
+    Vk::NonConvert       => Keysym::Muhenkan             ,
     _ => return None,
   };
   Some(result)

@@ -24,6 +24,12 @@ fn keypad_backspace_falls_back_to_the_windows_backspace_key() {
 }
 
 #[test]
+fn keypad_clear_falls_back_to_the_windows_clear_key() {
+  assert_eq!(KeyboardKeypad::KeypadClear.usage().convert_key::<Vk>(), Some(Vk::Clear));
+  assert_eq!(Vk::Clear.convert_key::<Usage>(), Some(KeyboardKeypad::KeyboardClear.usage()));
+}
+
+#[test]
 fn control_and_shift_use_left_for_unsided_codes() {
   for (generic, left, right, left_usage, right_usage) in [
     (

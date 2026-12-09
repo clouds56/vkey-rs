@@ -156,6 +156,7 @@ pub fn usage_to_vk(value: Usage) -> Option<Vk> {
     k if k == KeyboardKeypad::KeyboardLANG2                      .usage() => Vk::Kanji           ,
     k if k == KeyboardKeypad::KeyboardInternational5             .usage() => Vk::NonConvert      ,
     k if k == KeyboardKeypad::KeypadBackspace                    .usage() => Vk::Backspace       ,
+    k if k == KeyboardKeypad::KeypadClear                        .usage() => Vk::Clear           ,
     _ => return None,
   };
   Some(result)

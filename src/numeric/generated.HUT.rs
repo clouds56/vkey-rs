@@ -166,7 +166,9 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0xC00E2 => Some(Consumer::Mute                                     .usage()),
       0xC00E9 => Some(Consumer::VolumeIncrement                          .usage()),
       0xC00B8 => Some(Consumer::Eject                                    .usage()),
+      0xC00B3 => Some(Consumer::FastForward                              .usage()),
       0xC00CD => Some(Consumer::PlayPause                                .usage()),
+      0xC00B4 => Some(Consumer::Rewind                                   .usage()),
       0xC0183 => Some(Consumer::ALConsumerControlConfiguration           .usage()),
       0xC00B7 => Some(Consumer::Stop                                     .usage()),
       0xC00B5 => Some(Consumer::ScanNextTrack                            .usage()),
@@ -179,6 +181,11 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0xC0221 => Some(Consumer::ACSearch                                 .usage()),
       0xC0226 => Some(Consumer::ACStop                                   .usage()),
       0x7009B => Some(KeyboardKeypad::KeyboardCancel                     .usage()),
+      0xC0070 => Some(Consumer::DisplayBrightnessDecrement               .usage()),
+      0xC006F => Some(Consumer::DisplayBrightnessIncrement               .usage()),
+      0xC007A => Some(Consumer::KeyboardBrightnessDecrement              .usage()),
+      0xC007C => Some(Consumer::KeyboardBacklightOOC                     .usage()),
+      0xC0079 => Some(Consumer::KeyboardBrightnessIncrement              .usage()),
       0xC0194 => Some(Consumer::ALLocalMachineBrowser                    .usage()),
       0xC0192 => Some(Consumer::ALCalculator                             .usage()),
       0xC018A => Some(Consumer::ALEmailReader                            .usage()),
@@ -356,7 +363,9 @@ fn test_code() {
   assert!((&{Consumer::Mute                                     .usage()}).usage_value() == 0xC00E2);
   assert!((&{Consumer::VolumeIncrement                          .usage()}).usage_value() == 0xC00E9);
   assert!((&{Consumer::Eject                                    .usage()}).usage_value() == 0xC00B8);
+  assert!((&{Consumer::FastForward                              .usage()}).usage_value() == 0xC00B3);
   assert!((&{Consumer::PlayPause                                .usage()}).usage_value() == 0xC00CD);
+  assert!((&{Consumer::Rewind                                   .usage()}).usage_value() == 0xC00B4);
   assert!((&{Consumer::ALConsumerControlConfiguration           .usage()}).usage_value() == 0xC0183);
   assert!((&{Consumer::Stop                                     .usage()}).usage_value() == 0xC00B7);
   assert!((&{Consumer::ScanNextTrack                            .usage()}).usage_value() == 0xC00B5);
@@ -369,6 +378,11 @@ fn test_code() {
   assert!((&{Consumer::ACSearch                                 .usage()}).usage_value() == 0xC0221);
   assert!((&{Consumer::ACStop                                   .usage()}).usage_value() == 0xC0226);
   assert!((&{KeyboardKeypad::KeyboardCancel                     .usage()}).usage_value() == 0x7009B);
+  assert!((&{Consumer::DisplayBrightnessDecrement               .usage()}).usage_value() == 0xC0070);
+  assert!((&{Consumer::DisplayBrightnessIncrement               .usage()}).usage_value() == 0xC006F);
+  assert!((&{Consumer::KeyboardBrightnessDecrement              .usage()}).usage_value() == 0xC007A);
+  assert!((&{Consumer::KeyboardBacklightOOC                     .usage()}).usage_value() == 0xC007C);
+  assert!((&{Consumer::KeyboardBrightnessIncrement              .usage()}).usage_value() == 0xC0079);
   assert!((&{Consumer::ALLocalMachineBrowser                    .usage()}).usage_value() == 0xC0194);
   assert!((&{Consumer::ALCalculator                             .usage()}).usage_value() == 0xC0192);
   assert!((&{Consumer::ALEmailReader                            .usage()}).usage_value() == 0xC018A);
