@@ -2,8 +2,9 @@
 
 use vkey::{
   ConvertExt,
-  deps::hut::{AsUsage, Consumer, KeyboardKeypad, Usage},
+  deps::hut::{AsUsage, Consumer, GenericDesktop, KeyboardKeypad, Usage},
   mirror::winput::Vk,
+  numeric::AsCodeExt,
 };
 
 #[test]
@@ -27,6 +28,32 @@ fn keypad_backspace_falls_back_to_the_windows_backspace_key() {
 fn keypad_clear_falls_back_to_the_windows_clear_key() {
   assert_eq!(KeyboardKeypad::KeypadClear.usage().convert_key::<Vk>(), Some(Vk::Clear));
   assert_eq!(Vk::Clear.convert_key::<Usage>(), Some(KeyboardKeypad::KeyboardClear.usage()));
+}
+
+#[test]
+fn keyboard_editing_and_attention_usages_map_to_windows_keys() {
+  for (usage, key) in [
+    (KeyboardKeypad::KeyboardCrSelProps, Vk::CrSel),
+    (KeyboardKeypad::KeyboardExSel, Vk::ExSel),
+    (KeyboardKeypad::KeyboardSysReqAttention, Vk::Attn),
+  ] {
+    assert_eq!(usage.usage().convert_key::<Vk>(), Some(key));
+    assert_eq!(key.convert_key::<Usage>(), Some(usage.usage()));
+  }
+}
+
+#[test]
+fn generic_desktop_controls_round_trip_from_their_default_codes() {
+  for (usage, code) in [
+    (GenericDesktop::DpadUp, 0x10090),
+    (GenericDesktop::DpadDown, 0x10091),
+    (GenericDesktop::DpadRight, 0x10092),
+    (GenericDesktop::DpadLeft, 0x10093),
+    (GenericDesktop::SystemMicrophoneMute, 0x100A9),
+  ] {
+    assert_eq!(Usage::from_code(code), Some(usage.usage()));
+    assert_eq!(usage.usage().as_code(), code);
+  }
 }
 
 #[test]

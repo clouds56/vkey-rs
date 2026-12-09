@@ -211,11 +211,15 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::Clear            => Enigo::Clear            ,
     #[cfg(target_os = "windows")]
     Vk::Apps             => Enigo::Apps             ,
+    #[cfg(target_os = "windows")]
+    Vk::ExSel            => Enigo::Exsel            ,
     Vk::Help             => Enigo::Help             ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Vk::Execute          => Enigo::Execute          ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Vk::Print            => Enigo::Print            ,
+    #[cfg(target_os = "windows")]
+    Vk::CrSel            => Enigo::Crsel            ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Vk::Select           => Enigo::Select           ,
     Vk::VolumeDown       => Enigo::VolumeDown       ,
@@ -257,6 +261,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     #[cfg(target_os = "windows")]
     Vk::Sleep            => Enigo::Sleep            ,
     #[cfg(target_os = "windows")]
+    Vk::Attn             => Enigo::Attn             ,
+    #[cfg(target_os = "windows")]
     Vk::Convert          => Enigo::Convert          ,
     #[cfg(target_os = "windows")]
     Vk::Final            => Enigo::Final            ,
@@ -284,6 +290,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::Scroll           => Enigo::ScrollLock       ,
     #[cfg(all(target_os = "windows", not(any(any(target_os = "windows", target_os = "linux")))))]
     Vk::PrintScreen      => Enigo::Snapshot         ,
+    #[cfg(all(target_os = "linux", not(any(target_os = "windows"))))]
+    Vk::Attn             => Enigo::SysReq           ,
     #[cfg(all(target_os = "linux", not(any(any(target_os = "windows", target_os = "linux")))))]
     Vk::ModeChange       => Enigo::ScriptSwitch     ,
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]

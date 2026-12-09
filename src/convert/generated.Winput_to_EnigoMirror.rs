@@ -211,11 +211,15 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::Clear            => Enigo::Clear            ,
     #[cfg(for_windows)]
     Vk::Apps             => Enigo::Apps             ,
+    #[cfg(for_windows)]
+    Vk::ExSel            => Enigo::Exsel            ,
     Vk::Help             => Enigo::Help             ,
     #[cfg(any(for_windows, for_linux))]
     Vk::Execute          => Enigo::Execute          ,
     #[cfg(any(for_windows, for_linux))]
     Vk::Print            => Enigo::Print            ,
+    #[cfg(for_windows)]
+    Vk::CrSel            => Enigo::Crsel            ,
     #[cfg(any(for_windows, for_linux))]
     Vk::Select           => Enigo::Select           ,
     Vk::VolumeDown       => Enigo::VolumeDown       ,
@@ -257,6 +261,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     #[cfg(for_windows)]
     Vk::Sleep            => Enigo::Sleep            ,
     #[cfg(for_windows)]
+    Vk::Attn             => Enigo::Attn             ,
+    #[cfg(for_windows)]
     Vk::Convert          => Enigo::Convert          ,
     #[cfg(for_windows)]
     Vk::Final            => Enigo::Final            ,
@@ -284,6 +290,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::Scroll           => Enigo::ScrollLock       ,
     #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
     Vk::PrintScreen      => Enigo::Snapshot         ,
+    #[cfg(all(for_linux, not(any(for_windows))))]
+    Vk::Attn             => Enigo::SysReq           ,
     #[cfg(all(for_linux, not(any(any(for_windows, for_linux)))))]
     Vk::ModeChange       => Enigo::ScriptSwitch     ,
     #[cfg(not(any(for_windows, for_macos)))]

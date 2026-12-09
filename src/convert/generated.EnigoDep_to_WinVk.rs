@@ -245,14 +245,14 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     #[cfg(target_os = "windows")]
     Enigo::Apps                         => keys::VK_APPS                           ,
     #[cfg(target_os = "windows")]
-    Enigo::Crsel                        => keys::VK_CRSEL                          ,
-    #[cfg(target_os = "windows")]
     Enigo::Exsel                        => keys::VK_EXSEL                          ,
     Enigo::Help                         => keys::VK_HELP                           ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Execute                      => keys::VK_EXECUTE                        ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Print                        => keys::VK_PRINT                          ,
+    #[cfg(target_os = "windows")]
+    Enigo::Crsel                        => keys::VK_CRSEL                          ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Select                       => keys::VK_SELECT                         ,
     #[cfg(target_os = "windows")]
@@ -299,6 +299,10 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::Snapshot                     => keys::VK_SNAPSHOT                       ,
     #[cfg(target_os = "windows")]
     Enigo::Sleep                        => keys::VK_SLEEP                          ,
+    #[cfg(target_os = "linux")]
+    Enigo::SysReq                       => keys::VK_ATTN                           ,
+    #[cfg(target_os = "windows")]
+    Enigo::Attn                         => keys::VK_ATTN                           ,
     #[cfg(target_os = "windows")]
     Enigo::Convert                      => keys::VK_CONVERT                        ,
     #[cfg(target_os = "windows")]
@@ -447,8 +451,6 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::OEMReset                     => keys::VK_OEM_RESET                      ,
     #[cfg(target_os = "windows")]
     Enigo::OEMWsctrl                    => keys::VK_OEM_WSCTRL                     ,
-    #[cfg(target_os = "windows")]
-    Enigo::Attn                         => keys::VK_ATTN                           ,
     #[cfg(target_os = "windows")]
     Enigo::Ereof                        => keys::VK_EREOF                          ,
     #[cfg(target_os = "windows")]

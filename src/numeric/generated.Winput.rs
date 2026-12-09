@@ -129,9 +129,11 @@ pub fn vk_to_u8(value: &Vk) -> u8 {
     assert!(*(&{Vk::Accept          }) as u8 == 0x1E);
     assert!(*(&{Vk::Clear           }) as u8 == 0x0C);
     assert!(*(&{Vk::Apps            }) as u8 == 0x5D);
+    assert!(*(&{Vk::ExSel           }) as u8 == 0xF8);
     assert!(*(&{Vk::Help            }) as u8 == 0x2F);
     assert!(*(&{Vk::Execute         }) as u8 == 0x2B);
     assert!(*(&{Vk::Print           }) as u8 == 0x2A);
+    assert!(*(&{Vk::CrSel           }) as u8 == 0xF7);
     assert!(*(&{Vk::Select          }) as u8 == 0x29);
     assert!(*(&{Vk::VolumeDown      }) as u8 == 0xAE);
     assert!(*(&{Vk::VolumeMute      }) as u8 == 0xAD);
@@ -155,6 +157,7 @@ pub fn vk_to_u8(value: &Vk) -> u8 {
     assert!(*(&{Vk::Pause           }) as u8 == 0x13);
     assert!(*(&{Vk::PrintScreen     }) as u8 == 0x2C);
     assert!(*(&{Vk::Sleep           }) as u8 == 0x5F);
+    assert!(*(&{Vk::Attn            }) as u8 == 0xF6);
     assert!(*(&{Vk::Convert         }) as u8 == 0x1C);
     assert!(*(&{Vk::Final           }) as u8 == 0x18);
     assert!(*(&{Vk::ImeOff          }) as u8 == 0x1A);
@@ -301,9 +304,11 @@ impl crate::numeric::AsCode<Vk> for crate::numeric::Coder {
       0x1E => Some(Vk::Accept          ),
       0x0C => Some(Vk::Clear           ),
       0x5D => Some(Vk::Apps            ),
+      0xF8 => Some(Vk::ExSel           ),
       0x2F => Some(Vk::Help            ),
       0x2B => Some(Vk::Execute         ),
       0x2A => Some(Vk::Print           ),
+      0xF7 => Some(Vk::CrSel           ),
       0x29 => Some(Vk::Select          ),
       0xAE => Some(Vk::VolumeDown      ),
       0xAD => Some(Vk::VolumeMute      ),
@@ -327,6 +332,7 @@ impl crate::numeric::AsCode<Vk> for crate::numeric::Coder {
       0x13 => Some(Vk::Pause           ),
       0x2C => Some(Vk::PrintScreen     ),
       0x5F => Some(Vk::Sleep           ),
+      0xF6 => Some(Vk::Attn            ),
       0x1C => Some(Vk::Convert         ),
       0x18 => Some(Vk::Final           ),
       0x1A => Some(Vk::ImeOff          ),

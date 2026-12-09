@@ -295,6 +295,8 @@ pub fn keysym_to_enigo(value: Keysym) -> Option<Enigo> {
     Keysym::Scroll_Lock            => Enigo::Scroll            ,
     #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
     Keysym::Print                  => Enigo::Snapshot          ,
+    #[cfg(all(for_windows, not(any(for_linux))))]
+    Keysym::Sys_Req                => Enigo::Attn              ,
     #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
     Keysym::Hangul                 => Enigo::Hangeul           ,
     #[cfg(all(any(for_windows, for_linux), not(any(for_linux))))]

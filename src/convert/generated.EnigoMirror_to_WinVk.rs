@@ -245,14 +245,14 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     #[cfg(for_windows)]
     Enigo::Apps                         => keys::VK_APPS                           ,
     #[cfg(for_windows)]
-    Enigo::Crsel                        => keys::VK_CRSEL                          ,
-    #[cfg(for_windows)]
     Enigo::Exsel                        => keys::VK_EXSEL                          ,
     Enigo::Help                         => keys::VK_HELP                           ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Execute                      => keys::VK_EXECUTE                        ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Print                        => keys::VK_PRINT                          ,
+    #[cfg(for_windows)]
+    Enigo::Crsel                        => keys::VK_CRSEL                          ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Select                       => keys::VK_SELECT                         ,
     #[cfg(for_windows)]
@@ -299,6 +299,10 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::Snapshot                     => keys::VK_SNAPSHOT                       ,
     #[cfg(for_windows)]
     Enigo::Sleep                        => keys::VK_SLEEP                          ,
+    #[cfg(for_linux)]
+    Enigo::SysReq                       => keys::VK_ATTN                           ,
+    #[cfg(for_windows)]
+    Enigo::Attn                         => keys::VK_ATTN                           ,
     #[cfg(for_windows)]
     Enigo::Convert                      => keys::VK_CONVERT                        ,
     #[cfg(for_windows)]
@@ -447,8 +451,6 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::OEMReset                     => keys::VK_OEM_RESET                      ,
     #[cfg(for_windows)]
     Enigo::OEMWsctrl                    => keys::VK_OEM_WSCTRL                     ,
-    #[cfg(for_windows)]
-    Enigo::Attn                         => keys::VK_ATTN                           ,
     #[cfg(for_windows)]
     Enigo::Ereof                        => keys::VK_EREOF                          ,
     #[cfg(for_windows)]

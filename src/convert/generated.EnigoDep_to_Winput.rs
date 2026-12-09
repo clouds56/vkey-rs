@@ -222,11 +222,15 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::Clear             => Vk::Clear           ,
     #[cfg(target_os = "windows")]
     Enigo::Apps              => Vk::Apps            ,
+    #[cfg(target_os = "windows")]
+    Enigo::Exsel             => Vk::ExSel           ,
     Enigo::Help              => Vk::Help            ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Execute           => Vk::Execute         ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Print             => Vk::Print           ,
+    #[cfg(target_os = "windows")]
+    Enigo::Crsel             => Vk::CrSel           ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Select            => Vk::Select          ,
     Enigo::VolumeDown        => Vk::VolumeDown      ,
@@ -269,6 +273,10 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::Snapshot          => Vk::PrintScreen     ,
     #[cfg(target_os = "windows")]
     Enigo::Sleep             => Vk::Sleep           ,
+    #[cfg(target_os = "linux")]
+    Enigo::SysReq            => Vk::Attn            ,
+    #[cfg(target_os = "windows")]
+    Enigo::Attn              => Vk::Attn            ,
     #[cfg(target_os = "windows")]
     Enigo::Convert           => Vk::Convert         ,
     #[cfg(target_os = "windows")]

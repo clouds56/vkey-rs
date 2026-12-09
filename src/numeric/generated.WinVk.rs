@@ -140,11 +140,11 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_ACCEPT                         }).0 == 0x1E);
     assert!((&{keys::VK_CLEAR                          }).0 == 0x0C);
     assert!((&{keys::VK_APPS                           }).0 == 0x5D);
-    assert!((&{keys::VK_CRSEL                          }).0 == 0xF7);
     assert!((&{keys::VK_EXSEL                          }).0 == 0xF8);
     assert!((&{keys::VK_HELP                           }).0 == 0x2F);
     assert!((&{keys::VK_EXECUTE                        }).0 == 0x2B);
     assert!((&{keys::VK_PRINT                          }).0 == 0x2A);
+    assert!((&{keys::VK_CRSEL                          }).0 == 0xF7);
     assert!((&{keys::VK_SELECT                         }).0 == 0x29);
     assert!((&{keys::VK_ZOOM                           }).0 == 0xFB);
     assert!((&{keys::VK_VOLUME_DOWN                    }).0 == 0xAE);
@@ -170,6 +170,7 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_PAUSE                          }).0 == 0x13);
     assert!((&{keys::VK_SNAPSHOT                       }).0 == 0x2C);
     assert!((&{keys::VK_SLEEP                          }).0 == 0x5F);
+    assert!((&{keys::VK_ATTN                           }).0 == 0xF6);
     assert!((&{keys::VK_CONVERT                        }).0 == 0x1C);
     assert!((&{keys::VK_DBE_ALPHANUMERIC               }).0 == 0xF0);
     assert!((&{keys::VK_DBE_CODEINPUT                  }).0 == 0xFA);
@@ -242,7 +243,6 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_OEM_PA3                        }).0 == 0xED);
     assert!((&{keys::VK_OEM_RESET                      }).0 == 0xE9);
     assert!((&{keys::VK_OEM_WSCTRL                     }).0 == 0xEE);
-    assert!((&{keys::VK_ATTN                           }).0 == 0xF6);
     assert!((&{keys::VK_EREOF                          }).0 == 0xF9);
     assert!((&{keys::VK_ICO_00                         }).0 == 0xE4);
     assert!((&{keys::VK_ICO_CLEAR                      }).0 == 0xE6);
@@ -398,11 +398,11 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0x1E => Some(keys::VK_ACCEPT                         ),
       0x0C => Some(keys::VK_CLEAR                          ),
       0x5D => Some(keys::VK_APPS                           ),
-      0xF7 => Some(keys::VK_CRSEL                          ),
       0xF8 => Some(keys::VK_EXSEL                          ),
       0x2F => Some(keys::VK_HELP                           ),
       0x2B => Some(keys::VK_EXECUTE                        ),
       0x2A => Some(keys::VK_PRINT                          ),
+      0xF7 => Some(keys::VK_CRSEL                          ),
       0x29 => Some(keys::VK_SELECT                         ),
       0xFB => Some(keys::VK_ZOOM                           ),
       0xAE => Some(keys::VK_VOLUME_DOWN                    ),
@@ -428,6 +428,7 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0x13 => Some(keys::VK_PAUSE                          ),
       0x2C => Some(keys::VK_SNAPSHOT                       ),
       0x5F => Some(keys::VK_SLEEP                          ),
+      0xF6 => Some(keys::VK_ATTN                           ),
       0x1C => Some(keys::VK_CONVERT                        ),
       0xF0 => Some(keys::VK_DBE_ALPHANUMERIC               ),
       0xFA => Some(keys::VK_DBE_CODEINPUT                  ),
@@ -500,7 +501,6 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0xED => Some(keys::VK_OEM_PA3                        ),
       0xE9 => Some(keys::VK_OEM_RESET                      ),
       0xEE => Some(keys::VK_OEM_WSCTRL                     ),
-      0xF6 => Some(keys::VK_ATTN                           ),
       0xF9 => Some(keys::VK_EREOF                          ),
       0xE4 => Some(keys::VK_ICO_00                         ),
       0xE6 => Some(keys::VK_ICO_CLEAR                      ),

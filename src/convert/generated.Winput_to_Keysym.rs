@@ -135,6 +135,7 @@ pub fn vk_to_keysym(value: Vk) -> Option<Keysym> {
     Vk::Pause            => Keysym::Pause                ,
     Vk::PrintScreen      => Keysym::Print                ,
     Vk::Sleep            => Keysym::XF86_Sleep           ,
+    Vk::Attn             => Keysym::Sys_Req              ,
     Vk::Convert          => Keysym::Henkan               ,
     Vk::Kana             => Keysym::Hiragana_Katakana    ,
     Vk::Kanji            => Keysym::Kanji                ,

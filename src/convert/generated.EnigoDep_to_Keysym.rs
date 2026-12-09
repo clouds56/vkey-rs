@@ -294,6 +294,8 @@ pub fn enigo_to_keysym(value: Enigo) -> Option<Keysym> {
     #[cfg(target_os = "linux")]
     Enigo::SysReq             => Keysym::Sys_Req               ,
     #[cfg(target_os = "windows")]
+    Enigo::Attn               => Keysym::Sys_Req               ,
+    #[cfg(target_os = "windows")]
     Enigo::Convert            => Keysym::Henkan                ,
     #[cfg(target_os = "windows")]
     Enigo::Kana               => Keysym::Hiragana_Katakana     ,
