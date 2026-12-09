@@ -15,6 +15,7 @@ This crate is under heavy development, and subject to breaking changes.
 - [x] [`Usage`](https://docs.rs/hut/latest/hut/enum.Usage.html) from [`hut`](https://github.com/hidutils/hut) (both hut_03 and hut_04 supported)
 - [ ] [`winit::KeyCode`](https://docs.rs/winit/latest/winit/keyboard/enum.KeyCode.html) from [`winit`](https://github.com/rust-windowing/winit) (only definitions)
     * TODO: support for `winit::NamedKey`, `winit::NativeKey`, `winit::NativeKeyCode` and `winit::PhysicalKey`
+- [x] [`bevy_input::keyboard::KeyCode`](https://docs.rs/bevy_input/0.20/bevy_input/keyboard/enum.KeyCode.html) from Bevy 0.20 with the optional `bevy` feature.
 - [x] [`xkeysym::Keysym`](https://docs.rs/xkeysym/0.2.1/xkeysym/struct.Keysym.html) from [`xkeysym`](https://github.com/rust-windowing/xkeysym)
     * TODO: support for `xkeysym::KeyCode`
 
