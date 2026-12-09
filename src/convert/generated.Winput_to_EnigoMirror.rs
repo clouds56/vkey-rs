@@ -274,6 +274,18 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::StartApp1        => Enigo::LaunchApp1       ,
     #[cfg(for_windows)]
     Vk::StartApp2        => Enigo::LaunchApp2       ,
+    #[cfg(not(any(for_windows)))]
+    Vk::LeftWin          => Enigo::Command          ,
+    #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
+    Vk::PrintScreen      => Enigo::Snapshot         ,
+    #[cfg(all(for_macos, not(any(for_windows))))]
+    Vk::RightMenu        => Enigo::ROption          ,
+    #[cfg(all(for_macos, not(any(for_windows))))]
+    Vk::RightWin         => Enigo::RCommand         ,
+    #[cfg(all(for_linux, not(any(for_windows))))]
+    Vk::Scroll           => Enigo::ScrollLock       ,
+    #[cfg(not(any(for_windows, for_macos)))]
+    Vk::RightMenu        => Enigo::Alt              ,
     _ => return None,
   };
   Some(result)

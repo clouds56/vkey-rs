@@ -192,6 +192,52 @@ mod generated_enigodep_to_cg {
   }
 }
 
+mod generated_keysym_to_enigomirror {
+  #[cfg(all(dep_xkeysym, mirror_enigo))]
+  mod dep_to_mirror_1_1 {
+    use crate::deps::xkeysym::Keysym;
+    use crate::mirror::enigo::Key as Enigo;
+    include!("generated.Keysym_to_EnigoMirror.rs");
+  }
+}
+
+mod generated_keysym_to_enigodep {
+  #[cfg(all(dep_xkeysym, dep_enigo))]
+  mod dep_to_dep_1_1 {
+    use crate::deps::xkeysym::Keysym;
+    use crate::deps::enigo::Key as Enigo;
+    include!("generated.Keysym_to_EnigoDep.rs");
+  }
+}
+
+mod generated_cg_to_enigomirror {
+  #[cfg(all(any(dep_macos, mirror_macos), mirror_enigo))]
+  mod mirror_to_mirror_1_1 {
+    #[cfg(dep_macos)]
+    use crate::deps::macos::KeyCode;
+    #[cfg(not(dep_macos))]
+    #[cfg(mirror_macos)]
+    use crate::mirror::macos::KeyCode;
+    use crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};
+    use crate::mirror::enigo::Key as Enigo;
+    include!("generated.CG_to_EnigoMirror.rs");
+  }
+}
+
+mod generated_cg_to_enigodep {
+  #[cfg(all(any(dep_macos, mirror_macos), dep_enigo))]
+  mod mirror_to_dep_1_1 {
+    #[cfg(dep_macos)]
+    use crate::deps::macos::KeyCode;
+    #[cfg(not(dep_macos))]
+    #[cfg(mirror_macos)]
+    use crate::mirror::macos::KeyCode;
+    use crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};
+    use crate::deps::enigo::Key as Enigo;
+    include!("generated.CG_to_EnigoDep.rs");
+  }
+}
+
 mod generated_bevy_to_winit {
   #[cfg(all(dep_bevy, mirror_winit))]
   mod dep_to_mirror_1_1 {

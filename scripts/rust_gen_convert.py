@@ -15,7 +15,8 @@ windows__keyboard_and_mouse = workspace_dir / 'scripts/cache/windows-63' / 'raw.
 
 # %% functions
 columns = [
-  ("hut",        ";hut::HUT"              , "todo!(HUT)"),
+  ("key",        ";key"                   , ""),
+  ("hut",        "hut::HUT"               , "todo!(HUT)"),
   ("hut_value",  "hkcode"                 , ""),
   ("winput",     "winput::Vk"             , "na!(Vk)"),
   ("vk",         "windows::VIRTUAL_KEY"   , "todo!(VK_)"),
@@ -29,6 +30,7 @@ columns = [
   ("cg_value",   "cgcode"                 , ""),
   ("winit",      "winit::KeyCode"         , ""),
   ("bevy",       "bevy_input::keyboard::KeyCode", ""),
+  ("fallback",   "fallback"               , ""),
 ]
 col_map = {col[0]: col[1] for col in columns}
 col_default = {col[0]: col[2] for col in columns}
@@ -157,7 +159,8 @@ def df_insert_key_map(df: pl.DataFrame, df_map: pl.DataFrame, after: str, defaul
   ).select(col_value).fill_null(pl.lit(default))
   df = df.select(df.columns)
   if col_value in df.columns:
-    df.replace_column(df.get_column_index(col_value), df1[col_value])
+    values = df1[col_value].zip_with(df[col_value].eq("-").fill_null(False).not_(), df[col_value])
+    df.replace_column(df.get_column_index(col_value), values)
   else:
     index = df.get_column_index(after)
     print(df.columns, after, index)
@@ -173,7 +176,7 @@ def df_as_null(df: pl.DataFrame, na_list = None, columns: list[str] | None = Non
   if na_list is None:
     na_list = ["todo!", "na!", "n!", "none!"]
   def make_cond(col: str, na_list: list[str]):
-    cond = pl.col(col).str.strip_chars(' ').str.len_chars().eq(0)
+    cond = pl.col(col).str.strip_chars(' ').is_in(["", "-"])
     for na in na_list:
       cond = cond.or_(pl.col(col).str.starts_with(na))
     return cond
@@ -224,7 +227,6 @@ df_map_enigo_attrs = pl.DataFrame({
   "enigo_attr": map_enigo_attrs.values(),
 })
 
-df = df_fill_na(df.join(df_map_enigo_attrs.select('enigo'), on="enigo", coalesce=True, how="full", maintain_order="left_right"))
 df = df_insert_key_map(df, df_map_enigo_attrs, after="enigo")
 df_check_key_map(df, df_map_enigo_attrs)
 
@@ -430,13 +432,14 @@ def check_numeric_cache(df: pl.DataFrame, cdef: CodeDef):
   if cdef.col_key == "vk_value":
     # Cached scan codes come from virtual-key lookups. An alias such as
     # keypad Enter can have a different physical scan code for the same VK.
+    # The lookup can also omit an E0 prefix supplied by a keyboard event.
     df = df.filter(~pl.col("vk").str.ends_with('*').fill_null(False))
   fields = [cdef.col_key, cdef.col_value]
   for key, value in df_as_null(df.select(fields)).drop_nulls().iter_rows():
     expected = cached.get(key.rstrip('*'))
     if expected and int(value, 0) not in expected:
       reference = ", ".join(f"{code:#x}" for code in sorted(expected))
-      print(f"{cdef.filename}: {key} has {value} in convert.csv, expected {reference}")
+      print(f"{cdef.filename}: {key} has {value} in convert.csv, reference cache has {reference}")
 
 for cdef in numeric_dict:
   check_numeric_cache(df, cdef)
