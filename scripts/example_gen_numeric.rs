@@ -35,7 +35,7 @@ fn main() {
 
 
 fn print_hut_04(w: &mut dyn std::io::Write, any: bool) -> std::io::Result<()> {
-  use vkey::deps::hut::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad};
+  use vkey::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad};
           writeln!(w, "{:52}, 0x{:X},", "Button::Button(1)", Button::Button(1).usage_value())?;
           writeln!(w, "{:52}, 0x{:X},", "Button::Button(2)", Button::Button(2).usage_value())?;
           writeln!(w, "{:52}, 0x{:X},", "Button::Button(3)", Button::Button(3).usage_value())?;

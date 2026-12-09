@@ -1,4 +1,4 @@
-#![cfg(all(feature = "mirror_winput_vk", any(feature = "hut_03", feature = "hut_04")))]
+#![cfg(all(feature = "mirror_winput_vk", any(feature = "hut_03", feature = "hut_04", feature = "hut_05", feature = "hut_06")))]
 
 use vkey::{
   ConvertExt,
@@ -82,4 +82,36 @@ fn media_select_uses_the_consumer_control_selector() {
   assert_eq!(Vk::SelectMedia.convert_key::<Usage>().as_ref(), Some(&selector));
   assert_eq!(selector.convert_key::<Vk>(), Some(Vk::SelectMedia));
   assert_eq!(Consumer::MediaSelection.usage().convert_key::<Vk>(), None);
+}
+
+#[cfg(all(feature = "hut_03", feature = "hut_04", feature = "hut_05", feature = "hut_06"))]
+#[test]
+fn hut_versions_can_convert_in_the_same_build() {
+  use vkey::deps::{hut_03, hut_04, hut_05, hut_06};
+
+  let usage_03 = Vk::Backspace.convert_key::<hut_03::Usage>().unwrap();
+  let usage_04 = Vk::Backspace.convert_key::<hut_04::Usage>().unwrap();
+  let usage_05 = Vk::Backspace.convert_key::<hut_05::Usage>().unwrap();
+  let usage_06 = Vk::Backspace.convert_key::<hut_06::Usage>().unwrap();
+
+  assert_eq!([usage_03.as_code(), usage_04.as_code(), usage_05.as_code(), usage_06.as_code()], [0x7002A; 4]);
+  assert_eq!(usage_03.convert_key::<Vk>(), Some(Vk::Backspace));
+  assert_eq!(usage_04.convert_key::<Vk>(), Some(Vk::Backspace));
+  assert_eq!(usage_05.convert_key::<Vk>(), Some(Vk::Backspace));
+  assert_eq!(usage_06.convert_key::<Vk>(), Some(Vk::Backspace));
+}
+
+#[test]
+fn unversioned_hut_uses_the_newest_enabled_version() {
+  let usage = Vk::Backspace.convert_key::<Usage>().unwrap();
+  #[cfg(feature = "hut_06")]
+  let usage: vkey::deps::hut_06::Usage = usage;
+  #[cfg(all(not(feature = "hut_06"), feature = "hut_05"))]
+  let usage: vkey::deps::hut_05::Usage = usage;
+  #[cfg(all(not(any(feature = "hut_06", feature = "hut_05")), feature = "hut_04"))]
+  let usage: vkey::deps::hut_04::Usage = usage;
+  #[cfg(all(not(any(feature = "hut_06", feature = "hut_05", feature = "hut_04")), feature = "hut_03"))]
+  let usage: vkey::deps::hut_03::Usage = usage;
+
+  assert_eq!(usage.as_code(), 0x7002A);
 }

@@ -95,3 +95,28 @@ fn script_switch_inherits_the_group_virtual_key() {
   assert_eq!(Key::ScriptSwitch.convert_key::<Vk>(), Some(Vk::ModeChange));
   assert_eq!(Vk::ModeChange.convert_key::<Key>(), Some(Key::ModeChange));
 }
+
+#[cfg(all(feature = "enigo_03", feature = "enigo_06"))]
+#[test]
+fn enigo_versions_can_convert_in_the_same_build() {
+  use vkey::deps::{EnigoKey, enigo_03, enigo_06};
+
+  let old = Keysym::Return.convert_key::<enigo_03::Key>().unwrap();
+  let new: enigo_06::Key = Keysym::Return.convert_key::<EnigoKey>().unwrap();
+
+  assert_eq!(old.convert_key::<Keysym>(), Some(Keysym::Return));
+  assert_eq!(new.convert_key::<Keysym>(), Some(Keysym::Return));
+}
+
+#[cfg(all(target_os = "macos", feature = "macos_024", feature = "macos_025"))]
+#[test]
+fn core_graphics_versions_share_the_keycode_wrapper() {
+  use vkey::deps::{macos, macos_024, macos_025};
+
+  let _: macos_025::KeyCode = macos::KeyCode;
+  let old = CGKeyCode::new(macos_024::KeyCode::RETURN);
+  let new = CGKeyCode::new(macos::KeyCode::RETURN);
+
+  assert_eq!(old.convert_key::<Key>(), Some(Key::Return));
+  assert_eq!(new.convert_key::<Key>(), Some(Key::Return));
+}

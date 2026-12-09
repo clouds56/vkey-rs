@@ -10,19 +10,22 @@ use table::{Cell, Line, Table};
 mod filters {
   use super::RustExpr;
 
-  pub fn pad_right<T: std::fmt::Display>(s: T, _: &dyn askama::Values, len: usize) -> askama::Result<String> {
+  #[askama::filter_fn]
+  pub fn pad_right<T: std::fmt::Display>(s: T, _values: &dyn askama::Values, len: &usize) -> askama::Result<String> {
     let mut s = s.to_string();
-    while s.len() < len {
+    while s.len() < *len {
       s.push(' ');
     }
     Ok(s)
   }
 
-  pub fn hex<T: std::fmt::Display + std::fmt::UpperHex>(s: T, _: &dyn askama::Values) -> askama::Result<String> {
+  #[askama::filter_fn]
+  pub fn hex<T: std::fmt::Display + std::fmt::UpperHex>(s: T, _values: &dyn askama::Values) -> askama::Result<String> {
     Ok(format!("0x{:02X}", s))
   }
 
-  pub fn apply_expr<T: std::fmt::Display>(s: T, _: &dyn askama::Values, expr: &RustExpr) -> askama::Result<String> {
+  #[askama::filter_fn]
+  pub fn apply_expr<T: std::fmt::Display>(s: T, _values: &dyn askama::Values, expr: &RustExpr) -> askama::Result<String> {
     Ok(expr.apply(&s.to_string()))
   }
 }
@@ -49,7 +52,7 @@ pub fn {{from | lower}}_to_{{to | lower}}(value: {{from}}) -> Option<{{to}}> {
     {% if let Some(attr) = entry.attr_v -%}
     {{ attr | indent(4) }}
     {% endif -%}
-    {{ entry.k | pad_right(*k_len) | apply_expr(key_expr) }} => {{ entry.v | pad_right(*v_len) | apply_expr(value_expr) }},
+    {{ entry.k | pad_right(k_len) | apply_expr(key_expr) }} => {{ entry.v | pad_right(v_len) | apply_expr(value_expr) }},
     {% endfor -%}
     {% if from == "BevyKeyCode" %}BevyKeyCode::Unidentified(_){% else %}_{% endif %} => return None,
   };
@@ -177,7 +180,7 @@ pub fn {{ty|lower}}_to_{{code.ty|lower}}(value: &{{ty}}) -> {{code.ty}} {
   #[allow(unused_parens)]
   const {
     {%- for entry in entries %}
-    assert!({{ ("(&{" ~ entry.0 | pad_right(*k_len) | apply_expr(value_expr) ~ "})") | apply_expr(code.unwrap_expr) }} == {{entry.1 | hex}});
+    assert!({{ ("(&{" ~ (entry.0 | pad_right(k_len) | apply_expr(value_expr)) ~ "})") | apply_expr(code.unwrap_expr) }} == {{entry.1 | hex}});
     {%- endfor %}
   }
   {%- endif %}
@@ -193,7 +196,7 @@ impl crate::numeric::AsCode<{{ty}}> for crate::numeric::Coder {
   fn from_code(code: Self::Code) -> Option<{{ty}}> {
     match code {
       {%- for entry in entries %}
-      {{entry.1 | hex}} => Some({{ entry.0 | pad_right(*k_len) | apply_expr(value_expr) }}),
+      {{entry.1 | hex}} => Some({{ entry.0 | pad_right(k_len) | apply_expr(value_expr) }}),
       {%- endfor %}
       _ => None,
     }
@@ -210,7 +213,7 @@ impl crate::numeric::AsCode<{{ty}}> for crate::numeric::Coder {
 #[allow(unused_parens)]
 fn test_code() {
   {%- for entry in entries %}
-  assert!({{ ("(&{" ~ entry.0 | pad_right(*k_len) | apply_expr(value_expr) ~ "})") | apply_expr(code.unwrap_expr) }} == {{entry.1 | hex}});
+  assert!({{ ("(&{" ~ (entry.0 | pad_right(k_len) | apply_expr(value_expr)) ~ "})") | apply_expr(code.unwrap_expr) }} == {{entry.1 | hex}});
   {%- endfor %}
 }
 {% endif -%}
@@ -295,15 +298,21 @@ impl KeyType {
       KeyType::HUT => vec![
         ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
         ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
+        ConvertImportEntry::new("dep_hut_06", "use crate::deps::hut_06::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
+        ConvertImportEntry::new("dep_hut_05", "use crate::deps::hut_05::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
       ],
       KeyType::Winput => vec![],
       KeyType::WinVk => vec![
-        ConvertImportEntry::new("dep_windows_vk", "use crate::deps::windows::{self as keys, VIRTUAL_KEY};"),
+        ConvertImportEntry::new("dep_windows_061", "use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};"),
+        ConvertImportEntry::new("dep_windows_0101", "use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};"),
       ],
       KeyType::WinScan => vec![
         ConvertImportEntry::new("dep_make1", "use crate::mirror::make1::Make1Code;"),
       ],
-      KeyType::EnigoDep => vec![ConvertImportEntry::new("dep_enigo", "use crate::deps::enigo::Key as Enigo;")],
+      KeyType::EnigoDep => vec![
+        ConvertImportEntry::new("dep_enigo_03", "use crate::deps::enigo_03::Key as Enigo;"),
+        ConvertImportEntry::new("dep_enigo_06", "use crate::deps::enigo_06::Key as Enigo;"),
+      ],
       KeyType::Bevy => vec![
         ConvertImportEntry::new("dep_bevy", "use crate::deps::bevy::KeyCode as BevyKeyCode;"),
       ],
