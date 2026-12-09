@@ -54,8 +54,9 @@ fn native_scan_codes_round_trip() {
 }
 
 #[test]
-fn winit_modifier_names_match_bevy() {
-  assert_eq!(BevyKeyCode::SuperLeft.convert_key::<KeyCode>(), Some(KeyCode::SuperLeft));
-  assert_eq!(BevyKeyCode::SuperRight.convert_key::<KeyCode>(), Some(KeyCode::SuperRight));
-  assert_eq!(BevyKeyCode::Meta.convert_key::<KeyCode>(), Some(KeyCode::Meta));
+#[allow(deprecated)]
+fn winit_modifier_names_preserve_bevy_key_identity() {
+  assert_eq!(BevyKeyCode::SuperLeft.convert_key::<KeyCode>(), Some(KeyCode::MetaLeft));
+  assert_eq!(BevyKeyCode::SuperRight.convert_key::<KeyCode>(), Some(KeyCode::MetaRight));
+  assert_eq!(BevyKeyCode::Meta.convert_key::<KeyCode>(), Some(KeyCode::Super));
 }

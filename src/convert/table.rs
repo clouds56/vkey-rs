@@ -15,12 +15,12 @@ const NUMBER_FOR_SYMBOL: [(usize, usize); 5] = [(0, 1), (2, 4), (3, 4), (8, 9), 
 #[derive(Clone, Copy)]
 pub struct Cell<'a> {
   pub text: &'a str,
-  pub inherited: bool,
+  secondary: bool,
 }
 
 impl Cell<'_> {
   pub fn secondary(self) -> bool {
-    self.inherited || self.text.ends_with('*')
+    self.secondary
   }
 }
 
@@ -101,7 +101,7 @@ pub fn read(csv: &str) -> Result<Table<'_>, String> {
           _ => Some(Err(())),
         };
       }
-      Cell { text, inherited: text == "-" }
+      Cell { text, secondary: text == "-" || text.ends_with('*') }
     });
     lines.push((index + 1, Line { key, cells }));
   }
@@ -112,7 +112,7 @@ pub fn read(csv: &str) -> Result<Table<'_>, String> {
   }
   for (index, line) in &mut lines {
     for (column, cell) in line.cells.iter_mut().enumerate() {
-      if cell.inherited {
+      if cell.text == "-" {
         cell.text = match values[line.key][column] {
           Some(Ok(value)) if is_literal(value) => value,
           _ => return Err(format!(

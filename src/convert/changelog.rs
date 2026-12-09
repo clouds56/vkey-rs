@@ -1,6 +1,9 @@
 // `version` is the first release with the new value, and `before` describes
 // earlier releases. Availability is `none`, `all`, or an Enigo platform list.
+// For a rename, `symbol` names the current key and `before` gives its older spelling.
 use std::{collections::BTreeMap, fmt, ops::Bound};
+
+pub use semver::Version;
 
 use super::table::Table;
 
@@ -9,6 +12,7 @@ pub enum Backend {
   Enigo,
   Hut,
   Windows,
+  Winit,
 }
 
 impl Backend {
@@ -17,7 +21,15 @@ impl Backend {
       Self::Enigo => 6,
       Self::Hut => 0,
       Self::Windows => 3,
+      Self::Winit => 12,
     }
+  }
+
+  fn table_symbol(self, symbol: &str) -> &str {
+    if self == Self::Winit {
+      return symbol.strip_prefix("KeyCode::").unwrap_or(symbol);
+    }
+    symbol
   }
 }
 
@@ -27,27 +39,12 @@ impl fmt::Display for Backend {
       Self::Enigo => "enigo",
       Self::Hut => "hut",
       Self::Windows => "windows",
+      Self::Winit => "winit",
     })
   }
 }
 
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
-pub struct Version(pub u16, pub u16, pub u16);
-
-impl Version {
-  fn parse(value: &str) -> Option<Self> {
-    let [major, minor, patch]: [&str; 3] = value.split('.').collect::<Vec<_>>().try_into().ok()?;
-    Some(Self(major.parse().ok()?, minor.parse().ok()?, patch.parse().ok()?))
-  }
-}
-
-impl fmt::Display for Version {
-  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    write!(f, "{}.{}.{}", self.0, self.1, self.2)
-  }
-}
-
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Binding(pub Backend, pub Version);
 
 impl fmt::Display for Binding {
@@ -82,8 +79,23 @@ impl Availability {
 }
 
 #[derive(Default)]
+struct SymbolHistory<'a> {
+  availability: BTreeMap<Version, Availability>,
+  spelling: BTreeMap<Version, &'a str>,
+}
+
+fn before<'a, T>(history: &'a BTreeMap<Version, T>, version: &Version) -> Option<&'a T> {
+  // The first boundary after this release supplies its historical value.
+  history.range((Bound::Excluded(version), Bound::Unbounded)).next().map(|(_, value)| value)
+}
+
+fn is_literal(symbol: &str) -> bool {
+  !matches!(symbol, "" | "-") && !symbol.ends_with('*') && !symbol.contains('!')
+}
+
+#[derive(Default)]
 pub struct Changelog<'a> {
-  changes: BTreeMap<Backend, BTreeMap<&'a str, BTreeMap<Version, Availability>>>,
+  changes: BTreeMap<Backend, BTreeMap<&'a str, SymbolHistory<'a>>>,
 }
 
 impl<'a> Changelog<'a> {
@@ -106,52 +118,69 @@ impl<'a> Changelog<'a> {
         "enigo" => Backend::Enigo,
         "hut" => Backend::Hut,
         "windows" => Backend::Windows,
+        "winit" => Backend::Winit,
         _ => return Err(error(&format!("unknown backend {backend:?}"))),
       };
-      if symbol.is_empty() || symbol == "-" || symbol.ends_with('*') {
+      let symbol = backend.table_symbol(symbol);
+      if !is_literal(symbol) {
         return Err(error("expected a literal symbol without a priority marker"));
       }
-      let version = Version::parse(version).ok_or_else(|| error("expected a major.minor.patch version"))?;
-      if field != "availability" {
-        return Err(error(&format!("unknown field {field:?}")));
-      }
-      let before = Availability::parse(backend, before)
-        .ok_or_else(|| error(&format!("invalid availability {before:?} for {backend}")))?;
-      let versions = changelog.changes.entry(backend).or_default().entry(symbol).or_default();
-      if versions.insert(version, before).is_some() {
-        return Err(error(&format!("duplicate change for {backend} {symbol} at {version}")));
+      let version = Version::parse(version).map_err(|e| error(&format!("invalid version: {e}")))?;
+      let history = changelog.changes.entry(backend).or_default().entry(symbol).or_default();
+      let duplicate = match field {
+        "availability" => {
+          let before = Availability::parse(backend, before)
+            .ok_or_else(|| error(&format!("invalid availability {before:?} for {backend}")))?;
+          history.availability.insert(version.clone(), before).is_some()
+        }
+        "symbol" => {
+          let before = backend.table_symbol(before);
+          if !is_literal(before) || before == symbol {
+            return Err(error("expected a different literal for the older spelling"));
+          }
+          history.spelling.insert(version.clone(), before).is_some()
+        }
+        _ => return Err(error(&format!("unknown field {field:?}"))),
+      };
+      if duplicate {
+        return Err(error(&format!("duplicate change for {backend} {symbol} {field} at {version}")));
       }
     }
     Ok(changelog)
   }
 
   pub fn project<'b>(
-    &self,
+    &'b self,
     table: &Table<'b>,
     bindings: impl IntoIterator<Item = Binding>,
   ) -> Option<(Table<'b>, Vec<Binding>)> {
     let mut projected = None;
     let mut changed = Vec::new();
-    for binding @ Binding(backend, version) in bindings {
-      let Some(symbols) = self.changes.get(&backend) else { continue };
+    for binding in bindings {
+      let Binding(backend, version) = &binding;
+      let Some(symbols) = self.changes.get(backend) else { continue };
       let column = backend.symbol_column();
       let mut affected = false;
       for (index, line) in table.lines.iter().enumerate() {
         let symbol = line.cells[column].text.trim_end_matches('*');
-        let Some(versions) = symbols.get(symbol) else { continue };
-        // The first boundary after this release supplies its historical value.
-        let Some((_, before)) = versions.range((Bound::Excluded(version), Bound::Unbounded)).next() else {
-          continue;
+        let Some(history) = symbols.get(symbol) else { continue };
+        let availability = before(&history.availability, version);
+        let text = match availability {
+          Some(Availability::Unavailable) => "",
+          _ => before(&history.spelling, version).copied().unwrap_or(line.cells[column].text),
         };
-        let (column, text) = match before {
-          Availability::Unavailable => (column, ""),
-          Availability::Available(attr) if backend == Backend::Enigo => (7, *attr),
-          Availability::Available(_) => continue,
+        let enigo_gate = match (backend, availability) {
+          (Backend::Enigo, Some(Availability::Available(gate))) => *gate,
+          _ => line.cells[7].text,
         };
-        if line.cells[column].text == text {
+        if line.cells[column].text == text && line.cells[7].text == enigo_gate {
           continue;
         }
-        projected.get_or_insert_with(|| table.clone()).lines[index].cells[column].text = text;
+        let cells = &mut projected.get_or_insert_with(|| table.clone()).lines[index].cells;
+        cells[column].text = text;
+        if *backend == Backend::Enigo {
+          cells[7].text = enigo_gate;
+        }
         affected = true;
       }
       if affected {

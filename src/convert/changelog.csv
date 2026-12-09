@@ -19,3 +19,8 @@ hut,Consumer::KeyboardBacklightLevelSuggestion,0.6.0,availability,none
 hut,Consumer::KeyboardBrightnessNext,0.6.0,availability,none
 hut,Consumer::KeyboardBrightnessPrevious,0.6.0,availability,none
 hut,GenericDesktop::SystemAccessibilityBinding,0.4.0,availability,none
+winit,KeyCode::MetaLeft,0.31.0-beta.1,symbol,KeyCode::SuperLeft
+winit,KeyCode::MetaRight,0.31.0-beta.1,symbol,KeyCode::SuperRight
+winit,KeyCode::Super,0.31.0-beta.1,symbol,KeyCode::Meta
+winit,NamedKey::Meta,0.31.0-beta.1,symbol,NamedKey::Super
+winit,NamedKey::Super,0.31.0-beta.1,symbol,NamedKey::Meta

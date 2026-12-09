@@ -304,29 +304,29 @@ impl KeyType {
     match self {
       KeyType::HUT => vec![
         ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
-          .versioned(Backend::Hut, Version(0, 4, 0)),
+          .versioned(Backend::Hut, Version::new(0, 4, 0)),
         ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
-          .versioned(Backend::Hut, Version(0, 3, 0)),
+          .versioned(Backend::Hut, Version::new(0, 3, 0)),
         ConvertImportEntry::new("dep_hut_06", "use crate::deps::hut_06::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
-          .versioned(Backend::Hut, Version(0, 6, 0)),
+          .versioned(Backend::Hut, Version::new(0, 6, 0)),
         ConvertImportEntry::new("dep_hut_05", "use crate::deps::hut_05::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};")
-          .versioned(Backend::Hut, Version(0, 5, 0)),
+          .versioned(Backend::Hut, Version::new(0, 5, 0)),
       ],
       KeyType::Winput => vec![],
       KeyType::WinVk => vec![
         ConvertImportEntry::new("dep_windows_061", "use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};")
-          .versioned(Backend::Windows, Version(0, 61, 0)),
+          .versioned(Backend::Windows, Version::new(0, 61, 0)),
         ConvertImportEntry::new("dep_windows_0101", "use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};")
-          .versioned(Backend::Windows, Version(0, 101, 0)),
+          .versioned(Backend::Windows, Version::new(0, 101, 0)),
       ],
       KeyType::WinScan => vec![
         ConvertImportEntry::new("dep_make1", "use crate::mirror::make1::Make1Code;"),
       ],
       KeyType::EnigoDep => vec![
         ConvertImportEntry::new("dep_enigo_03", "use crate::deps::enigo_03::Key as Enigo;")
-          .versioned(Backend::Enigo, Version(0, 3, 0)),
+          .versioned(Backend::Enigo, Version::new(0, 3, 0)),
         ConvertImportEntry::new("dep_enigo_06", "use crate::deps::enigo_06::Key as Enigo;")
-          .versioned(Backend::Enigo, Version(0, 6, 1)),
+          .versioned(Backend::Enigo, Version::new(0, 6, 1)),
       ],
       KeyType::Bevy => vec![
         ConvertImportEntry::new("dep_bevy", "use crate::deps::bevy::KeyCode as BevyKeyCode;"),
@@ -607,7 +607,7 @@ impl Gen {
       .into_iter()
       .filter(|(_, imports)| !imports.is_empty())
       .map(|(from_source, from_imports)| {
-        let filenames = from_imports.iter().map(|entry| filename_for([entry.binding, None])).collect();
+        let filenames = from_imports.iter().map(|entry| filename_for([entry.binding.clone(), None])).collect();
         ConvertImport1Template {
           filenames, from_source, from_imports,
         }.render().unwrap().trim_matches('\n').to_string()
@@ -628,7 +628,7 @@ impl Gen {
           continue;
         }
         let filenames = from_imports.iter().map(|from| {
-          to_imports.iter().map(|to| filename_for([from.binding, to.binding])).collect()
+          to_imports.iter().map(|to| filename_for([from.binding.clone(), to.binding.clone()])).collect()
         }).collect();
         let section = ConvertImport2Template {
           filenames, from_source, to_source, from_imports: from_imports.clone(), to_imports: to_imports.clone(),
