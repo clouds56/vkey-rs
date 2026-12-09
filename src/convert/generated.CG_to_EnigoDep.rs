@@ -148,39 +148,24 @@ pub fn cgkeycode_to_enigo(value: CGKeyCode) -> Option<Enigo> {
     k if k == CGKeyCode( KeyCode::FUNCTION                   ) => Enigo::Function      ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadClear    ) => Enigo::Numlock       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        ) => Enigo::Numpad0       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad1        ) => Enigo::Numpad1       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad2        ) => Enigo::Numpad2       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad3        ) => Enigo::Numpad3       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad4        ) => Enigo::Numpad4       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad5        ) => Enigo::Numpad5       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad6        ) => Enigo::Numpad6       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad7        ) => Enigo::Numpad7       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad8        ) => Enigo::Numpad8       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        ) => Enigo::Numpad9       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     ) => Enigo::Add           ,
     #[cfg(target_os = "windows")]
     k if k == CGKeyCode( CGKeyCode(0x5F).0                   ) => Enigo::Separator     ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  ) => Enigo::Decimal       ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   ) => Enigo::Divide        ,
     #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   ) => Enigo::OEMNECEqual   ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMultiply ) => Enigo::Multiply      ,
-    #[cfg(target_os = "windows")]
     k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMinus    ) => Enigo::Subtract      ,
     k if k == CGKeyCode( KeyCode::HELP                       ) => Enigo::Help          ,
     k if k == CGKeyCode( KeyCode::VOLUME_DOWN                ) => Enigo::VolumeDown    ,

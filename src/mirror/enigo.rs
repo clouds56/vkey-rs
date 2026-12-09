@@ -1,6 +1,6 @@
 #![allow(deprecated)]
 /**
- * https://github.com/enigo-rs/enigo/blob/d109b41a78a0c903f5f0e749c130060a5a6b48fd/src/keycodes.rs
+ * https://docs.rs/crate/enigo/0.6.1/source/src/keycodes.rs
  *
  * MIT License
  *

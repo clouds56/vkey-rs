@@ -78,10 +78,14 @@ make1 = []
 # Select an Enigo backend explicitly on Linux.
 dep_all = ["windows", "windows_061", "macos", "macos_024", "xkeysym", "hut_03", "hut_04", "hut_05", "hut_06", "make1"]
 
-generating_convert = ["dep:askama"]
+generating_convert = ["dep:askama", "dep:semver"]
 
 full = [ "target_all", "mirror_all", "feat_all", "dep_all" ]
 
 [build-dependencies]
 askama = { version = "0.16.1", optional = true }
 cfg_aliases = "0.2.2"
+semver = { version = "1.0", optional = true }
+
+[dev-dependencies]
+semver = "1.0"

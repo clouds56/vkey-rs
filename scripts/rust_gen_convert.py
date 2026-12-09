@@ -8,10 +8,9 @@ from check_convert_csv import NUMERIC_COLUMNS, require_valid_table
 
 workspace_dir = Path(__file__).parent.parent
 csv_filename = workspace_dir / 'src/convert/convert.csv'
-# https://github.com/enigo-rs/enigo/blob/v0.3.0/src/keycodes.rs
-enigo__keycodes_rs = workspace_dir / 'scripts/cache/enigo-0.3.0' / 'raw.githubusercontent.com--enigo-rs--enigo--refs--tags--v0.3.0--src--keycodes.rs'
-# https://github.com/enigo-rs/enigo/blob/v0.3.0/src/macos/macos_impl.rs
-enigo__macos_impl_rs = workspace_dir / 'scripts/cache/enigo-0.3.0' / 'raw.githubusercontent.com--enigo-rs--enigo--refs--tags--v0.3.0--src--macos--macos_impl.rs'
+# The enum in this snapshot matches Enigo 0.6.1, including its platform conditions.
+enigo__keycodes_rs = workspace_dir / 'scripts/cache/enigo-git' / 'raw.githubusercontent.com--enigo-rs--enigo--refs--heads--main--src--keycodes.rs'
+enigo__macos_impl_rs = workspace_dir / 'scripts/cache/enigo-git' / 'raw.githubusercontent.com--enigo-rs--enigo--refs--heads--main--src--macos--macos_impl.rs'
 
 # https://github.com/microsoft/windows-rs/blob/63/crates/libs/sys/src/Windows/Win32/UI/Input/KeyboardAndMouse/mod.rs
 windows__keyboard_and_mouse = workspace_dir / 'scripts/cache/windows-63' / 'raw.githubusercontent.com--microsoft--windows-rs--refs--tags--63--crates--libs--sys--src--Windows--Win32--UI--Input--KeyboardAndMouse--mod.rs'
@@ -222,7 +221,10 @@ df_check_key_map(df, df_map_vk_values)
 with open(enigo__keycodes_rs) as rsfile:
   content = rsfile.read()
 enigo_attrs = parse_rs_attr(content, blocking=("pub enum Key {", "}"))
-map_enigo_attrs = {"Enigo::" + k.strip(","): "#[" + attr_map[v] + "]" for k, v in enigo_attrs if v}
+map_enigo_attrs = {
+  "Enigo::" + key.strip(","): f"#[{attr_map[attr]}]" if attr else ""
+  for key, attr in enigo_attrs if "(" not in key
+}
 df_map_enigo_attrs = pl.DataFrame({
   "enigo": map_enigo_attrs.keys(),
   "enigo_attr": map_enigo_attrs.values(),
