@@ -9,8 +9,8 @@ pub fn vk_to_u8(value: &Vk) -> u8 {
     assert!(*(&{Vk::MouseLeft       }) as u8 == 0x01);
     assert!(*(&{Vk::MouseMiddle     }) as u8 == 0x04);
     assert!(*(&{Vk::MouseRight      }) as u8 == 0x02);
-    assert!(*(&{Vk::LeftMenu        }) as u8 == 0xA4);
     assert!(*(&{Vk::Alt             }) as u8 == 0x12);
+    assert!(*(&{Vk::LeftMenu        }) as u8 == 0xA4);
     assert!(*(&{Vk::RightMenu       }) as u8 == 0xA5);
     assert!(*(&{Vk::CapsLock        }) as u8 == 0x14);
     assert!(*(&{Vk::Control         }) as u8 == 0x11);
@@ -18,8 +18,8 @@ pub fn vk_to_u8(value: &Vk) -> u8 {
     assert!(*(&{Vk::RightControl    }) as u8 == 0xA3);
     assert!(*(&{Vk::LeftWin         }) as u8 == 0x5B);
     assert!(*(&{Vk::RightWin        }) as u8 == 0x5C);
-    assert!(*(&{Vk::LeftShift       }) as u8 == 0xA0);
     assert!(*(&{Vk::Shift           }) as u8 == 0x10);
+    assert!(*(&{Vk::LeftShift       }) as u8 == 0xA0);
     assert!(*(&{Vk::RightShift      }) as u8 == 0xA1);
     assert!(*(&{Vk::Oem3            }) as u8 == 0xC0);
     assert!(*(&{Vk::Oem5            }) as u8 == 0xDC);
@@ -181,8 +181,8 @@ impl crate::numeric::AsCode<Vk> for crate::numeric::Coder {
       0x01 => Some(Vk::MouseLeft       ),
       0x04 => Some(Vk::MouseMiddle     ),
       0x02 => Some(Vk::MouseRight      ),
-      0xA4 => Some(Vk::LeftMenu        ),
       0x12 => Some(Vk::Alt             ),
+      0xA4 => Some(Vk::LeftMenu        ),
       0xA5 => Some(Vk::RightMenu       ),
       0x14 => Some(Vk::CapsLock        ),
       0x11 => Some(Vk::Control         ),
@@ -190,8 +190,8 @@ impl crate::numeric::AsCode<Vk> for crate::numeric::Coder {
       0xA3 => Some(Vk::RightControl    ),
       0x5B => Some(Vk::LeftWin         ),
       0x5C => Some(Vk::RightWin        ),
-      0xA0 => Some(Vk::LeftShift       ),
       0x10 => Some(Vk::Shift           ),
+      0xA0 => Some(Vk::LeftShift       ),
       0xA1 => Some(Vk::RightShift      ),
       0xC0 => Some(Vk::Oem3            ),
       0xDC => Some(Vk::Oem5            ),

@@ -94,6 +94,24 @@ class ConversionGroups(TestCase):
       "LeftAlt,Keysym::Alt_L*,0xFFE9,Enigo::Alt,\n"
     ))
 
+  def test_each_group_needs_its_own_primary_key(self):
+    table = (
+      ";key,winput::Vk,vkcode,enigo::Key,fallback,\n"
+      "Shift,Vk::Shift{mark},0x10,Enigo::Shift{mark},ShiftLeft,\n"
+      "ShiftLeft,Vk::Shift,0x10,Enigo::Shift,Shift,\n"
+    )
+    self.assertEqual(check_table(StringIO(table.format(mark="*"))), [
+      "line 2: Shift has only starred keys. Give the group an unstarred key."
+    ])
+    self.assertEqual(check_table(StringIO(table.format(mark=""))), [])
+
+  def test_star_can_mark_a_shared_code_on_a_distinct_key(self):
+    self.assertEqual(check_table(StringIO(
+      ";key,winput::Vk,vkcode,winit::KeyCode,\n"
+      "Enter,Vk::Enter,0x0D,Enter,\n"
+      "NumpadEnter,Vk::Enter*,0x0D,NumpadEnter,\n"
+    )), [])
+
   def test_group_with_a_shared_starred_literal_uses_inheritance(self):
     rows = (
       "Alt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"

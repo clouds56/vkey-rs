@@ -134,6 +134,7 @@ def check_table(source: TextIO) -> list[str]:
 
     duplicates = {}
     group_primaries = {}
+    group_secondary = []
     for row in rows:
       resolved = {
         column: row.cells[column] if column in NUMERIC_COLUMNS else (
@@ -163,7 +164,7 @@ def check_table(source: TextIO) -> list[str]:
         if value == "-":
           continue
         if value.endswith("*"):
-          secondary.append((row.line, key, column, literal, code))
+          group_secondary.append((row.line, key, column, literal, code))
           continue
         primary_symbols[column].add(literal)
         if code is not None:
@@ -175,6 +176,10 @@ def check_table(source: TextIO) -> list[str]:
           errors.append(
             f"line {row.line}: {key} {column} repeats a primary code from line {first_line}. Use '*' when spellings differ."
           )
+
+    if group_secondary and not group_primaries:
+      errors.append(f"line {rows[0].line}: {key} has only starred keys. Give the group an unstarred key.")
+    secondary.extend(group_secondary)
 
   for line, key, column, literal, code in secondary:
     if literal not in primary_symbols[column] and code not in primary_codes[column]:

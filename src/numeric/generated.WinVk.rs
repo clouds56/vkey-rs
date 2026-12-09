@@ -9,8 +9,8 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_LBUTTON                        }).0 == 0x01);
     assert!((&{keys::VK_MBUTTON                        }).0 == 0x04);
     assert!((&{keys::VK_RBUTTON                        }).0 == 0x02);
-    assert!((&{keys::VK_LMENU                          }).0 == 0xA4);
     assert!((&{keys::VK_MENU                           }).0 == 0x12);
+    assert!((&{keys::VK_LMENU                          }).0 == 0xA4);
     assert!((&{keys::VK_RMENU                          }).0 == 0xA5);
     assert!((&{keys::VK_CAPITAL                        }).0 == 0x14);
     assert!((&{keys::VK_CONTROL                        }).0 == 0x11);
@@ -18,8 +18,8 @@ pub fn virtual_key_to_u16(value: &VIRTUAL_KEY) -> u16 {
     assert!((&{keys::VK_RCONTROL                       }).0 == 0xA3);
     assert!((&{keys::VK_LWIN                           }).0 == 0x5B);
     assert!((&{keys::VK_RWIN                           }).0 == 0x5C);
-    assert!((&{keys::VK_LSHIFT                         }).0 == 0xA0);
     assert!((&{keys::VK_SHIFT                          }).0 == 0x10);
+    assert!((&{keys::VK_LSHIFT                         }).0 == 0xA0);
     assert!((&{keys::VK_RSHIFT                         }).0 == 0xA1);
     assert!((&{keys::VK_OEM_3                          }).0 == 0xC0);
     assert!((&{keys::VK_OEM_5                          }).0 == 0xDC);
@@ -267,8 +267,8 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0x01 => Some(keys::VK_LBUTTON                        ),
       0x04 => Some(keys::VK_MBUTTON                        ),
       0x02 => Some(keys::VK_RBUTTON                        ),
-      0xA4 => Some(keys::VK_LMENU                          ),
       0x12 => Some(keys::VK_MENU                           ),
+      0xA4 => Some(keys::VK_LMENU                          ),
       0xA5 => Some(keys::VK_RMENU                          ),
       0x14 => Some(keys::VK_CAPITAL                        ),
       0x11 => Some(keys::VK_CONTROL                        ),
@@ -276,8 +276,8 @@ impl crate::numeric::AsCode<VIRTUAL_KEY> for crate::numeric::Coder {
       0xA3 => Some(keys::VK_RCONTROL                       ),
       0x5B => Some(keys::VK_LWIN                           ),
       0x5C => Some(keys::VK_RWIN                           ),
-      0xA0 => Some(keys::VK_LSHIFT                         ),
       0x10 => Some(keys::VK_SHIFT                          ),
+      0xA0 => Some(keys::VK_LSHIFT                         ),
       0xA1 => Some(keys::VK_RSHIFT                         ),
       0xC0 => Some(keys::VK_OEM_3                          ),
       0xDC => Some(keys::VK_OEM_5                          ),

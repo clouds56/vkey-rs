@@ -13,9 +13,9 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::MouseMiddle      => Enigo::MButton          ,
     #[cfg(target_os = "windows")]
     Vk::MouseRight       => Enigo::RButton          ,
+    Vk::Alt              => Enigo::Alt              ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Vk::LeftMenu         => Enigo::LMenu            ,
-    Vk::Alt              => Enigo::Alt              ,
     #[cfg(target_os = "windows")]
     Vk::RightMenu        => Enigo::RMenu            ,
     Vk::CapsLock         => Enigo::CapsLock         ,
@@ -26,8 +26,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::LeftWin          => Enigo::LWin             ,
     #[cfg(target_os = "windows")]
     Vk::RightWin         => Enigo::RWin             ,
-    Vk::LeftShift        => Enigo::LShift           ,
     Vk::Shift            => Enigo::Shift            ,
+    Vk::LeftShift        => Enigo::LShift           ,
     Vk::RightShift       => Enigo::RShift           ,
     #[cfg(target_os = "windows")]
     Vk::Oem3             => Enigo::OEM3             ,

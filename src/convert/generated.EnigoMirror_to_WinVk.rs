@@ -13,9 +13,9 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::MButton                      => keys::VK_MBUTTON                        ,
     #[cfg(for_windows)]
     Enigo::RButton                      => keys::VK_RBUTTON                        ,
+    Enigo::Alt                          => keys::VK_MENU                           ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::LMenu                        => keys::VK_LMENU                          ,
-    Enigo::Alt                          => keys::VK_MENU                           ,
     Enigo::Option                       => keys::VK_MENU                           ,
     #[cfg(for_windows)]
     Enigo::RMenu                        => keys::VK_RMENU                          ,
@@ -35,8 +35,8 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::RWin                         => keys::VK_RWIN                           ,
     #[cfg(for_macos)]
     Enigo::RCommand                     => keys::VK_RWIN                           ,
-    Enigo::LShift                       => keys::VK_LSHIFT                         ,
     Enigo::Shift                        => keys::VK_SHIFT                          ,
+    Enigo::LShift                       => keys::VK_LSHIFT                         ,
     Enigo::RShift                       => keys::VK_RSHIFT                         ,
     #[cfg(for_windows)]
     Enigo::OEM3                         => keys::VK_OEM_3                          ,

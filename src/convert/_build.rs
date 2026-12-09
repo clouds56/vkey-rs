@@ -192,7 +192,7 @@ impl crate::numeric::AsCode<{{ty}}> for crate::numeric::Coder {
   #[allow(unreachable_patterns)]
   fn from_code(code: Self::Code) -> Option<{{ty}}> {
     match code {
-      {%- for entry in entries|unique %}
+      {%- for entry in entries %}
       {{entry.1 | hex}} => Some({{ entry.0 | pad_right(*k_len) | apply_expr(value_expr) }}),
       {%- endfor %}
       _ => None,
@@ -651,6 +651,7 @@ impl Gen {
     let Some(code_info) = to.as_code_info() else {
       return String::new();
     };
+    let mut seen = HashSet::new();
     let map = csv.iter().filter_map(|line| {
       let k = from.get_line(line);
       let v = to.get_code(line).unwrap();
@@ -658,7 +659,7 @@ impl Gen {
         return None;
       }
       Some((from.parse_content_unchecked(k.text), to.parse_code_unchecked(v)))
-    }).collect::<Vec<_>>();
+    }).filter(|entry| seen.insert(entry.clone())).collect::<Vec<_>>();
     AsCodeImplTemplate::create(from.name(), code_info, from.as_value_expr())
       .build(map)
   }
