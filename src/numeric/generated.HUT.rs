@@ -155,6 +155,7 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x70065 => Some(KeyboardKeypad::KeyboardApplication                .usage()),
       0x7007C => Some(KeyboardKeypad::KeyboardCopy                       .usage()),
       0x7007B => Some(KeyboardKeypad::KeyboardCut                        .usage()),
+      0x700A4 => Some(KeyboardKeypad::KeyboardExSel                      .usage()),
       0x7007E => Some(KeyboardKeypad::KeyboardFind                       .usage()),
       0x70075 => Some(KeyboardKeypad::KeyboardHelp                       .usage()),
       0x70074 => Some(KeyboardKeypad::KeyboardExecute                    .usage()),
@@ -166,11 +167,14 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0xC00E2 => Some(Consumer::Mute                                     .usage()),
       0xC00E9 => Some(Consumer::VolumeIncrement                          .usage()),
       0xC00B8 => Some(Consumer::Eject                                    .usage()),
+      0xC00B3 => Some(Consumer::FastForward                              .usage()),
       0xC00CD => Some(Consumer::PlayPause                                .usage()),
+      0xC00B4 => Some(Consumer::Rewind                                   .usage()),
       0xC0183 => Some(Consumer::ALConsumerControlConfiguration           .usage()),
       0xC00B7 => Some(Consumer::Stop                                     .usage()),
       0xC00B5 => Some(Consumer::ScanNextTrack                            .usage()),
       0xC00B6 => Some(Consumer::ScanPreviousTrack                        .usage()),
+      0x100A9 => Some(GenericDesktop::SystemMicrophoneMute               .usage()),
       0xC0224 => Some(Consumer::ACBack                                   .usage()),
       0xC022A => Some(Consumer::ACBookmarks                              .usage()),
       0xC0225 => Some(Consumer::ACForward                                .usage()),
@@ -179,6 +183,11 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0xC0221 => Some(Consumer::ACSearch                                 .usage()),
       0xC0226 => Some(Consumer::ACStop                                   .usage()),
       0x7009B => Some(KeyboardKeypad::KeyboardCancel                     .usage()),
+      0xC0070 => Some(Consumer::DisplayBrightnessDecrement               .usage()),
+      0xC006F => Some(Consumer::DisplayBrightnessIncrement               .usage()),
+      0xC007A => Some(Consumer::KeyboardBrightnessDecrement              .usage()),
+      0xC007C => Some(Consumer::KeyboardBacklightOOC                     .usage()),
+      0xC0079 => Some(Consumer::KeyboardBrightnessIncrement              .usage()),
       0xC0194 => Some(Consumer::ALLocalMachineBrowser                    .usage()),
       0xC0192 => Some(Consumer::ALCalculator                             .usage()),
       0xC018A => Some(Consumer::ALEmailReader                            .usage()),
@@ -186,6 +195,7 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x70066 => Some(KeyboardKeypad::KeyboardPower                      .usage()),
       0x70046 => Some(KeyboardKeypad::KeyboardPrintScreen                .usage()),
       0x10082 => Some(GenericDesktop::SystemSleep                        .usage()),
+      0x7009A => Some(KeyboardKeypad::KeyboardSysReqAttention            .usage()),
       0x10083 => Some(GenericDesktop::SystemWakeUp                       .usage()),
       0x7008A => Some(KeyboardKeypad::KeyboardInternational4             .usage()),
       0x70088 => Some(KeyboardKeypad::KeyboardInternational2             .usage()),
@@ -195,6 +205,10 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x70093 => Some(KeyboardKeypad::KeyboardLANG4                      .usage()),
       0x70094 => Some(KeyboardKeypad::KeyboardLANG5                      .usage()),
       0x7008B => Some(KeyboardKeypad::KeyboardInternational5             .usage()),
+      0x10091 => Some(GenericDesktop::DpadDown                           .usage()),
+      0x10093 => Some(GenericDesktop::DpadLeft                           .usage()),
+      0x10092 => Some(GenericDesktop::DpadRight                          .usage()),
+      0x10090 => Some(GenericDesktop::DpadUp                             .usage()),
       _ => None,
     }
   }
@@ -345,6 +359,7 @@ fn test_code() {
   assert!((&{KeyboardKeypad::KeyboardApplication                .usage()}).usage_value() == 0x70065);
   assert!((&{KeyboardKeypad::KeyboardCopy                       .usage()}).usage_value() == 0x7007C);
   assert!((&{KeyboardKeypad::KeyboardCut                        .usage()}).usage_value() == 0x7007B);
+  assert!((&{KeyboardKeypad::KeyboardExSel                      .usage()}).usage_value() == 0x700A4);
   assert!((&{KeyboardKeypad::KeyboardFind                       .usage()}).usage_value() == 0x7007E);
   assert!((&{KeyboardKeypad::KeyboardHelp                       .usage()}).usage_value() == 0x70075);
   assert!((&{KeyboardKeypad::KeyboardExecute                    .usage()}).usage_value() == 0x70074);
@@ -356,11 +371,14 @@ fn test_code() {
   assert!((&{Consumer::Mute                                     .usage()}).usage_value() == 0xC00E2);
   assert!((&{Consumer::VolumeIncrement                          .usage()}).usage_value() == 0xC00E9);
   assert!((&{Consumer::Eject                                    .usage()}).usage_value() == 0xC00B8);
+  assert!((&{Consumer::FastForward                              .usage()}).usage_value() == 0xC00B3);
   assert!((&{Consumer::PlayPause                                .usage()}).usage_value() == 0xC00CD);
+  assert!((&{Consumer::Rewind                                   .usage()}).usage_value() == 0xC00B4);
   assert!((&{Consumer::ALConsumerControlConfiguration           .usage()}).usage_value() == 0xC0183);
   assert!((&{Consumer::Stop                                     .usage()}).usage_value() == 0xC00B7);
   assert!((&{Consumer::ScanNextTrack                            .usage()}).usage_value() == 0xC00B5);
   assert!((&{Consumer::ScanPreviousTrack                        .usage()}).usage_value() == 0xC00B6);
+  assert!((&{GenericDesktop::SystemMicrophoneMute               .usage()}).usage_value() == 0x100A9);
   assert!((&{Consumer::ACBack                                   .usage()}).usage_value() == 0xC0224);
   assert!((&{Consumer::ACBookmarks                              .usage()}).usage_value() == 0xC022A);
   assert!((&{Consumer::ACForward                                .usage()}).usage_value() == 0xC0225);
@@ -369,6 +387,11 @@ fn test_code() {
   assert!((&{Consumer::ACSearch                                 .usage()}).usage_value() == 0xC0221);
   assert!((&{Consumer::ACStop                                   .usage()}).usage_value() == 0xC0226);
   assert!((&{KeyboardKeypad::KeyboardCancel                     .usage()}).usage_value() == 0x7009B);
+  assert!((&{Consumer::DisplayBrightnessDecrement               .usage()}).usage_value() == 0xC0070);
+  assert!((&{Consumer::DisplayBrightnessIncrement               .usage()}).usage_value() == 0xC006F);
+  assert!((&{Consumer::KeyboardBrightnessDecrement              .usage()}).usage_value() == 0xC007A);
+  assert!((&{Consumer::KeyboardBacklightOOC                     .usage()}).usage_value() == 0xC007C);
+  assert!((&{Consumer::KeyboardBrightnessIncrement              .usage()}).usage_value() == 0xC0079);
   assert!((&{Consumer::ALLocalMachineBrowser                    .usage()}).usage_value() == 0xC0194);
   assert!((&{Consumer::ALCalculator                             .usage()}).usage_value() == 0xC0192);
   assert!((&{Consumer::ALEmailReader                            .usage()}).usage_value() == 0xC018A);
@@ -376,6 +399,7 @@ fn test_code() {
   assert!((&{KeyboardKeypad::KeyboardPower                      .usage()}).usage_value() == 0x70066);
   assert!((&{KeyboardKeypad::KeyboardPrintScreen                .usage()}).usage_value() == 0x70046);
   assert!((&{GenericDesktop::SystemSleep                        .usage()}).usage_value() == 0x10082);
+  assert!((&{KeyboardKeypad::KeyboardSysReqAttention            .usage()}).usage_value() == 0x7009A);
   assert!((&{GenericDesktop::SystemWakeUp                       .usage()}).usage_value() == 0x10083);
   assert!((&{KeyboardKeypad::KeyboardInternational4             .usage()}).usage_value() == 0x7008A);
   assert!((&{KeyboardKeypad::KeyboardInternational2             .usage()}).usage_value() == 0x70088);
@@ -385,4 +409,8 @@ fn test_code() {
   assert!((&{KeyboardKeypad::KeyboardLANG4                      .usage()}).usage_value() == 0x70093);
   assert!((&{KeyboardKeypad::KeyboardLANG5                      .usage()}).usage_value() == 0x70094);
   assert!((&{KeyboardKeypad::KeyboardInternational5             .usage()}).usage_value() == 0x7008B);
+  assert!((&{GenericDesktop::DpadDown                           .usage()}).usage_value() == 0x10091);
+  assert!((&{GenericDesktop::DpadLeft                           .usage()}).usage_value() == 0x10093);
+  assert!((&{GenericDesktop::DpadRight                          .usage()}).usage_value() == 0x10092);
+  assert!((&{GenericDesktop::DpadUp                             .usage()}).usage_value() == 0x10090);
 }

@@ -35,6 +35,30 @@ fn left_alt_aliases_preserve_the_explicit_menu_keysym() {
   assert_eq!(Keysym::Menu.convert_key::<Key>(), None);
 }
 
+#[cfg(feature = "mirror_winput_vk")]
+#[test]
+fn context_menu_maps_to_the_x11_menu_keysym() {
+  use vkey::mirror::winput::Vk;
+
+  assert_eq!(Vk::Apps.convert_key::<Keysym>(), Some(Keysym::Menu));
+}
+
+#[cfg(all(feature = "mirror_winput_vk", any(feature = "target_linux", feature = "target_windows")))]
+#[test]
+fn system_request_prefers_the_source_backends_alias() {
+  use vkey::mirror::winput::Vk;
+
+  assert_eq!(Vk::Attn.convert_key::<Keysym>(), Some(Keysym::Sys_Req));
+  #[cfg(feature = "target_linux")]
+  assert_eq!(Keysym::Sys_Req.convert_key::<Key>(), Some(Key::SysReq));
+  #[cfg(feature = "target_windows")]
+  assert_eq!(Vk::Attn.convert_key::<Key>(), Some(Key::Attn));
+  #[cfg(all(feature = "target_windows", not(feature = "target_linux")))]
+  assert_eq!(Keysym::Sys_Req.convert_key::<Key>(), Some(Key::Attn));
+  #[cfg(all(feature = "target_linux", not(feature = "target_windows")))]
+  assert_eq!(Vk::Attn.convert_key::<Key>(), Some(Key::SysReq));
+}
+
 #[test]
 fn shared_keysyms_use_explicit_enigo_priorities() {
   #[cfg(any(feature = "target_windows", feature = "target_linux"))]

@@ -28,7 +28,17 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::LShift         => CGKeyCode( KeyCode::SHIFT                      ),
     Enigo::Shift          => CGKeyCode( KeyCode::SHIFT                      ),
     Enigo::RShift         => CGKeyCode( KeyCode::RIGHT_SHIFT                ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM3           => CGKeyCode( KeyCodeExt::kVK_ANSI_Grave          ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM5           => CGKeyCode( KeyCodeExt::kVK_ANSI_Backslash      ),
     Enigo::Backspace      => CGKeyCode( KeyCode::DELETE                     ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM4           => CGKeyCode( KeyCodeExt::kVK_ANSI_LeftBracket    ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM6           => CGKeyCode( KeyCodeExt::kVK_ANSI_RightBracket   ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEMComma       => CGKeyCode( KeyCodeExt::kVK_ANSI_Comma          ),
     #[cfg(target_os = "windows")]
     Enigo::Num0           => CGKeyCode( KeyCodeExt::kVK_ANSI_0              ),
     #[cfg(target_os = "windows")]
@@ -50,6 +60,10 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     #[cfg(target_os = "windows")]
     Enigo::Num9           => CGKeyCode( KeyCodeExt::kVK_ANSI_9              ),
     Enigo::Return         => CGKeyCode( KeyCode::RETURN                     ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEMPlus        => CGKeyCode( KeyCodeExt::kVK_ANSI_Equal          ),
+    #[cfg(target_os = "windows")]
+    Enigo::AbntC1         => CGKeyCode( CGKeyCode(0x5E).0                   ),
     #[cfg(target_os = "windows")]
     Enigo::A              => CGKeyCode( KeyCodeExt::kVK_ANSI_A              ),
     #[cfg(target_os = "windows")]
@@ -102,6 +116,16 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::Y              => CGKeyCode( KeyCodeExt::kVK_ANSI_Y              ),
     #[cfg(target_os = "windows")]
     Enigo::Z              => CGKeyCode( KeyCodeExt::kVK_ANSI_Z              ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEMMinus       => CGKeyCode( KeyCodeExt::kVK_ANSI_Minus          ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEMPeriod      => CGKeyCode( KeyCodeExt::kVK_ANSI_Period         ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM7           => CGKeyCode( KeyCodeExt::kVK_ANSI_Quote          ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM1           => CGKeyCode( KeyCodeExt::kVK_ANSI_Semicolon      ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEM2           => CGKeyCode( KeyCodeExt::kVK_ANSI_Slash          ),
     Enigo::Space          => CGKeyCode( KeyCode::SPACE                      ),
     Enigo::Tab            => CGKeyCode( KeyCode::TAB                        ),
     Enigo::DownArrow      => CGKeyCode( KeyCode::DOWN_ARROW                 ),
@@ -136,6 +160,8 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::F9             => CGKeyCode( KeyCode::F9                         ),
     #[cfg(target_os = "macos")]
     Enigo::Function       => CGKeyCode( KeyCode::FUNCTION                   ),
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
+    Enigo::Numlock        => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadClear    ),
     #[cfg(target_os = "windows")]
     Enigo::Numpad0        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        ),
     #[cfg(target_os = "windows")]
@@ -158,6 +184,8 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::Numpad9        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        ),
     #[cfg(target_os = "windows")]
     Enigo::Add            => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     ),
+    #[cfg(target_os = "windows")]
+    Enigo::Separator      => CGKeyCode( CGKeyCode(0x5F).0                   ),
     #[cfg(target_os = "windows")]
     Enigo::Decimal        => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  ),
     #[cfg(target_os = "windows")]
