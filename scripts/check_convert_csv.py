@@ -112,8 +112,11 @@ def check_table(source: TextIO) -> list[str]:
         value = row.cells[column]
         if donor is not None and row is not donor and value != "-":
           errors.append(f"line {row.line}: {key} {column} must use '-' for the value on line {donor.line}")
-        if len(values) > 1 and not value:
-          errors.append(f"line {row.line}: {key} {column} has multiple values in the group and needs a literal on each row")
+        elif not value:
+          if len(values) > 1:
+            errors.append(f"line {row.line}: {key} {column} has multiple values in the group and needs a literal on each row")
+          else:
+            errors.append(f"line {row.line}: {key} {column} is empty. Use an explicit marker such as todo!() or na!().")
         if value == "-" and column not in inherited:
           errors.append(f"line {row.line}: {key} {column} requires one literal value to use '-'")
         if "*" in value and (

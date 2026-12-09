@@ -1,7 +1,7 @@
 from io import StringIO
 from unittest import TestCase
 
-from check_convert_csv import check_table
+from check_convert_csv import SOURCE_CODES, check_table
 
 
 HEADER = ";key,xkeysym::Keysym,keysym_code,enigo::Key,\n"
@@ -34,6 +34,21 @@ class ConversionGroups(TestCase):
       "LeftAlt,,,Enigo::Option,\n"
     )
     self.assertIn("line 4: LeftAlt xkeysym::Keysym has multiple values in the group", errors)
+
+  def test_each_key_column_rejects_a_blank_even_without_a_literal(self):
+    for column in SOURCE_CODES:
+      with self.subTest(column=column):
+        source = StringIO(f";key,{column},\nExample, ,\n")
+        self.assertEqual(check_table(source), [
+          f"line 2: Example {column} is empty. Use an explicit marker such as todo!() or na!()."
+        ])
+
+  def test_markers_and_optional_columns(self):
+    errors = check_table(StringIO(
+      ";key,xkeysym::Keysym,keysym_code,winit::KeyCode,enigo::Key,#[cfg(enigo::Key)],fallback,\n"
+      "Example,todo!(Keysym),,na!(Winit),none!(Enigo),,,\n"
+    ))
+    self.assertEqual(errors, [])
 
   def test_placeholder_conflicts_with_a_literal(self):
     self.assertIn("todo!(Keysym) alongside a value", self.check(

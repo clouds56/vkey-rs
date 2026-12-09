@@ -7,7 +7,9 @@ const NUMBER_FOR_SYMBOL: [(usize, usize); 5] = [(0, 1), (2, 4), (3, 4), (8, 9), 
 // A literal names a code, optionally with a lower source priority (`*`).
 // `-` inherits a single literal from the same key and is also secondary.
 // Numeric codes stay explicit on every row, including rows with inherited symbols.
-// Empty cells stay empty. A key fallback is a separate, one-hop lookup.
+// Symbolic columns use placeholders like `todo!()` and `na!()` for missing values.
+// Unknown numeric codes, platform conditions, and fallback fields can be blank.
+// A key fallback is a separate, one-hop lookup.
 // Keys are qualified as `01_Mouse::MouseLeft` for sorting and lookup.
 
 #[derive(Clone, Copy)]

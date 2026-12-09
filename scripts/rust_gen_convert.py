@@ -20,7 +20,7 @@ columns = [
   ("key",        ";key"                   , ""),
   ("hut",        "hut::HUT"               , "todo!(HUT)"),
   ("hut_value",  "hkcode"                 , ""),
-  ("winput",     "winput::Vk"             , "na!(Vk)"),
+  ("winput",     "winput::Vk"             , "todo!(Vk)"),
   ("vk",         "windows::VIRTUAL_KEY"   , "todo!(VK_)"),
   ("vk_value",   "vkcode"                 , ""),
   ("make1_value","make1code"            , ""),
@@ -30,8 +30,8 @@ columns = [
   ("keysym_value","keysym_code"           , ""),
   ("cg",         "macos::KeyCode"         , "todo!(CG)"),
   ("cg_value",   "cgcode"                 , ""),
-  ("winit",      "winit::KeyCode"         , ""),
-  ("bevy",       "bevy_input::keyboard::KeyCode", ""),
+  ("winit",      "winit::KeyCode"         , "todo!(Winit)"),
+  ("bevy",       "bevy_input::keyboard::KeyCode", "todo!(Bevy)"),
   ("fallback",   "fallback"               , ""),
 ]
 col_map = {col[0]: col[1] for col in columns}
