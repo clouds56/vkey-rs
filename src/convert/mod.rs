@@ -2,6 +2,8 @@
 
 #[path = "generated._index.rs"]
 pub mod _impls;
+#[cfg(dep_bevy)]
+mod bevy;
 
 pub trait Convert<F, T> {
   fn convert(from: F) -> Option<T>;
@@ -25,6 +27,12 @@ pub trait ConvertExt: Sized {
   }
 }
 
+#[cfg(dep_bevy)]
+impl ConvertExt for crate::deps::bevy::KeyCode {}
+#[cfg(dep_bevy)]
+impl ConvertExt for crate::mirror::winit::KeyCode {}
+#[cfg(dep_bevy)]
+impl ConvertExt for crate::mirror::winit::PhysicalKey {}
 #[cfg(mirror_winput_vk)]
 impl ConvertExt for crate::mirror::winput::Vk {}
 #[cfg(mirror_windows_vk)]
