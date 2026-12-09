@@ -3,7 +3,7 @@
 use vkey::{
   ConvertExt,
   deps::xkeysym::Keysym,
-  mirror::{enigo::Key, macos::KeyCode, macos_ext::CGKeyCode},
+  mirror::{enigo::Key, macos::KeyCode, macos_ext::{CGKeyCode, KeyCodeExt}},
 };
 
 #[test]
@@ -43,4 +43,31 @@ fn shared_keysyms_use_explicit_enigo_priorities() {
   assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ScriptSwitch));
   #[cfg(all(feature = "target_windows", not(feature = "target_linux")))]
   assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ModeChange));
+}
+
+#[test]
+fn keypad_enter_uses_the_unsided_enigo_return() {
+  assert_eq!(Keysym::KP_Enter.convert_key::<Key>(), Some(Key::Return));
+  assert_eq!(CGKeyCode::from(KeyCodeExt::kVK_ANSI_KeypadEnter).convert_key::<Key>(), Some(Key::Return));
+  assert_eq!(Key::Return.convert_key::<Keysym>(), Some(Keysym::Return));
+  assert_eq!(Key::Return.convert_key::<CGKeyCode>(), Some(CGKeyCode::new(KeyCode::RETURN)));
+}
+
+#[cfg(feature = "target_windows")]
+#[test]
+#[allow(deprecated)]
+fn windows_aliases_inherit_the_group_keysym() {
+  assert_eq!(Key::Hangeul.convert_key::<Keysym>(), Some(Keysym::Hangul));
+  assert_eq!(Keysym::Hangul.convert_key::<Key>(), Some(Key::Hangul));
+  assert_eq!(Key::Snapshot.convert_key::<Keysym>(), Some(Keysym::Print));
+  assert_eq!(Keysym::Print.convert_key::<Key>(), Some(Key::PrintScr));
+}
+
+#[cfg(all(feature = "target_linux", feature = "mirror_winput_vk"))]
+#[test]
+fn script_switch_inherits_the_group_virtual_key() {
+  use vkey::mirror::winput::Vk;
+
+  assert_eq!(Key::ScriptSwitch.convert_key::<Vk>(), Some(Vk::ModeChange));
+  assert_eq!(Vk::ModeChange.convert_key::<Key>(), Some(Key::ModeChange));
 }

@@ -13,9 +13,9 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::MButton                      => keys::VK_MBUTTON                        ,
     #[cfg(target_os = "windows")]
     Enigo::RButton                      => keys::VK_RBUTTON                        ,
+    Enigo::Alt                          => keys::VK_MENU                           ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::LMenu                        => keys::VK_LMENU                          ,
-    Enigo::Alt                          => keys::VK_MENU                           ,
     Enigo::Option                       => keys::VK_MENU                           ,
     #[cfg(target_os = "windows")]
     Enigo::RMenu                        => keys::VK_RMENU                          ,
@@ -35,8 +35,8 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::RWin                         => keys::VK_RWIN                           ,
     #[cfg(target_os = "macos")]
     Enigo::RCommand                     => keys::VK_RWIN                           ,
-    Enigo::LShift                       => keys::VK_LSHIFT                         ,
     Enigo::Shift                        => keys::VK_SHIFT                          ,
+    Enigo::LShift                       => keys::VK_LSHIFT                         ,
     Enigo::RShift                       => keys::VK_RSHIFT                         ,
     #[cfg(target_os = "windows")]
     Enigo::OEM3                         => keys::VK_OEM_3                          ,
@@ -347,6 +347,8 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::Hangul                       => keys::VK_HANGUL                         ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Hanja                        => keys::VK_HANJA                          ,
+    #[cfg(target_os = "linux")]
+    Enigo::ScriptSwitch                 => keys::VK_MODECHANGE                     ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::ModeChange                   => keys::VK_MODECHANGE                     ,
     #[cfg(target_os = "windows")]

@@ -5,22 +5,12 @@ pub fn make1code_to_u32(value: &Make1Code) -> u32 {
   #[allow(unused_parens)]
   const {
     assert!((&{Make1Code( 0x38   )}).0 == 0x38);
-    assert!((&{Make1Code( 0x38   )}).0 == 0x38);
-    assert!((&{Make1Code( 0x38   )}).0 == 0x38);
-    assert!((&{Make1Code( 0xE038 )}).0 == 0xE038);
     assert!((&{Make1Code( 0xE038 )}).0 == 0xE038);
     assert!((&{Make1Code( 0x3A   )}).0 == 0x3A);
     assert!((&{Make1Code( 0x1D   )}).0 == 0x1D);
-    assert!((&{Make1Code( 0x1D   )}).0 == 0x1D);
     assert!((&{Make1Code( 0xE01D )}).0 == 0xE01D);
     assert!((&{Make1Code( 0xE05B )}).0 == 0xE05B);
-    assert!((&{Make1Code( 0xE05B )}).0 == 0xE05B);
-    assert!((&{Make1Code( 0xE05B )}).0 == 0xE05B);
-    assert!((&{Make1Code( 0xE05B )}).0 == 0xE05B);
-    assert!((&{Make1Code( 0xE05B )}).0 == 0xE05B);
     assert!((&{Make1Code( 0xE05C )}).0 == 0xE05C);
-    assert!((&{Make1Code( 0xE05C )}).0 == 0xE05C);
-    assert!((&{Make1Code( 0x2A   )}).0 == 0x2A);
     assert!((&{Make1Code( 0x2A   )}).0 == 0x2A);
     assert!((&{Make1Code( 0x36   )}).0 == 0x36);
     assert!((&{Make1Code( 0x29   )}).0 == 0x29);
@@ -89,7 +79,6 @@ pub fn make1code_to_u32(value: &Make1Code) -> u32 {
     assert!((&{Make1Code( 0xE051 )}).0 == 0xE051);
     assert!((&{Make1Code( 0xE049 )}).0 == 0xE049);
     assert!((&{Make1Code( 0x46   )}).0 == 0x46);
-    assert!((&{Make1Code( 0x46   )}).0 == 0x46);
     assert!((&{Make1Code( 0x3B   )}).0 == 0x3B);
     assert!((&{Make1Code( 0x44   )}).0 == 0x44);
     assert!((&{Make1Code( 0x57   )}).0 == 0x57);
@@ -132,7 +121,6 @@ pub fn make1code_to_u32(value: &Make1Code) -> u32 {
     assert!((&{Make1Code( 0xE01C )}).0 == 0xE01C);
     assert!((&{Make1Code( 0x37   )}).0 == 0x37);
     assert!((&{Make1Code( 0x4A   )}).0 == 0x4A);
-    assert!((&{Make1Code( 0x4C   )}).0 == 0x4C);
     assert!((&{Make1Code( 0xE05D )}).0 == 0xE05D);
     assert!((&{Make1Code( 0x63   )}).0 == 0x63);
     assert!((&{Make1Code( 0x62   )}).0 == 0x62);
@@ -157,23 +145,17 @@ pub fn make1code_to_u32(value: &Make1Code) -> u32 {
     assert!((&{Make1Code( 0xE06C )}).0 == 0xE06C);
     assert!((&{Make1Code( 0xE11D )}).0 == 0xE11D);
     assert!((&{Make1Code( 0x54   )}).0 == 0x54);
-    assert!((&{Make1Code( 0x54   )}).0 == 0x54);
     assert!((&{Make1Code( 0xE05F )}).0 == 0xE05F);
     assert!((&{Make1Code( 0xE063 )}).0 == 0xE063);
     assert!((&{Make1Code( 0x5D   )}).0 == 0x5D);
     assert!((&{Make1Code( 0x5B   )}).0 == 0x5B);
-    assert!((&{Make1Code( 0x62   )}).0 == 0x62);
     assert!((&{Make1Code( 0x5E   )}).0 == 0x5E);
     assert!((&{Make1Code( 0x5F   )}).0 == 0x5F);
-    assert!((&{Make1Code( 0x5F   )}).0 == 0x5F);
-    assert!((&{Make1Code( 0x5E   )}).0 == 0x5E);
-    assert!((&{Make1Code( 0x5B   )}).0 == 0x5B);
     assert!((&{Make1Code( 0x5C   )}).0 == 0x5C);
     assert!((&{Make1Code( 0x7B   )}).0 == 0x7B);
     assert!((&{Make1Code( 0x6F   )}).0 == 0x6F);
     assert!((&{Make1Code( 0x71   )}).0 == 0x71);
     assert!((&{Make1Code( 0x5A   )}).0 == 0x5A);
-    assert!((&{Make1Code( 0x5D   )}).0 == 0x5D);
   }
   value.0
 }

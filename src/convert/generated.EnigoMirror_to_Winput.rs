@@ -13,9 +13,9 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::MButton           => Vk::MouseMiddle     ,
     #[cfg(for_windows)]
     Enigo::RButton           => Vk::MouseRight      ,
+    Enigo::Alt               => Vk::Alt             ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::LMenu             => Vk::LeftMenu        ,
-    Enigo::Alt               => Vk::Alt             ,
     Enigo::Option            => Vk::Alt             ,
     #[cfg(for_windows)]
     Enigo::RMenu             => Vk::RightMenu       ,
@@ -35,8 +35,8 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::RWin              => Vk::RightWin        ,
     #[cfg(for_macos)]
     Enigo::RCommand          => Vk::RightWin        ,
-    Enigo::LShift            => Vk::LeftShift       ,
     Enigo::Shift             => Vk::Shift           ,
+    Enigo::LShift            => Vk::LeftShift       ,
     Enigo::RShift            => Vk::RightShift      ,
     #[cfg(for_windows)]
     Enigo::OEM3              => Vk::Oem3            ,
@@ -289,6 +289,8 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::Hangul            => Vk::Kana            ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Hanja             => Vk::Kanji           ,
+    #[cfg(for_linux)]
+    Enigo::ScriptSwitch      => Vk::ModeChange      ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::ModeChange        => Vk::ModeChange      ,
     #[cfg(for_windows)]

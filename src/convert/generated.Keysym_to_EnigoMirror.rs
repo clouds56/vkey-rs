@@ -269,10 +269,15 @@ pub fn keysym_to_enigo(value: Keysym) -> Option<Enigo> {
     Keysym::Super_R               => Enigo::RCommand         ,
     #[cfg(all(for_windows, not(any(for_linux))))]
     Keysym::Scroll_Lock           => Enigo::Scroll           ,
+    #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
+    Keysym::Print                 => Enigo::Snapshot         ,
+    #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
+    Keysym::Hangul                => Enigo::Hangeul          ,
     #[cfg(all(any(for_windows, for_linux), not(any(for_linux))))]
     Keysym::Mode_switch           => Enigo::ModeChange       ,
     #[cfg(not(any(for_windows, for_macos)))]
     Keysym::Alt_R                 => Enigo::Alt              ,
+    Keysym::KP_Enter              => Enigo::Return           ,
     _ => return None,
   };
   Some(result)

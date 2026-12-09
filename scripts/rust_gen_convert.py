@@ -1,7 +1,10 @@
 # %% import and const def
+import csv
 from dataclasses import dataclass
 from pathlib import Path
 import polars as pl
+
+from check_convert_csv import NUMERIC_COLUMNS, require_valid_table
 
 workspace_dir = Path(__file__).parent.parent
 csv_filename = workspace_dir / 'src/convert/convert.csv'
@@ -18,7 +21,7 @@ columns = [
   ("key",        ";key"                   , ""),
   ("hut",        "hut::HUT"               , "todo!(HUT)"),
   ("hut_value",  "hkcode"                 , ""),
-  ("winput",     "winput::Vk"             , "na!(Vk)"),
+  ("winput",     "winput::Vk"             , "todo!(Vk)"),
   ("vk",         "windows::VIRTUAL_KEY"   , "todo!(VK_)"),
   ("vk_value",   "vkcode"                 , ""),
   ("make1_value","make1code"            , ""),
@@ -28,8 +31,8 @@ columns = [
   ("keysym_value","keysym_code"           , ""),
   ("cg",         "macos::KeyCode"         , "todo!(CG)"),
   ("cg_value",   "cgcode"                 , ""),
-  ("winit",      "winit::KeyCode"         , ""),
-  ("bevy",       "bevy_input::keyboard::KeyCode", ""),
+  ("winit",      "winit::KeyCode"         , "todo!(Winit)"),
+  ("bevy",       "bevy_input::keyboard::KeyCode", "todo!(Bevy)"),
   ("fallback",   "fallback"               , ""),
 ]
 col_map = {col[0]: col[1] for col in columns}
@@ -43,33 +46,25 @@ def load_csv(filename: str):
   return df
 
 def save_csv(df: pl.DataFrame, filename: Path):
-  adj = 0
-  def get_col_name(col: str, length: int):
-    nonlocal adj
-    col_name = col_map.get(col, col)
-    padding = length - len(col_name) + adj
-    adj = min(0, padding)
-    if col.endswith('code') or col.endswith('_value'):
-      col_name = " " * (padding - 1) + col_name + " " * min(padding, 1)
-    else:
-      col_name = " " * min(padding, 1) + col_name + " " * (padding - 1)
-    return col_name
-  def pad_left_col(col: str, length: int):
-    if col.endswith('code') or col.endswith('_value'):
-      return pl.col(col).str.pad_start(length - 1 if length >= 10 else length - 2).str.pad_end(length)
-    return pl.col(col).str.pad_end(length - 1 if length >= 10 else length - 2).str.pad_start(length)
-  filename = str(filename) + ".new"
   df = df_fill_na(df)
-  max_col_lengths = df.select([
-    pl.col(col).str.len_chars().max().alias(col) for col in df.columns
-  ]).to_dicts()[0]
-  max_col_lengths = {
-    k: int((v + 1) * 1.1 + 2) if v > 10 else v + 4 for k, v in max_col_lengths.items()
-  }
+  lengths = df.select(pl.all().str.len_chars().max()).row(0)
+  headers = [col_map.get(column, column) for column in df.columns]
+  widths = []
+  for header, length in zip(headers, lengths, strict=True):
+    length = length or 0
+    padded = int((length + 1) * 1.1 + 2) if length > 10 else length + 4
+    widths.append(max(padded, len(header) + 2))
 
-  df.select([
-    pad_left_col(col, max_col_lengths[col]).alias(get_col_name(col, max_col_lengths[col])) for col in df.columns
-  ]+[pl.lit(None).alias(" ")]).write_csv(filename)
+  def format_row(row):
+    return [
+      f"{value:>{width - 1}} " if header in NUMERIC_COLUMNS else f" {value:<{width - 1}}"
+      for header, width, value in zip(headers, widths, row, strict=True)
+    ] + [""]
+
+  with filename.with_suffix(filename.suffix + ".new").open("w", encoding="utf-8", newline="") as output:
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(format_row(headers))
+    writer.writerows(format_row(row) for row in df.iter_rows())
 
 def parse_rs_blocking(code: str, blocking: tuple[str, str] | None = None) -> list[str]:
   result = []
@@ -132,14 +127,18 @@ def parse_rs_const(code: str, line_starts: str = "const ", line_contains: str = 
       result.append((key, value))
   return result
 
+def resolved_code(column: str) -> pl.Expr:
+  value = pl.col(column).str.strip_chars_end("*")
+  donor = value.filter(value != "-").first().over("key")
+  return pl.when(value == "-").then(donor).otherwise(value).alias(column)
+
 def df_check_key_map(df: pl.DataFrame, df_map: pl.DataFrame):
   col_key = df_map.columns[0]
   col_value = df_map.columns[1]
   col_key_right = f"{col_key}_right"
   col_value_right = f"{col_value}_right"
-  mismatched_keys = df.with_columns(
-    pl.col(col_key).str.strip_chars('*').alias("_key"),
-  ).join(df_map, left_on="_key", right_on=col_key, how="right", nulls_equal=True).select([col_key, col_value, col_key_right, col_value_right]).filter(pl.col(col_value).eq_missing(pl.col(col_value_right)).not_())
+  resolved = df.with_columns(resolved_code(col_key).alias("_key"), resolved_code(col_value))
+  mismatched_keys = resolved.join(df_map, left_on="_key", right_on=col_key, how="right", nulls_equal=True).select([col_key, col_value, col_key_right, col_value_right]).filter(pl.col(col_value).eq_missing(pl.col(col_value_right)).not_())
   if not mismatched_keys.is_empty():
     print(f"Mismatch found in {col_key} => {col_value} mapping:")
     print(mismatched_keys)
@@ -156,15 +155,16 @@ def df_insert_key_map(df: pl.DataFrame, df_map: pl.DataFrame, after: str, defaul
     return df
   df1 = df.select(pl.col(col_key).str.strip_chars('*')).join(
     df_map, how="left", on=col_key, maintain_order="left", validate="m:1"
-  ).select(col_value).fill_null(pl.lit(default))
+  ).select(col_value)
   df = df.select(df.columns)
+  values = df1[col_value]
   if col_value in df.columns:
-    values = df1[col_value].zip_with(df[col_value].eq("-").fill_null(False).not_(), df[col_value])
-    df.replace_column(df.get_column_index(col_value), values)
+    values = values.zip_with(values.is_not_null(), df[col_value])
+    df.replace_column(df.get_column_index(col_value), values.fill_null(default))
   else:
     index = df.get_column_index(after)
     print(df.columns, after, index)
-    df = df.insert_column(index, df1[col_value])
+    df = df.insert_column(index, values.fill_null(default))
   return df
 
 def df_fill_na(df: pl.DataFrame):
@@ -201,6 +201,7 @@ attr_map = {
 }
 
 # %% load csv
+require_valid_table(csv_filename)
 df = load_csv(csv_filename)
 save_csv(df, csv_filename)
 
@@ -435,7 +436,7 @@ def check_numeric_cache(df: pl.DataFrame, cdef: CodeDef):
     # The lookup can also omit an E0 prefix supplied by a keyboard event.
     df = df.filter(~pl.col("vk").str.ends_with('*').fill_null(False))
   fields = [cdef.col_key, cdef.col_value]
-  for key, value in df_as_null(df.select(fields)).drop_nulls().iter_rows():
+  for key, value in df_as_null(df.with_columns(resolved_code(cdef.col_key)).select(fields)).drop_nulls().iter_rows():
     expected = cached.get(key.rstrip('*'))
     if expected and int(value, 0) not in expected:
       reference = ", ".join(f"{code:#x}" for code in sorted(expected))

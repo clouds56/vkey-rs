@@ -168,6 +168,7 @@ pub fn cgkeycode_to_enigo(value: CGKeyCode) -> Option<Enigo> {
     k if k == CGKeyCode( KeyCode::RIGHT_COMMAND              ) => Enigo::RWin          ,
     #[cfg(not(any(for_macos, for_windows)))]
     k if k == CGKeyCode( KeyCode::RIGHT_OPTION               ) => Enigo::Alt           ,
+    k if k == CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEnter    ) => Enigo::Return        ,
     _ => return None,
   };
   Some(result)

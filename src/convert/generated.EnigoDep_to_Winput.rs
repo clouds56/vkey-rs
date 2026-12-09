@@ -13,9 +13,9 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::MButton           => Vk::MouseMiddle     ,
     #[cfg(target_os = "windows")]
     Enigo::RButton           => Vk::MouseRight      ,
+    Enigo::Alt               => Vk::Alt             ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::LMenu             => Vk::LeftMenu        ,
-    Enigo::Alt               => Vk::Alt             ,
     Enigo::Option            => Vk::Alt             ,
     #[cfg(target_os = "windows")]
     Enigo::RMenu             => Vk::RightMenu       ,
@@ -35,8 +35,8 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::RWin              => Vk::RightWin        ,
     #[cfg(target_os = "macos")]
     Enigo::RCommand          => Vk::RightWin        ,
-    Enigo::LShift            => Vk::LeftShift       ,
     Enigo::Shift             => Vk::Shift           ,
+    Enigo::LShift            => Vk::LeftShift       ,
     Enigo::RShift            => Vk::RightShift      ,
     #[cfg(target_os = "windows")]
     Enigo::OEM3              => Vk::Oem3            ,
@@ -289,6 +289,8 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::Hangul            => Vk::Kana            ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Hanja             => Vk::Kanji           ,
+    #[cfg(target_os = "linux")]
+    Enigo::ScriptSwitch      => Vk::ModeChange      ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::ModeChange        => Vk::ModeChange      ,
     #[cfg(target_os = "windows")]

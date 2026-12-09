@@ -8,7 +8,6 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCode::RIGHT_OPTION               )}).0 == 0x3D);
     assert!((&{CGKeyCode( KeyCode::CAPS_LOCK                  )}).0 == 0x39);
     assert!((&{CGKeyCode( KeyCode::CONTROL                    )}).0 == 0x3B);
-    assert!((&{CGKeyCode( KeyCode::CONTROL                    )}).0 == 0x3B);
     assert!((&{CGKeyCode( KeyCode::RIGHT_CONTROL              )}).0 == 0x3E);
     assert!((&{CGKeyCode( KeyCode::COMMAND                    )}).0 == 0x37);
     assert!((&{CGKeyCode( KeyCode::RIGHT_COMMAND              )}).0 == 0x36);
