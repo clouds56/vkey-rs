@@ -20,27 +20,28 @@ path = "scripts/example_gen_numeric.rs"
 required-features = ["full"]
 
 [dependencies]
-bitflags = { version = "2.9.0", optional = true }
+bitflags = { version = "2.13.2", optional = true }
 bevy_input = { version = "0.20", default-features = false, features = ["keyboard", "std"], optional = true }
-enigo = { version = "0.3.0", default-features = false, optional = true }
-num_enum = { version = "0.7.3", optional = true }
-serde = { version = "1.0.219", features = ["derive"], optional = true }
-smol_str = { version = "0.3.2", optional = true }
-thiserror = "2.0.12"
+enigo_03 = { package = "enigo", version = "0.3.0", default-features = false, optional = true }
+enigo_06 = { package = "enigo", version = "0.6.1", default-features = false, optional = true }
+num_enum = { version = "0.7.6", optional = true }
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+smol_str = { version = "0.3.7", optional = true }
+thiserror = "2.0.21"
 xkeysym = { version = "0.2.1", optional = true }
 
 hut_03 = { package = "hut", version = "0.3.0", default-features = false, optional = true }
 hut_04 = { package = "hut", version = "0.4.0", default-features = false, optional = true }
+hut_05 = { package = "hut", version = "0.5.0", default-features = false, optional = true }
+hut_06 = { package = "hut", version = "0.6.0", default-features = false, optional = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-windows = { version = "0.61", optional = true, features = ["Win32_UI_Input_KeyboardAndMouse"] }
+windows_061 = { package = "windows", version = "0.61", optional = true, features = ["Win32_UI_Input_KeyboardAndMouse"] }
+windows_0101 = { package = "windows", version = "0.101.0", optional = true, features = ["Win32_UI_Input_KeyboardAndMouse"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-core-foundation = { version = "0.10.0", optional = true }
-core-graphics = { version = "0.24.0", optional = true }
-
-[dev-dependencies]
-strum_macros = "0.27.1"
+core_graphics_024 = { package = "core-graphics", version = "0.24.0", optional = true }
+core_graphics_025 = { package = "core-graphics", version = "0.25.0", optional = true }
 
 [features]
 default = [ "full" ]
@@ -63,21 +64,24 @@ mirror_macos = []
 mirror_all = [ "mirror_enigo", "mirror_winput_vk", "mirror_windows_vk", "mirror_winit", "mirror_macos" ]
 
 feat_all = ["num_enum", "serde"]
-serde = [ "dep:serde", "smol_str?/serde", "enigo?/serde", "bitflags?/serde" ]
+serde = [ "dep:serde", "smol_str?/serde", "enigo_03?/serde", "enigo_06?/serde", "bitflags?/serde" ]
 
-macos = ["dep:core-graphics", "dep:core-foundation"]
+macos = ["macos_025"]
+macos_024 = ["dep:core_graphics_024"]
+macos_025 = ["dep:core_graphics_025"]
 bevy = ["dep:bevy_input", "mirror_winit"]
-windows = ["dep:windows"]
-enigo = ["dep:enigo"]
+windows = ["windows_0101"]
+windows_061 = ["dep:windows_061"]
+windows_0101 = ["dep:windows_0101"]
+enigo = ["enigo_06"]
 make1 = []
-# enigo should be manually enabled since it depends on `wayland`, `x11rb`, `xdo` or `libei` on linux
-dep_all = ["windows", "macos", "xkeysym", "hut_03", "hut_04", "make1"]
+# Select an Enigo backend explicitly on Linux.
+dep_all = ["windows", "windows_061", "macos", "macos_024", "xkeysym", "hut_03", "hut_04", "hut_05", "hut_06", "make1"]
 
-generating_convert = ["dep:askama", "dep:regex"]
+generating_convert = ["dep:askama"]
 
 full = [ "target_all", "mirror_all", "feat_all", "dep_all" ]
 
 [build-dependencies]
-askama = { version = "0.14.0", optional = true }
-regex = { version = "1.11.1", optional = true }
-cfg_aliases = "0.2.1"
+askama = { version = "0.16.1", optional = true }
+cfg_aliases = "0.2.2"

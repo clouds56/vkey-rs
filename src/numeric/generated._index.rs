@@ -14,6 +14,18 @@ mod generated_hut {
     use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
     include!("generated.HUT.rs");
   }
+
+  #[cfg(dep_hut_06)]
+  mod dep_3 {
+    use crate::deps::hut_06::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
+    include!("generated.HUT.rs");
+  }
+
+  #[cfg(dep_hut_05)]
+  mod dep_4 {
+    use crate::deps::hut_05::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
+    include!("generated.HUT.rs");
+  }
 }
 
 #[allow(unused_imports)]
@@ -32,9 +44,15 @@ mod generated_winvk {
     use crate::mirror::windows::{self as keys, VIRTUAL_KEY};
     include!("generated.WinVk.rs");
   }
-  #[cfg(dep_windows_vk)]
+  #[cfg(dep_windows_061)]
   mod dep_1 {
-    use crate::deps::windows::{self as keys, VIRTUAL_KEY};
+    use crate::deps::windows_061::{self as keys, VIRTUAL_KEY};
+    include!("generated.WinVk.rs");
+  }
+
+  #[cfg(dep_windows_0101)]
+  mod dep_2 {
+    use crate::deps::windows_0101::{self as keys, VIRTUAL_KEY};
     include!("generated.WinVk.rs");
   }
 }

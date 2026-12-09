@@ -305,7 +305,7 @@ main_lines.append("""
 name = "hut_04"
 lines.append(f"""
 fn print_{name}(w: &mut dyn std::io::Write, any: bool) -> std::io::Result<()> {{
-  {"use vkey::deps::hut::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice};"}
+  {"use vkey::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice};"}
   {build_code(df_test, "hut", "0x{:X}", value_suffix=".usage_value()")}
   Ok(())
 }}

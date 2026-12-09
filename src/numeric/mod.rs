@@ -51,6 +51,10 @@ impl AsCodeExt for crate::mirror::macos_ext::CGKeyCode { type Code = <Coder as A
 impl AsCodeExt for crate::deps::hut_03::Usage { type Code = <Coder as AsCode<Self>>::Code; }
 #[cfg(dep_hut_04)] // HUT
 impl AsCodeExt for crate::deps::hut_04::Usage { type Code = <Coder as AsCode<Self>>::Code; }
+#[cfg(dep_hut_05)] // HUT
+impl AsCodeExt for crate::deps::hut_05::Usage { type Code = <Coder as AsCode<Self>>::Code; }
+#[cfg(dep_hut_06)] // HUT
+impl AsCodeExt for crate::deps::hut_06::Usage { type Code = <Coder as AsCode<Self>>::Code; }
 #[cfg(dep_xkeysym)] // Keysym
 impl AsCodeExt for crate::deps::xkeysym::Keysym { type Code = <Coder as AsCode<Self>>::Code; }
 #[cfg(mirror_winput_vk)] // Winput
@@ -59,5 +63,7 @@ impl AsCodeExt for crate::mirror::winput::Vk { type Code = <Coder as AsCode<Self
 impl AsCodeExt for crate::mirror::make1::Make1Code { type Code = <Coder as AsCode<Self>>::Code; }
 #[cfg(mirror_windows_vk)] // WinVk
 impl AsCodeExt for crate::mirror::windows::VIRTUAL_KEY { type Code = <Coder as AsCode<Self>>::Code; }
-#[cfg(dep_windows_vk)] // WinVk
-impl AsCodeExt for crate::deps::windows::VIRTUAL_KEY { type Code = <Coder as AsCode<Self>>::Code; }
+#[cfg(dep_windows_061)] // WinVk
+impl AsCodeExt for crate::deps::windows_061::VIRTUAL_KEY { type Code = <Coder as AsCode<Self>>::Code; }
+#[cfg(dep_windows_0101)] // WinVk
+impl AsCodeExt for crate::deps::windows_0101::VIRTUAL_KEY { type Code = <Coder as AsCode<Self>>::Code; }

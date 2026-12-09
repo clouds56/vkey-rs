@@ -11,13 +11,15 @@ This crate is under heavy development, and subject to breaking changes.
 - [x] [`VIRTUAL_KEY`](https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/UI/Input/KeyboardAndMouse/struct.VIRTUAL_KEY.html) from [`windows`](https://github.com/microsoft/windows-rs) (or [mirrored](https://docs.rs/vkey/latest/vkey/mirror/winput/enum.Vk.html))
 - [x] Wrapped [`Make1Scan`](https://docs.rs/vkey/latest/vkey/mirror/make1/struct.Make1Code.html) for [`MapVirtualKeyW`](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-mapvirtualkeyw)
 - [x] [`enigo::Key`](https://docs.rs/enigo/latest/enigo/enum.Key.html) from [`enigo`](https://github.com/enigo-rs/enigo)
-- [x] [`core_graphics::event::KeyCode`](https://docs.rs/core-graphics/0.24.0/core_graphics/event/struct.KeyCode.html) from [macos](https://github.com/servo/core-foundation-rs) (or [wrapped](https://docs.rs/vkey/latest/vkey/mirror/macos_ext/struct.CGKeyCode.html))
-- [x] [`Usage`](https://docs.rs/hut/latest/hut/enum.Usage.html) from [`hut`](https://github.com/hidutils/hut) (both hut_03 and hut_04 supported)
+- [x] [`core_graphics::event::KeyCode`](https://docs.rs/core-graphics/0.25.0/core_graphics/event/struct.KeyCode.html) from [macos](https://github.com/servo/core-foundation-rs) (or [wrapped](https://docs.rs/vkey/latest/vkey/mirror/macos_ext/struct.CGKeyCode.html))
+- [x] [`Usage`](https://docs.rs/hut/latest/hut/enum.Usage.html) from [`hut`](https://github.com/hidutils/hut)
 - [ ] [`winit::KeyCode`](https://docs.rs/winit/latest/winit/keyboard/enum.KeyCode.html) from [`winit`](https://github.com/rust-windowing/winit) (only definitions)
     * TODO: support for `winit::NamedKey`, `winit::NativeKey`, `winit::NativeKeyCode` and `winit::PhysicalKey`
 - [x] [`bevy_input::keyboard::KeyCode`](https://docs.rs/bevy_input/0.20/bevy_input/keyboard/enum.KeyCode.html) from Bevy 0.20 with the optional `bevy` feature.
 - [x] [`xkeysym::Keysym`](https://docs.rs/xkeysym/0.2.1/xkeysym/struct.Keysym.html) from [`xkeysym`](https://github.com/rust-windowing/xkeysym)
     * TODO: support for `xkeysym::KeyCode`
+
+Use `hut_03`, `hut_04`, `hut_05`, or `hut_06` to select HID bindings. Enigo supports `enigo_03` and `enigo_06`, Windows supports `windows_061` and `windows_0101`, and Core Graphics supports `macos_024` and `macos_025`. Versioned modules under `vkey::deps` can coexist. Unversioned features enable the newest supported release, and unversioned re-exports select the newest enabled version.
 
 Following conditions are considered as BUG:
 * If any type cannot be accessed from any platform.
