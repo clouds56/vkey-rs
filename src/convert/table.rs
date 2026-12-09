@@ -1,9 +1,12 @@
 use std::collections::BTreeMap;
 
 pub const COLUMN_COUNT: usize = 14;
+const NUMERIC_COLUMNS: [(usize, &str); 5] = [(1, "hkcode"), (4, "vkcode"), (5, "make1code"), (9, "keysym_code"), (11, "cgcode")];
+const NUMBER_FOR_SYMBOL: [(usize, usize); 5] = [(0, 1), (2, 4), (3, 4), (8, 9), (10, 11)];
 
 // A literal names a code, optionally with a lower source priority (`*`).
 // `-` inherits a single literal from the same key and is also secondary.
+// Numeric codes stay explicit on every row, including rows with inherited symbols.
 // Empty cells stay empty. A key fallback is a separate, one-hop lookup.
 // Keys are qualified as `01_Mouse::MouseLeft` for sorting and lookup.
 
@@ -40,6 +43,10 @@ fn key_group(key: &str) -> Option<(&str, &str)> {
     .then_some((order, group))
 }
 
+fn is_literal(value: &str) -> bool {
+  !matches!(value, "" | "-") && !["n!", "na!", "todo!", "none!"].iter().any(|prefix| value.starts_with(prefix))
+}
+
 pub fn read(csv: &str) -> Result<Table<'_>, String> {
   let mut lines = Vec::new();
   let mut values = BTreeMap::new();
@@ -69,10 +76,20 @@ pub fn read(csv: &str) -> Result<Table<'_>, String> {
     if !fallback.is_empty() && (fallback == key || fallbacks.insert(key, fallback).is_some()) {
       return Err(format!("convert.csv:{} has an invalid or repeated fallback for {key}", index + 1));
     }
+    for (column, name) in NUMERIC_COLUMNS {
+      let text = fields[column + 1];
+      let number = match text.strip_prefix("0x") {
+        Some(hex) => u64::from_str_radix(hex, 16),
+        None => text.parse(),
+      };
+      if !text.is_empty() && number.is_err() {
+        return Err(format!("convert.csv:{} {key} {name} needs an explicit numeric value, got {text:?}", index + 1));
+      }
+    }
     let group = values.entry(key).or_insert([None; COLUMN_COUNT]);
     let cells = std::array::from_fn(|column| {
       let text = fields[column + 1];
-      if !matches!(text, "" | "-") {
+      if !matches!(text, "" | "-") && !NUMERIC_COLUMNS.iter().any(|&(index, _)| index == column) {
         let literal = text.trim_end_matches('*');
         group[column] = match group[column] {
           None => Some(Ok(literal)),
@@ -93,12 +110,18 @@ pub fn read(csv: &str) -> Result<Table<'_>, String> {
     for (column, cell) in line.cells.iter_mut().enumerate() {
       if cell.inherited {
         cell.text = match values[line.key][column] {
-          Some(Ok(value)) if !["n!", "na!", "todo!", "none!"].iter().any(|prefix| value.starts_with(prefix)) => value,
+          Some(Ok(value)) if is_literal(value) => value,
           _ => return Err(format!(
             "convert.csv:{index} cannot inherit column {} for {} without one literal value",
             column + 2, line.key,
           )),
         };
+      }
+    }
+    for (symbol, number) in NUMBER_FOR_SYMBOL {
+      if is_literal(line.cells[symbol].text) && line.cells[number].text.is_empty() {
+        let name = NUMERIC_COLUMNS.iter().find(|&&(column, _)| column == number).unwrap().1;
+        return Err(format!("convert.csv:{index} {} needs an explicit {name} for {}", line.key, line.cells[symbol].text));
       }
     }
   }

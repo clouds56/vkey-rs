@@ -158,15 +158,16 @@ def df_insert_key_map(df: pl.DataFrame, df_map: pl.DataFrame, after: str, defaul
     return df
   df1 = df.select(pl.col(col_key).str.strip_chars('*')).join(
     df_map, how="left", on=col_key, maintain_order="left", validate="m:1"
-  ).select(col_value).fill_null(pl.lit(default))
+  ).select(col_value)
   df = df.select(df.columns)
+  values = df1[col_value]
   if col_value in df.columns:
-    values = df1[col_value].zip_with(df[col_value].eq("-").fill_null(False).not_(), df[col_value])
-    df.replace_column(df.get_column_index(col_value), values)
+    values = values.zip_with(values.is_not_null(), df[col_value])
+    df.replace_column(df.get_column_index(col_value), values.fill_null(default))
   else:
     index = df.get_column_index(after)
     print(df.columns, after, index)
-    df = df.insert_column(index, df1[col_value])
+    df = df.insert_column(index, values.fill_null(default))
   return df
 
 def df_fill_na(df: pl.DataFrame):

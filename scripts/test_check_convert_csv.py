@@ -16,7 +16,7 @@ class ConversionGroups(TestCase):
       "ModeChange,Keysym::script_switch,0xFF7E,Enigo::ScriptSwitch,\n"
       "ModeChange,Keysym::Mode_switch*,0xFF7E,Enigo::ModeChange,\n"
       "RightAlt,Keysym::Alt_R,0xFFEA,Enigo::RMenu,\n"
-      "RightAlt,-,-,Enigo::ROption,\n"
+      "RightAlt,-,0xFFEA,Enigo::ROption,\n"
     ), "")
 
   def test_mixed_literals_reject_inheritance(self):
@@ -36,14 +36,14 @@ class ConversionGroups(TestCase):
   def test_duplicate_after_inheritance(self):
     self.assertIn("duplicate row for LeftAlt", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
-      "LeftAlt,-,-,Enigo::Alt,\n"
+      "LeftAlt,-,0xFFE9,Enigo::Alt,\n"
     ))
 
   def test_split_group(self):
     self.assertIn("rows for LeftAlt must be together", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
       "RightAlt,Keysym::Alt_R,0xFFEA,Enigo::RMenu,\n"
-      "LeftAlt,-,-,Enigo::Option,\n"
+      "LeftAlt,-,0xFFE9,Enigo::Option,\n"
     ))
 
   def test_star_without_primary(self):
@@ -54,7 +54,7 @@ class ConversionGroups(TestCase):
   def test_star_cannot_mark_inheritance(self):
     self.assertIn("invalid '*' marker in '-*'", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
-      "LeftAlt,-*,-,Enigo::Option,\n"
+      "LeftAlt,-*,0xFFE9,Enigo::Option,\n"
     ))
 
   def test_repeated_primary(self):
@@ -67,4 +67,18 @@ class ConversionGroups(TestCase):
     self.assertIn("0xffea, conflicts with 0xffe9", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
       "LeftAlt,Keysym::Alt_L*,0xFFEA,Enigo::Option,\n"
+    ))
+
+  def test_numeric_cells_cannot_inherit_or_rank(self):
+    for code in ("-", "0xFFE9*"):
+      with self.subTest(code=code):
+        self.assertIn(f"explicit numeric value, got {code!r}", self.check(
+          "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
+          f"LeftAlt,-,{code},Enigo::Option,\n"
+        ))
+
+  def test_inherited_symbol_requires_its_number(self):
+    self.assertIn("needs an explicit keysym_code", self.check(
+      "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
+      "LeftAlt,-,,Enigo::Option,\n"
     ))

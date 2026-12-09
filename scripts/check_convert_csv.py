@@ -17,6 +17,7 @@ SOURCE_CODES = {
   "winit::KeyCode": None,
   "bevy_input::keyboard::KeyCode": None,
 }
+NUMERIC_COLUMNS = {column for column in SOURCE_CODES.values() if column} | {"make1code"}
 PLACEHOLDERS = ("todo!", "na!", "n!", "none!")
 
 
@@ -28,6 +29,13 @@ class Row:
 
 def is_literal(value: str) -> bool:
   return value not in ("", "-") and not value.startswith(PLACEHOLDERS)
+
+
+def parse_number(value: str) -> int:
+  code = int(value[2:], 16) if value.startswith("0x") else int(value, 10)
+  if not 0 <= code < 2**64:
+    raise ValueError(value)
+  return code
 
 
 def check_table(source: TextIO) -> list[str]:
@@ -66,7 +74,17 @@ def check_table(source: TextIO) -> list[str]:
   known_codes = {}
   for key, rows in groups.items():
     inherited = {}
+    numbers = {}
     for column in columns:
+      if column in NUMERIC_COLUMNS:
+        for row in rows:
+          value = row.cells[column]
+          if value:
+            try:
+              numbers[row.line, column] = parse_number(value)
+            except ValueError:
+              errors.append(f"line {row.line}: {key} {column} needs an explicit numeric value, got {value!r}")
+        continue
       literal_rows = [row for row in rows if is_literal(row.cells[column])]
       placeholder_rows = [row for row in rows if row.cells[column].startswith(PLACEHOLDERS)]
       values = {row.cells[column].removesuffix("*") for row in literal_rows}
@@ -90,7 +108,9 @@ def check_table(source: TextIO) -> list[str]:
     group_primaries = {}
     for row in rows:
       resolved = {
-        column: inherited.get(column, "-") if row.cells[column] == "-" else row.cells[column].removesuffix("*")
+        column: row.cells[column] if column in NUMERIC_COLUMNS else (
+          inherited.get(column, "-") if row.cells[column] == "-" else row.cells[column].removesuffix("*")
+        )
         for column in columns
       }
       signature = tuple(resolved.values())
@@ -103,17 +123,13 @@ def check_table(source: TextIO) -> list[str]:
         if column not in resolved or not is_literal(resolved[column]):
           continue
         literal = resolved[column]
-        code_text = resolved.get(numeric_column, "") if numeric_column else ""
-        code = None
-        if is_literal(code_text):
-          try:
-            code = int(code_text[2:], 16) if code_text.startswith("0x") else int(code_text, 10)
-          except ValueError:
-            errors.append(f"line {row.line}: {key} {numeric_column} contains invalid code {code_text!r}")
-          else:
-            previous_code, previous_line = known_codes.setdefault((column, literal), (code, row.line))
-            if previous_code != code:
-              errors.append(f"line {row.line}: {column} {literal} has {code:#x}, conflicts with {previous_code:#x} on line {previous_line}")
+        code = numbers.get((row.line, numeric_column)) if numeric_column else None
+        if numeric_column in resolved and not resolved[numeric_column]:
+          errors.append(f"line {row.line}: {key} {column} {literal} needs an explicit {numeric_column}")
+        if code is not None:
+          previous_code, previous_line = known_codes.setdefault((column, literal), (code, row.line))
+          if previous_code != code:
+            errors.append(f"line {row.line}: {column} {literal} has {code:#x}, conflicts with {previous_code:#x} on line {previous_line}")
 
         value = row.cells[column]
         if value == "-":
