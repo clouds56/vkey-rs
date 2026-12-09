@@ -1,3 +1,6 @@
+#[cfg(dep_bevy)]
+pub use bevy_input::keyboard as bevy;
+
 #[cfg(dep_hut_03)]
 pub use ::hut_03;
 #[cfg(dep_hut_04)]

@@ -22,6 +22,7 @@ fn main() {
     mirror_winit: { feature = "mirror_winit" },
 
     dep_enigo: { feature = "enigo" },
+    dep_bevy: { feature = "bevy" },
     dep_enigo_windows: { all(target_os = "windows", feature = "enigo") },
     dep_enigo_macos: { all(target_os = "macos", feature = "enigo") },
     dep_enigo_linux: { all(target_os = "linux", feature = "enigo") },

@@ -174,6 +174,8 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::Launchpad      => CGKeyCode( CGKeyCode(131).0                    ),
     #[cfg(target_os = "macos")]
     Enigo::MissionControl => CGKeyCode( CGKeyCode(160).0                    ),
+    #[cfg(target_os = "windows")]
+    Enigo::OEMNECEqual    => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   ),
     _ => return None,
   };
   Some(result)

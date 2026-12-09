@@ -21,6 +21,7 @@ required-features = ["full"]
 
 [dependencies]
 bitflags = { version = "2.9.0", optional = true }
+bevy_input = { version = "0.20", default-features = false, features = ["keyboard", "std"], optional = true }
 enigo = { version = "0.3.0", default-features = false, optional = true }
 num_enum = { version = "0.7.3", optional = true }
 serde = { version = "1.0.219", features = ["derive"], optional = true }
@@ -65,6 +66,7 @@ feat_all = ["num_enum", "serde"]
 serde = [ "dep:serde", "smol_str?/serde", "enigo?/serde", "bitflags?/serde" ]
 
 macos = ["dep:core-graphics", "dep:core-foundation"]
+bevy = ["dep:bevy_input", "mirror_winit"]
 windows = ["dep:windows"]
 enigo = ["dep:enigo"]
 make1 = []

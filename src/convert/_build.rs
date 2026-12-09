@@ -16,6 +16,8 @@ struct Line<S> {
   pub keysym_code: S,
   pub cg: S,
   pub cg_code: S,
+  pub winit: S,
+  pub bevy: S,
 }
 
 impl<T> From<Vec<T>> for Line<T> {
@@ -34,6 +36,8 @@ impl<T> From<Vec<T>> for Line<T> {
       keysym_code: v.next().unwrap(),
       cg: v.next().unwrap(),
       cg_code: v.next().unwrap(),
+      winit: v.next().unwrap(),
+      bevy: v.next().unwrap(),
     }
   }
 }
@@ -82,7 +86,7 @@ pub fn {{from | lower}}_to_{{to | lower}}(value: {{from}}) -> Option<{{to}}> {
     {% endif -%}
     {{ entry.k | pad_right(*k_len) | apply_expr(key_expr) }} => {{ entry.v | pad_right(*v_len) | apply_expr(value_expr) }},
     {% endfor -%}
-    _ => return None,
+    {% if from == "BevyKeyCode" %}BevyKeyCode::Unidentified(_){% else %}_{% endif %} => return None,
   };
   Some(result)
 }
@@ -92,6 +96,22 @@ impl crate::convert::Convert<{{from}}, {{to}}> for crate::convert::Converter {
     {{from|lower}}_to_{{to|lower}}(value)
   }
 }
+{%- if from == "BevyKeyCode" && to == "WinitKeyCode" %}
+
+#[test]
+fn named_keys_round_trip() {
+  use crate::ConvertExt;
+  let keys = [
+    {%- for entry in entries %}
+    {{ entry.k | apply_expr(key_expr) }},
+    {%- endfor %}
+  ];
+  for key in keys {
+    let physical = key.convert_key::<WinitKeyCode>().unwrap();
+    assert_eq!(physical.convert_key::<BevyKeyCode>(), Some(key));
+  }
+}
+{%- endif %}
 "#)]
 pub struct ConvertImplTemplate<'a> {
   pub from: &'a str,
@@ -262,7 +282,7 @@ impl<'a> AsCodeImplTemplate<'a> {
 #[derive(Debug, Clone, Copy)]
 enum KeyType {
   HUT, Winput, WinVk, WinScan, Enigo, Keysym, CG,
-  EnigoDep, EnigoMirror,
+  EnigoDep, EnigoMirror, Winit, Bevy,
 }
 
 impl KeyType {
@@ -278,6 +298,8 @@ impl KeyType {
       KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => "Enigo",
       KeyType::Keysym => "Keysym",
       KeyType::CG => "CGKeyCode",
+      KeyType::Winit => "WinitKeyCode",
+      KeyType::Bevy => "BevyKeyCode",
     }
   }
 
@@ -292,6 +314,9 @@ impl KeyType {
       KeyType::EnigoMirror => vec![
         ConvertImportEntry::new("mirror_enigo", "use crate::mirror::enigo::Key as Enigo;"),
       ],
+      KeyType::Winit => vec![
+        ConvertImportEntry::new("mirror_winit", "use crate::mirror::winit::KeyCode as WinitKeyCode;"),
+      ],
       KeyType::Keysym => vec![],
       KeyType::CG => vec![
         ConvertImportEntry::new("any(dep_macos, mirror_macos)", "#[cfg(dep_macos)]\nuse crate::deps::macos::KeyCode;\n#[cfg(not(dep_macos))]\n#[cfg(mirror_macos)]\nuse crate::mirror::macos::KeyCode;\nuse crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};"),
@@ -303,8 +328,8 @@ impl KeyType {
   pub fn import_dep(self) -> Vec<ConvertImportEntry> {
     match self {
       KeyType::HUT => vec![
-        ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};"),
-        ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};"),
+        ConvertImportEntry::new("dep_hut_04", "use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
+        ConvertImportEntry::new("dep_hut_03", "use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};"),
       ],
       KeyType::Winput => vec![],
       KeyType::WinVk => vec![
@@ -314,6 +339,9 @@ impl KeyType {
         ConvertImportEntry::new("dep_make1", "use crate::mirror::make1::Make1Code;"),
       ],
       KeyType::EnigoDep => vec![ConvertImportEntry::new("dep_enigo", "use crate::deps::enigo::Key as Enigo;")],
+      KeyType::Bevy => vec![
+        ConvertImportEntry::new("dep_bevy", "use crate::deps::bevy::KeyCode as BevyKeyCode;"),
+      ],
       KeyType::Keysym => vec![
         ConvertImportEntry::new("dep_xkeysym", "use crate::deps::xkeysym::Keysym;"),
       ],
@@ -330,6 +358,8 @@ impl KeyType {
       KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => line.enigo,
       KeyType::Keysym => line.keysym,
       KeyType::CG => line.cg,
+      KeyType::Winit => line.winit,
+      KeyType::Bevy => line.bevy,
     }
   }
 
@@ -365,6 +395,8 @@ impl KeyType {
       KeyType::WinVk => Some(RustExpr::new("keys::{}")),
       KeyType::CG => Some(RustExpr::new("CGKeyCode( {} )")),
       KeyType::WinScan => Some(RustExpr::new("Make1Code( {} )")),
+      KeyType::Winit => Some(RustExpr::new("WinitKeyCode::{}")),
+      KeyType::Bevy => Some(RustExpr::new("BevyKeyCode::{}")),
       _ => None,
     }
   }
@@ -677,6 +709,9 @@ pub fn main() {
     (KeyType::EnigoDep, KeyType::Keysym),
     (KeyType::EnigoMirror, KeyType::CG),
     (KeyType::EnigoDep, KeyType::CG),
+
+    (KeyType::Bevy, KeyType::Winit),
+    (KeyType::Winit, KeyType::Bevy),
   ] {
     let filename = format!("generated.{from:?}_to_{to:?}.rs");
     let content = Gen(from, to).build_convert_impl(&csv);

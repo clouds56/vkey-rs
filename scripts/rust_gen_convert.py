@@ -27,6 +27,8 @@ columns = [
   ("keysym_value","keysym_code"           , ""),
   ("cg",         "macos::KeyCode"         , "todo!(CG)"),
   ("cg_value",   "cgcode"                 , ""),
+  ("winit",      "winit::KeyCode"         , ""),
+  ("bevy",       "bevy_input::keyboard::KeyCode", ""),
 ]
 col_map = {col[0]: col[1] for col in columns}
 col_default = {col[0]: col[2] for col in columns}
@@ -150,7 +152,9 @@ def df_insert_key_map(df: pl.DataFrame, df_map: pl.DataFrame, after: str, defaul
     print(f"Force insert {col_value} after {after}")
   if not force and col_value in df.columns:
     return df
-  df1 = df.select(pl.col(col_key).str.strip_chars('*')).join(df_map, how="full", on=col_key).select(col_value).fill_null(pl.lit(default))
+  df1 = df.select(pl.col(col_key).str.strip_chars('*')).join(
+    df_map, how="left", on=col_key, maintain_order="left", validate="m:1"
+  ).select(col_value).fill_null(pl.lit(default))
   df = df.select(df.columns)
   if col_value in df.columns:
     df.replace_column(df.get_column_index(col_value), df1[col_value])
@@ -298,7 +302,7 @@ main_lines.append("""
 name = "hut_04"
 lines.append(f"""
 fn print_{name}(w: &mut dyn std::io::Write, any: bool) -> std::io::Result<()> {{
-  {"use vkey::deps::hut::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad};"}
+  {"use vkey::deps::hut::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice};"}
   {build_code(df_test, "hut", "0x{:X}", value_suffix=".usage_value()")}
   Ok(())
 }}
@@ -418,36 +422,24 @@ def load_code(cdef: CodeDef):
     df_code = df_as_null(df_code, na_list=cdef.na, columns=[cdef.col_value])
   return df_code
 
-def check_row_eq(df_left: pl.DataFrame, df_right: pl.DataFrame, col_key: str):
-  df_left = df_left.select(pl.col(col_key))
-  df_right = df_right.select(pl.col(col_key))
-  df_left = df_left.hstack(df_as_null(df_left.select(_key=col_key)))
-  df_right = df_right.hstack(df_as_null(df_right.select(_key=col_key), na_list=["None"]))
+def check_numeric_cache(df: pl.DataFrame, cdef: CodeDef):
+  cached: dict[str, set[int]] = {}
+  for key, value in df_as_null(load_code(cdef), na_list=["None"]).drop_nulls().iter_rows():
+    cached.setdefault(key.rstrip('*'), set()).add(int(value, 0))
 
-  mismatched = df_left.hstack(df_right.select(
-    pl.col(col).alias(f"{col}_right") for col in df_right.columns
-  )).filter(pl.col("_key").eq_missing(pl.col("_key_right")).not_())
-  if not mismatched.is_empty():
-    print(f"Mismatch found in {col_key} row:")
-    print(mismatched)
-  return mismatched
-
-def insert_or_check(df: pl.DataFrame, df_code: pl.DataFrame, after: str | None = None, force: bool = False):
-  col_key = df_code.columns[0]
-  col_code = df_code.columns[1]
-  after = col_key if after is None else after
-
-  check_row_eq(df, df_code, col_key)
-  if col_code in df.columns:
-    check_row_eq(df, df_code, col_code)
-    if force:
-      df.replace_column(df.get_column_index(col_code), df_code[col_code])
-  else:
-    df.insert_column(df.get_column_index(col_key) + 1, df_code[col_code])
+  if cdef.col_key == "vk_value":
+    # Cached scan codes come from virtual-key lookups. An alias such as
+    # keypad Enter can have a different physical scan code for the same VK.
+    df = df.filter(~pl.col("vk").str.ends_with('*').fill_null(False))
+  fields = [cdef.col_key, cdef.col_value]
+  for key, value in df_as_null(df.select(fields)).drop_nulls().iter_rows():
+    expected = cached.get(key.rstrip('*'))
+    if expected and int(value, 0) not in expected:
+      reference = ", ".join(f"{code:#x}" for code in sorted(expected))
+      print(f"{cdef.filename}: {key} has {value} in convert.csv, expected {reference}")
 
 for cdef in numeric_dict:
-  df_code = load_code(cdef)
-  insert_or_check(df, df_code, after=cdef.col_key)
+  check_numeric_cache(df, cdef)
 
 df = df_as_null(df, na_list=["0x00"], columns=["make1_value"])
 save_csv(df, csv_filename)

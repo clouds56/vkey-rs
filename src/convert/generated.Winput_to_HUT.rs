@@ -16,7 +16,7 @@ pub fn vk_to_usage(value: Vk) -> Option<Usage> {
     Vk::BrowserSearch    => Consumer::ACSearch                                 .usage(),
     Vk::BrowserStop      => Consumer::ACStop                                   .usage(),
     Vk::StartMail        => Consumer::ALEmailReader                            .usage(),
-    Vk::SelectMedia      => Consumer::MediaSelection                           .usage(),
+    Vk::SelectMedia      => Consumer::ALConsumerControlConfiguration           .usage(),
     Vk::VolumeMute       => Consumer::Mute                                     .usage(),
     Vk::MediaPlayPause   => Consumer::PlayPause                                .usage(),
     Vk::NextTrack        => Consumer::ScanNextTrack                            .usage(),
@@ -149,6 +149,12 @@ pub fn vk_to_usage(value: Vk) -> Option<Usage> {
     Vk::Decimal          => KeyboardKeypad::KeypadPeriodandDelete              .usage(),
     Vk::Add              => KeyboardKeypad::KeypadPlus                         .usage(),
     Vk::Multiply         => KeyboardKeypad::KeypadStar                         .usage(),
+    Vk::Convert          => KeyboardKeypad::KeyboardInternational4             .usage(),
+    Vk::Kana             => KeyboardKeypad::KeyboardInternational2             .usage(),
+    Vk::NonConvert       => KeyboardKeypad::KeyboardInternational5             .usage(),
+    Vk::Separator        => KeyboardKeypad::KeypadComma                        .usage(),
+    Vk::StartApp1        => Consumer::ALLocalMachineBrowser                    .usage(),
+    Vk::StartApp2        => Consumer::ALCalculator                             .usage(),
     _ => return None,
   };
   Some(result)

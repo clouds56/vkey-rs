@@ -4,14 +4,14 @@
 mod generated_hut_to_winput {
   #[cfg(all(dep_hut_04, mirror_winput_vk))]
   mod dep_to_mirror_1_1 {
-    use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};
+    use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
     use crate::mirror::winput::Vk;
     include!("generated.HUT_to_Winput.rs");
   }
 
   #[cfg(all(dep_hut_03, mirror_winput_vk))]
   mod dep_to_mirror_2_1 {
-    use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};
+    use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
     use crate::mirror::winput::Vk;
     include!("generated.HUT_to_Winput.rs");
   }
@@ -21,14 +21,14 @@ mod generated_winput_to_hut {
   #[cfg(all(mirror_winput_vk, dep_hut_04))]
   mod mirror_to_dep_1_1 {
     use crate::mirror::winput::Vk;
-    use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};
+    use crate::deps::hut_04::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
     include!("generated.Winput_to_HUT.rs");
   }
 
   #[cfg(all(mirror_winput_vk, dep_hut_03))]
   mod mirror_to_dep_1_2 {
     use crate::mirror::winput::Vk;
-    use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, Usage};
+    use crate::deps::hut_03::{AsUsage, Button, Consumer, GenericDesktop, KeyboardKeypad, TelephonyDevice, Usage};
     include!("generated.Winput_to_HUT.rs");
   }
 }
@@ -189,6 +189,24 @@ mod generated_enigodep_to_cg {
     use crate::mirror::macos::KeyCode;
     use crate::mirror::macos_ext::{CGKeyCode, KeyCodeExt};
     include!("generated.EnigoDep_to_CG.rs");
+  }
+}
+
+mod generated_bevy_to_winit {
+  #[cfg(all(dep_bevy, mirror_winit))]
+  mod dep_to_mirror_1_1 {
+    use crate::deps::bevy::KeyCode as BevyKeyCode;
+    use crate::mirror::winit::KeyCode as WinitKeyCode;
+    include!("generated.Bevy_to_Winit.rs");
+  }
+}
+
+mod generated_winit_to_bevy {
+  #[cfg(all(mirror_winit, dep_bevy))]
+  mod mirror_to_dep_1_1 {
+    use crate::mirror::winit::KeyCode as WinitKeyCode;
+    use crate::deps::bevy::KeyCode as BevyKeyCode;
+    include!("generated.Winit_to_Bevy.rs");
   }
 }
 
