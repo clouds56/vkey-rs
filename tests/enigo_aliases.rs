@@ -34,3 +34,13 @@ fn left_alt_aliases_preserve_the_explicit_menu_keysym() {
   #[cfg(not(any(feature = "target_windows", feature = "target_linux")))]
   assert_eq!(Keysym::Menu.convert_key::<Key>(), None);
 }
+
+#[test]
+fn shared_keysyms_use_explicit_enigo_priorities() {
+  #[cfg(any(feature = "target_windows", feature = "target_linux"))]
+  assert_eq!(Keysym::Print.convert_key::<Key>(), Some(Key::PrintScr));
+  #[cfg(feature = "target_linux")]
+  assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ScriptSwitch));
+  #[cfg(all(feature = "target_windows", not(feature = "target_linux")))]
+  assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ModeChange));
+}
