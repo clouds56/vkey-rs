@@ -13,28 +13,26 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
   #[allow(unreachable_patterns)]
   fn from_code(code: Self::Code) -> Option<Usage> {
     match code {
-      0x90001 => Some(Button::Button(1)                                  .usage()),
-      0x90002 => Some(Button::Button(2)                                  .usage()),
-      0x90003 => Some(Button::Button(3)                                  .usage()),
       0x90004 => Some(Button::Button(4)                                  .usage()),
       0x90005 => Some(Button::Button(5)                                  .usage()),
-      0xC0224 => Some(Consumer::ACBack                                   .usage()),
-      0xC022A => Some(Consumer::ACBookmarks                              .usage()),
-      0xC0225 => Some(Consumer::ACForward                                .usage()),
-      0xC0223 => Some(Consumer::ACHome                                   .usage()),
-      0xC0227 => Some(Consumer::ACRefresh                                .usage()),
-      0xC0221 => Some(Consumer::ACSearch                                 .usage()),
-      0xC0226 => Some(Consumer::ACStop                                   .usage()),
-      0xC018A => Some(Consumer::ALEmailReader                            .usage()),
-      0xC0183 => Some(Consumer::ALConsumerControlConfiguration           .usage()),
-      0xC00E2 => Some(Consumer::Mute                                     .usage()),
-      0xC00CD => Some(Consumer::PlayPause                                .usage()),
-      0xC00B5 => Some(Consumer::ScanNextTrack                            .usage()),
-      0xC00B6 => Some(Consumer::ScanPreviousTrack                        .usage()),
-      0xC00B7 => Some(Consumer::Stop                                     .usage()),
-      0xC00EA => Some(Consumer::VolumeDecrement                          .usage()),
-      0xC00E9 => Some(Consumer::VolumeIncrement                          .usage()),
-      0x10082 => Some(GenericDesktop::SystemSleep                        .usage()),
+      0x90001 => Some(Button::Button(1)                                  .usage()),
+      0x90003 => Some(Button::Button(3)                                  .usage()),
+      0x90002 => Some(Button::Button(2)                                  .usage()),
+      0x700E2 => Some(KeyboardKeypad::KeyboardLeftAlt                    .usage()),
+      0x700E6 => Some(KeyboardKeypad::KeyboardRightAlt                   .usage()),
+      0x70039 => Some(KeyboardKeypad::KeyboardCapsLock                   .usage()),
+      0x700E0 => Some(KeyboardKeypad::KeyboardLeftControl                .usage()),
+      0x700E4 => Some(KeyboardKeypad::KeyboardRightControl               .usage()),
+      0x700E3 => Some(KeyboardKeypad::KeyboardLeftGUI                    .usage()),
+      0x700E7 => Some(KeyboardKeypad::KeyboardRightGUI                   .usage()),
+      0x700E1 => Some(KeyboardKeypad::KeyboardLeftShift                  .usage()),
+      0x700E5 => Some(KeyboardKeypad::KeyboardRightShift                 .usage()),
+      0x70035 => Some(KeyboardKeypad::KeyboardGraveAccentandTilde        .usage()),
+      0x70031 => Some(KeyboardKeypad::KeyboardBackslashandPipe           .usage()),
+      0x7002A => Some(KeyboardKeypad::KeyboardDelete                     .usage()),
+      0x7002F => Some(KeyboardKeypad::KeyboardLeftBrace                  .usage()),
+      0x70030 => Some(KeyboardKeypad::KeyboardRightBrace                 .usage()),
+      0x70036 => Some(KeyboardKeypad::KeyboardCommaandLessThan           .usage()),
       0x70027 => Some(KeyboardKeypad::Keyboard0andRightBracket           .usage()),
       0x7001E => Some(KeyboardKeypad::Keyboard1andBang                   .usage()),
       0x7001F => Some(KeyboardKeypad::Keyboard2andAt                     .usage()),
@@ -45,26 +43,56 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x70024 => Some(KeyboardKeypad::Keyboard7andAmpersand              .usage()),
       0x70025 => Some(KeyboardKeypad::Keyboard8andStar                   .usage()),
       0x70026 => Some(KeyboardKeypad::Keyboard9andLeftBracket            .usage()),
-      0x70004 => Some(KeyboardKeypad::KeyboardA                          .usage()),
-      0x70065 => Some(KeyboardKeypad::KeyboardApplication                .usage()),
-      0x70005 => Some(KeyboardKeypad::KeyboardB                          .usage()),
-      0x70031 => Some(KeyboardKeypad::KeyboardBackslashandPipe           .usage()),
-      0x70006 => Some(KeyboardKeypad::KeyboardC                          .usage()),
-      0x7009B => Some(KeyboardKeypad::KeyboardCancel                     .usage()),
-      0x70039 => Some(KeyboardKeypad::KeyboardCapsLock                   .usage()),
-      0x7009C => Some(KeyboardKeypad::KeyboardClear                      .usage()),
-      0x70036 => Some(KeyboardKeypad::KeyboardCommaandLessThan           .usage()),
-      0x70007 => Some(KeyboardKeypad::KeyboardD                          .usage()),
-      0x7002D => Some(KeyboardKeypad::KeyboardDashandUnderscore          .usage()),
-      0x7002A => Some(KeyboardKeypad::KeyboardDelete                     .usage()),
-      0x7004C => Some(KeyboardKeypad::KeyboardDeleteForward              .usage()),
-      0x70051 => Some(KeyboardKeypad::KeyboardDownArrow                  .usage()),
-      0x70008 => Some(KeyboardKeypad::KeyboardE                          .usage()),
-      0x7004D => Some(KeyboardKeypad::KeyboardEnd                        .usage()),
+      0x70028 => Some(KeyboardKeypad::KeyboardReturnEnter                .usage()),
       0x7002E => Some(KeyboardKeypad::KeyboardEqualsandPlus              .usage()),
-      0x70029 => Some(KeyboardKeypad::KeyboardEscape                     .usage()),
-      0x70074 => Some(KeyboardKeypad::KeyboardExecute                    .usage()),
+      0x70064 => Some(KeyboardKeypad::KeyboardNonUSBackslashandPipe      .usage()),
+      0x70087 => Some(KeyboardKeypad::KeyboardInternational1             .usage()),
+      0x70089 => Some(KeyboardKeypad::KeyboardInternational3             .usage()),
+      0x70004 => Some(KeyboardKeypad::KeyboardA                          .usage()),
+      0x70005 => Some(KeyboardKeypad::KeyboardB                          .usage()),
+      0x70006 => Some(KeyboardKeypad::KeyboardC                          .usage()),
+      0x70007 => Some(KeyboardKeypad::KeyboardD                          .usage()),
+      0x70008 => Some(KeyboardKeypad::KeyboardE                          .usage()),
       0x70009 => Some(KeyboardKeypad::KeyboardF                          .usage()),
+      0x7000A => Some(KeyboardKeypad::KeyboardG                          .usage()),
+      0x7000B => Some(KeyboardKeypad::KeyboardH                          .usage()),
+      0x7000C => Some(KeyboardKeypad::KeyboardI                          .usage()),
+      0x7000D => Some(KeyboardKeypad::KeyboardJ                          .usage()),
+      0x7000E => Some(KeyboardKeypad::KeyboardK                          .usage()),
+      0x7000F => Some(KeyboardKeypad::KeyboardL                          .usage()),
+      0x70010 => Some(KeyboardKeypad::KeyboardM                          .usage()),
+      0x70011 => Some(KeyboardKeypad::KeyboardN                          .usage()),
+      0x70012 => Some(KeyboardKeypad::KeyboardO                          .usage()),
+      0x70013 => Some(KeyboardKeypad::KeyboardP                          .usage()),
+      0x70014 => Some(KeyboardKeypad::KeyboardQ                          .usage()),
+      0x70015 => Some(KeyboardKeypad::KeyboardR                          .usage()),
+      0x70016 => Some(KeyboardKeypad::KeyboardS                          .usage()),
+      0x70017 => Some(KeyboardKeypad::KeyboardT                          .usage()),
+      0x70018 => Some(KeyboardKeypad::KeyboardU                          .usage()),
+      0x70019 => Some(KeyboardKeypad::KeyboardV                          .usage()),
+      0x7001A => Some(KeyboardKeypad::KeyboardW                          .usage()),
+      0x7001B => Some(KeyboardKeypad::KeyboardX                          .usage()),
+      0x7001C => Some(KeyboardKeypad::KeyboardY                          .usage()),
+      0x7001D => Some(KeyboardKeypad::KeyboardZ                          .usage()),
+      0x7002D => Some(KeyboardKeypad::KeyboardDashandUnderscore          .usage()),
+      0x70037 => Some(KeyboardKeypad::KeyboardPeriodandGreaterThan       .usage()),
+      0x70034 => Some(KeyboardKeypad::KeyboardLeftAposandDouble          .usage()),
+      0x70033 => Some(KeyboardKeypad::KeyboardSemiColonandColon          .usage()),
+      0x70038 => Some(KeyboardKeypad::KeyboardForwardSlashandQuestionMark.usage()),
+      0x7002C => Some(KeyboardKeypad::KeyboardSpacebar                   .usage()),
+      0x7002B => Some(KeyboardKeypad::KeyboardTab                        .usage()),
+      0x70051 => Some(KeyboardKeypad::KeyboardDownArrow                  .usage()),
+      0x70050 => Some(KeyboardKeypad::KeyboardLeftArrow                  .usage()),
+      0x7004F => Some(KeyboardKeypad::KeyboardRightArrow                 .usage()),
+      0x70052 => Some(KeyboardKeypad::KeyboardUpArrow                    .usage()),
+      0x7004C => Some(KeyboardKeypad::KeyboardDeleteForward              .usage()),
+      0x7004D => Some(KeyboardKeypad::KeyboardEnd                        .usage()),
+      0x70029 => Some(KeyboardKeypad::KeyboardEscape                     .usage()),
+      0x7004A => Some(KeyboardKeypad::KeyboardHome                       .usage()),
+      0x70049 => Some(KeyboardKeypad::KeyboardInsert                     .usage()),
+      0x7004E => Some(KeyboardKeypad::KeyboardPageDown                   .usage()),
+      0x7004B => Some(KeyboardKeypad::KeyboardPageUp                     .usage()),
+      0x70047 => Some(KeyboardKeypad::KeyboardScrollLock                 .usage()),
       0x7003A => Some(KeyboardKeypad::KeyboardF1                         .usage()),
       0x70043 => Some(KeyboardKeypad::KeyboardF10                        .usage()),
       0x70044 => Some(KeyboardKeypad::KeyboardF11                        .usage()),
@@ -89,57 +117,9 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x70040 => Some(KeyboardKeypad::KeyboardF7                         .usage()),
       0x70041 => Some(KeyboardKeypad::KeyboardF8                         .usage()),
       0x70042 => Some(KeyboardKeypad::KeyboardF9                         .usage()),
-      0x70038 => Some(KeyboardKeypad::KeyboardForwardSlashandQuestionMark.usage()),
-      0x7000A => Some(KeyboardKeypad::KeyboardG                          .usage()),
-      0x70035 => Some(KeyboardKeypad::KeyboardGraveAccentandTilde        .usage()),
-      0x7000B => Some(KeyboardKeypad::KeyboardH                          .usage()),
-      0x70075 => Some(KeyboardKeypad::KeyboardHelp                       .usage()),
-      0x7004A => Some(KeyboardKeypad::KeyboardHome                       .usage()),
-      0x7000C => Some(KeyboardKeypad::KeyboardI                          .usage()),
-      0x70049 => Some(KeyboardKeypad::KeyboardInsert                     .usage()),
-      0x7000D => Some(KeyboardKeypad::KeyboardJ                          .usage()),
-      0x7000E => Some(KeyboardKeypad::KeyboardK                          .usage()),
-      0x7000F => Some(KeyboardKeypad::KeyboardL                          .usage()),
-      0x700E2 => Some(KeyboardKeypad::KeyboardLeftAlt                    .usage()),
-      0x70034 => Some(KeyboardKeypad::KeyboardLeftAposandDouble          .usage()),
-      0x70050 => Some(KeyboardKeypad::KeyboardLeftArrow                  .usage()),
-      0x7002F => Some(KeyboardKeypad::KeyboardLeftBrace                  .usage()),
-      0x700E0 => Some(KeyboardKeypad::KeyboardLeftControl                .usage()),
-      0x700E3 => Some(KeyboardKeypad::KeyboardLeftGUI                    .usage()),
-      0x700E1 => Some(KeyboardKeypad::KeyboardLeftShift                  .usage()),
-      0x70010 => Some(KeyboardKeypad::KeyboardM                          .usage()),
-      0x70011 => Some(KeyboardKeypad::KeyboardN                          .usage()),
-      0x70064 => Some(KeyboardKeypad::KeyboardNonUSBackslashandPipe      .usage()),
-      0x70012 => Some(KeyboardKeypad::KeyboardO                          .usage()),
-      0x70013 => Some(KeyboardKeypad::KeyboardP                          .usage()),
-      0x7004E => Some(KeyboardKeypad::KeyboardPageDown                   .usage()),
-      0x7004B => Some(KeyboardKeypad::KeyboardPageUp                     .usage()),
-      0x70048 => Some(KeyboardKeypad::KeyboardPause                      .usage()),
-      0x70037 => Some(KeyboardKeypad::KeyboardPeriodandGreaterThan       .usage()),
-      0x70046 => Some(KeyboardKeypad::KeyboardPrintScreen                .usage()),
-      0x70014 => Some(KeyboardKeypad::KeyboardQ                          .usage()),
-      0x70015 => Some(KeyboardKeypad::KeyboardR                          .usage()),
-      0x70028 => Some(KeyboardKeypad::KeyboardReturnEnter                .usage()),
-      0x700E6 => Some(KeyboardKeypad::KeyboardRightAlt                   .usage()),
-      0x7004F => Some(KeyboardKeypad::KeyboardRightArrow                 .usage()),
-      0x70030 => Some(KeyboardKeypad::KeyboardRightBrace                 .usage()),
-      0x700E4 => Some(KeyboardKeypad::KeyboardRightControl               .usage()),
-      0x700E7 => Some(KeyboardKeypad::KeyboardRightGUI                   .usage()),
-      0x700E5 => Some(KeyboardKeypad::KeyboardRightShift                 .usage()),
-      0x70016 => Some(KeyboardKeypad::KeyboardS                          .usage()),
-      0x70047 => Some(KeyboardKeypad::KeyboardScrollLock                 .usage()),
-      0x70077 => Some(KeyboardKeypad::KeyboardSelect                     .usage()),
-      0x70033 => Some(KeyboardKeypad::KeyboardSemiColonandColon          .usage()),
-      0x7002C => Some(KeyboardKeypad::KeyboardSpacebar                   .usage()),
-      0x70017 => Some(KeyboardKeypad::KeyboardT                          .usage()),
-      0x7002B => Some(KeyboardKeypad::KeyboardTab                        .usage()),
-      0x70018 => Some(KeyboardKeypad::KeyboardU                          .usage()),
-      0x70052 => Some(KeyboardKeypad::KeyboardUpArrow                    .usage()),
-      0x70019 => Some(KeyboardKeypad::KeyboardV                          .usage()),
-      0x7001A => Some(KeyboardKeypad::KeyboardW                          .usage()),
-      0x7001B => Some(KeyboardKeypad::KeyboardX                          .usage()),
-      0x7001C => Some(KeyboardKeypad::KeyboardY                          .usage()),
-      0x7001D => Some(KeyboardKeypad::KeyboardZ                          .usage()),
+      0x10097 => Some(GenericDesktop::SystemFunctionShift                .usage()),
+      0x10098 => Some(GenericDesktop::SystemFunctionShiftLock            .usage()),
+      0x70053 => Some(KeyboardKeypad::KeypadNumLockandClear              .usage()),
       0x70062 => Some(KeyboardKeypad::Keypad0andInsert                   .usage()),
       0x70059 => Some(KeyboardKeypad::Keypad1andEnd                      .usage()),
       0x7005A => Some(KeyboardKeypad::Keypad2andDownArrow                .usage()),
@@ -150,51 +130,71 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
       0x7005F => Some(KeyboardKeypad::Keypad7andHome                     .usage()),
       0x70060 => Some(KeyboardKeypad::Keypad8andUpArrow                  .usage()),
       0x70061 => Some(KeyboardKeypad::Keypad9andPageUp                   .usage()),
-      0x70056 => Some(KeyboardKeypad::KeypadDash                         .usage()),
-      0x70054 => Some(KeyboardKeypad::KeypadForwardSlash                 .usage()),
-      0x70053 => Some(KeyboardKeypad::KeypadNumLockandClear              .usage()),
-      0x70063 => Some(KeyboardKeypad::KeypadPeriodandDelete              .usage()),
       0x70057 => Some(KeyboardKeypad::KeypadPlus                         .usage()),
-      0x70055 => Some(KeyboardKeypad::KeypadStar                         .usage()),
-      0xC00B8 => Some(Consumer::Eject                                    .usage()),
-      0x7007E => Some(KeyboardKeypad::KeyboardFind                       .usage()),
-      0x10097 => Some(GenericDesktop::SystemFunctionShift                .usage()),
-      0x70066 => Some(KeyboardKeypad::KeyboardPower                      .usage()),
-      0x70079 => Some(KeyboardKeypad::KeyboardAgain                      .usage()),
-      0x7007A => Some(KeyboardKeypad::KeyboardUndo                       .usage()),
-      0x70087 => Some(KeyboardKeypad::KeyboardInternational1             .usage()),
-      0x70067 => Some(KeyboardKeypad::KeypadEquals                       .usage()),
-      0x7008A => Some(KeyboardKeypad::KeyboardInternational4             .usage()),
-      0x70088 => Some(KeyboardKeypad::KeyboardInternational2             .usage()),
-      0x70090 => Some(KeyboardKeypad::KeyboardLANG1                      .usage()),
-      0x70091 => Some(KeyboardKeypad::KeyboardLANG2                      .usage()),
-      0x7008B => Some(KeyboardKeypad::KeyboardInternational5             .usage()),
-      0x70085 => Some(KeyboardKeypad::KeypadComma                        .usage()),
-      0xC0194 => Some(Consumer::ALLocalMachineBrowser                    .usage()),
-      0xC0192 => Some(Consumer::ALCalculator                             .usage()),
-      0x70089 => Some(KeyboardKeypad::KeyboardInternational3             .usage()),
-      0x70092 => Some(KeyboardKeypad::KeyboardLANG3                      .usage()),
-      0x70093 => Some(KeyboardKeypad::KeyboardLANG4                      .usage()),
-      0x70094 => Some(KeyboardKeypad::KeyboardLANG5                      .usage()),
       0x700BB => Some(KeyboardKeypad::KeypadBackspace                    .usage()),
       0x700D8 => Some(KeyboardKeypad::KeypadClear                        .usage()),
       0x700D9 => Some(KeyboardKeypad::KeypadClearEntry                   .usage()),
+      0x70085 => Some(KeyboardKeypad::KeypadComma                        .usage()),
+      0x70063 => Some(KeyboardKeypad::KeypadPeriodandDelete              .usage()),
+      0x70054 => Some(KeyboardKeypad::KeypadForwardSlash                 .usage()),
       0x70058 => Some(KeyboardKeypad::KeypadENTER                        .usage()),
+      0x70067 => Some(KeyboardKeypad::KeypadEquals                       .usage()),
       0xB00BB => Some(TelephonyDevice::PhoneKeyPound                     .usage()),
       0x700D3 => Some(KeyboardKeypad::KeypadMemoryAdd                    .usage()),
       0x700D2 => Some(KeyboardKeypad::KeypadMemoryClear                  .usage()),
       0x700D1 => Some(KeyboardKeypad::KeypadMemoryRecall                 .usage()),
       0x700D0 => Some(KeyboardKeypad::KeypadMemoryStore                  .usage()),
       0x700D4 => Some(KeyboardKeypad::KeypadMemorySubtract               .usage()),
+      0x70055 => Some(KeyboardKeypad::KeypadStar                         .usage()),
       0x700B6 => Some(KeyboardKeypad::KeypadLeftBracket                  .usage()),
       0x700B7 => Some(KeyboardKeypad::KeypadRightBracket                 .usage()),
       0xB00BA => Some(TelephonyDevice::PhoneKeyStar                      .usage()),
-      0x10098 => Some(GenericDesktop::SystemFunctionShiftLock            .usage()),
-      0x10083 => Some(GenericDesktop::SystemWakeUp                       .usage()),
+      0x70056 => Some(KeyboardKeypad::KeypadDash                         .usage()),
+      0x70079 => Some(KeyboardKeypad::KeyboardAgain                      .usage()),
+      0x7009C => Some(KeyboardKeypad::KeyboardClear                      .usage()),
+      0x70065 => Some(KeyboardKeypad::KeyboardApplication                .usage()),
       0x7007C => Some(KeyboardKeypad::KeyboardCopy                       .usage()),
       0x7007B => Some(KeyboardKeypad::KeyboardCut                        .usage()),
+      0x7007E => Some(KeyboardKeypad::KeyboardFind                       .usage()),
+      0x70075 => Some(KeyboardKeypad::KeyboardHelp                       .usage()),
+      0x70074 => Some(KeyboardKeypad::KeyboardExecute                    .usage()),
       0x7007D => Some(KeyboardKeypad::KeyboardPaste                      .usage()),
       0x700A3 => Some(KeyboardKeypad::KeyboardCrSelProps                 .usage()),
+      0x70077 => Some(KeyboardKeypad::KeyboardSelect                     .usage()),
+      0x7007A => Some(KeyboardKeypad::KeyboardUndo                       .usage()),
+      0xC00EA => Some(Consumer::VolumeDecrement                          .usage()),
+      0xC00E2 => Some(Consumer::Mute                                     .usage()),
+      0xC00E9 => Some(Consumer::VolumeIncrement                          .usage()),
+      0xC00B8 => Some(Consumer::Eject                                    .usage()),
+      0xC00CD => Some(Consumer::PlayPause                                .usage()),
+      0xC0183 => Some(Consumer::ALConsumerControlConfiguration           .usage()),
+      0xC00B7 => Some(Consumer::Stop                                     .usage()),
+      0xC00B5 => Some(Consumer::ScanNextTrack                            .usage()),
+      0xC00B6 => Some(Consumer::ScanPreviousTrack                        .usage()),
+      0xC0224 => Some(Consumer::ACBack                                   .usage()),
+      0xC022A => Some(Consumer::ACBookmarks                              .usage()),
+      0xC0225 => Some(Consumer::ACForward                                .usage()),
+      0xC0223 => Some(Consumer::ACHome                                   .usage()),
+      0xC0227 => Some(Consumer::ACRefresh                                .usage()),
+      0xC0221 => Some(Consumer::ACSearch                                 .usage()),
+      0xC0226 => Some(Consumer::ACStop                                   .usage()),
+      0x7009B => Some(KeyboardKeypad::KeyboardCancel                     .usage()),
+      0xC0194 => Some(Consumer::ALLocalMachineBrowser                    .usage()),
+      0xC0192 => Some(Consumer::ALCalculator                             .usage()),
+      0xC018A => Some(Consumer::ALEmailReader                            .usage()),
+      0x70048 => Some(KeyboardKeypad::KeyboardPause                      .usage()),
+      0x70066 => Some(KeyboardKeypad::KeyboardPower                      .usage()),
+      0x70046 => Some(KeyboardKeypad::KeyboardPrintScreen                .usage()),
+      0x10082 => Some(GenericDesktop::SystemSleep                        .usage()),
+      0x10083 => Some(GenericDesktop::SystemWakeUp                       .usage()),
+      0x7008A => Some(KeyboardKeypad::KeyboardInternational4             .usage()),
+      0x70088 => Some(KeyboardKeypad::KeyboardInternational2             .usage()),
+      0x70090 => Some(KeyboardKeypad::KeyboardLANG1                      .usage()),
+      0x70091 => Some(KeyboardKeypad::KeyboardLANG2                      .usage()),
+      0x70092 => Some(KeyboardKeypad::KeyboardLANG3                      .usage()),
+      0x70093 => Some(KeyboardKeypad::KeyboardLANG4                      .usage()),
+      0x70094 => Some(KeyboardKeypad::KeyboardLANG5                      .usage()),
+      0x7008B => Some(KeyboardKeypad::KeyboardInternational5             .usage()),
       _ => None,
     }
   }
@@ -203,28 +203,26 @@ impl crate::numeric::AsCode<Usage> for crate::numeric::Coder {
 #[test]
 #[allow(unused_parens)]
 fn test_code() {
-  assert!((&{Button::Button(1)                                  .usage()}).usage_value() == 0x90001);
-  assert!((&{Button::Button(2)                                  .usage()}).usage_value() == 0x90002);
-  assert!((&{Button::Button(3)                                  .usage()}).usage_value() == 0x90003);
   assert!((&{Button::Button(4)                                  .usage()}).usage_value() == 0x90004);
   assert!((&{Button::Button(5)                                  .usage()}).usage_value() == 0x90005);
-  assert!((&{Consumer::ACBack                                   .usage()}).usage_value() == 0xC0224);
-  assert!((&{Consumer::ACBookmarks                              .usage()}).usage_value() == 0xC022A);
-  assert!((&{Consumer::ACForward                                .usage()}).usage_value() == 0xC0225);
-  assert!((&{Consumer::ACHome                                   .usage()}).usage_value() == 0xC0223);
-  assert!((&{Consumer::ACRefresh                                .usage()}).usage_value() == 0xC0227);
-  assert!((&{Consumer::ACSearch                                 .usage()}).usage_value() == 0xC0221);
-  assert!((&{Consumer::ACStop                                   .usage()}).usage_value() == 0xC0226);
-  assert!((&{Consumer::ALEmailReader                            .usage()}).usage_value() == 0xC018A);
-  assert!((&{Consumer::ALConsumerControlConfiguration           .usage()}).usage_value() == 0xC0183);
-  assert!((&{Consumer::Mute                                     .usage()}).usage_value() == 0xC00E2);
-  assert!((&{Consumer::PlayPause                                .usage()}).usage_value() == 0xC00CD);
-  assert!((&{Consumer::ScanNextTrack                            .usage()}).usage_value() == 0xC00B5);
-  assert!((&{Consumer::ScanPreviousTrack                        .usage()}).usage_value() == 0xC00B6);
-  assert!((&{Consumer::Stop                                     .usage()}).usage_value() == 0xC00B7);
-  assert!((&{Consumer::VolumeDecrement                          .usage()}).usage_value() == 0xC00EA);
-  assert!((&{Consumer::VolumeIncrement                          .usage()}).usage_value() == 0xC00E9);
-  assert!((&{GenericDesktop::SystemSleep                        .usage()}).usage_value() == 0x10082);
+  assert!((&{Button::Button(1)                                  .usage()}).usage_value() == 0x90001);
+  assert!((&{Button::Button(3)                                  .usage()}).usage_value() == 0x90003);
+  assert!((&{Button::Button(2)                                  .usage()}).usage_value() == 0x90002);
+  assert!((&{KeyboardKeypad::KeyboardLeftAlt                    .usage()}).usage_value() == 0x700E2);
+  assert!((&{KeyboardKeypad::KeyboardRightAlt                   .usage()}).usage_value() == 0x700E6);
+  assert!((&{KeyboardKeypad::KeyboardCapsLock                   .usage()}).usage_value() == 0x70039);
+  assert!((&{KeyboardKeypad::KeyboardLeftControl                .usage()}).usage_value() == 0x700E0);
+  assert!((&{KeyboardKeypad::KeyboardRightControl               .usage()}).usage_value() == 0x700E4);
+  assert!((&{KeyboardKeypad::KeyboardLeftGUI                    .usage()}).usage_value() == 0x700E3);
+  assert!((&{KeyboardKeypad::KeyboardRightGUI                   .usage()}).usage_value() == 0x700E7);
+  assert!((&{KeyboardKeypad::KeyboardLeftShift                  .usage()}).usage_value() == 0x700E1);
+  assert!((&{KeyboardKeypad::KeyboardRightShift                 .usage()}).usage_value() == 0x700E5);
+  assert!((&{KeyboardKeypad::KeyboardGraveAccentandTilde        .usage()}).usage_value() == 0x70035);
+  assert!((&{KeyboardKeypad::KeyboardBackslashandPipe           .usage()}).usage_value() == 0x70031);
+  assert!((&{KeyboardKeypad::KeyboardDelete                     .usage()}).usage_value() == 0x7002A);
+  assert!((&{KeyboardKeypad::KeyboardLeftBrace                  .usage()}).usage_value() == 0x7002F);
+  assert!((&{KeyboardKeypad::KeyboardRightBrace                 .usage()}).usage_value() == 0x70030);
+  assert!((&{KeyboardKeypad::KeyboardCommaandLessThan           .usage()}).usage_value() == 0x70036);
   assert!((&{KeyboardKeypad::Keyboard0andRightBracket           .usage()}).usage_value() == 0x70027);
   assert!((&{KeyboardKeypad::Keyboard1andBang                   .usage()}).usage_value() == 0x7001E);
   assert!((&{KeyboardKeypad::Keyboard2andAt                     .usage()}).usage_value() == 0x7001F);
@@ -235,26 +233,56 @@ fn test_code() {
   assert!((&{KeyboardKeypad::Keyboard7andAmpersand              .usage()}).usage_value() == 0x70024);
   assert!((&{KeyboardKeypad::Keyboard8andStar                   .usage()}).usage_value() == 0x70025);
   assert!((&{KeyboardKeypad::Keyboard9andLeftBracket            .usage()}).usage_value() == 0x70026);
-  assert!((&{KeyboardKeypad::KeyboardA                          .usage()}).usage_value() == 0x70004);
-  assert!((&{KeyboardKeypad::KeyboardApplication                .usage()}).usage_value() == 0x70065);
-  assert!((&{KeyboardKeypad::KeyboardB                          .usage()}).usage_value() == 0x70005);
-  assert!((&{KeyboardKeypad::KeyboardBackslashandPipe           .usage()}).usage_value() == 0x70031);
-  assert!((&{KeyboardKeypad::KeyboardC                          .usage()}).usage_value() == 0x70006);
-  assert!((&{KeyboardKeypad::KeyboardCancel                     .usage()}).usage_value() == 0x7009B);
-  assert!((&{KeyboardKeypad::KeyboardCapsLock                   .usage()}).usage_value() == 0x70039);
-  assert!((&{KeyboardKeypad::KeyboardClear                      .usage()}).usage_value() == 0x7009C);
-  assert!((&{KeyboardKeypad::KeyboardCommaandLessThan           .usage()}).usage_value() == 0x70036);
-  assert!((&{KeyboardKeypad::KeyboardD                          .usage()}).usage_value() == 0x70007);
-  assert!((&{KeyboardKeypad::KeyboardDashandUnderscore          .usage()}).usage_value() == 0x7002D);
-  assert!((&{KeyboardKeypad::KeyboardDelete                     .usage()}).usage_value() == 0x7002A);
-  assert!((&{KeyboardKeypad::KeyboardDeleteForward              .usage()}).usage_value() == 0x7004C);
-  assert!((&{KeyboardKeypad::KeyboardDownArrow                  .usage()}).usage_value() == 0x70051);
-  assert!((&{KeyboardKeypad::KeyboardE                          .usage()}).usage_value() == 0x70008);
-  assert!((&{KeyboardKeypad::KeyboardEnd                        .usage()}).usage_value() == 0x7004D);
+  assert!((&{KeyboardKeypad::KeyboardReturnEnter                .usage()}).usage_value() == 0x70028);
   assert!((&{KeyboardKeypad::KeyboardEqualsandPlus              .usage()}).usage_value() == 0x7002E);
-  assert!((&{KeyboardKeypad::KeyboardEscape                     .usage()}).usage_value() == 0x70029);
-  assert!((&{KeyboardKeypad::KeyboardExecute                    .usage()}).usage_value() == 0x70074);
+  assert!((&{KeyboardKeypad::KeyboardNonUSBackslashandPipe      .usage()}).usage_value() == 0x70064);
+  assert!((&{KeyboardKeypad::KeyboardInternational1             .usage()}).usage_value() == 0x70087);
+  assert!((&{KeyboardKeypad::KeyboardInternational3             .usage()}).usage_value() == 0x70089);
+  assert!((&{KeyboardKeypad::KeyboardA                          .usage()}).usage_value() == 0x70004);
+  assert!((&{KeyboardKeypad::KeyboardB                          .usage()}).usage_value() == 0x70005);
+  assert!((&{KeyboardKeypad::KeyboardC                          .usage()}).usage_value() == 0x70006);
+  assert!((&{KeyboardKeypad::KeyboardD                          .usage()}).usage_value() == 0x70007);
+  assert!((&{KeyboardKeypad::KeyboardE                          .usage()}).usage_value() == 0x70008);
   assert!((&{KeyboardKeypad::KeyboardF                          .usage()}).usage_value() == 0x70009);
+  assert!((&{KeyboardKeypad::KeyboardG                          .usage()}).usage_value() == 0x7000A);
+  assert!((&{KeyboardKeypad::KeyboardH                          .usage()}).usage_value() == 0x7000B);
+  assert!((&{KeyboardKeypad::KeyboardI                          .usage()}).usage_value() == 0x7000C);
+  assert!((&{KeyboardKeypad::KeyboardJ                          .usage()}).usage_value() == 0x7000D);
+  assert!((&{KeyboardKeypad::KeyboardK                          .usage()}).usage_value() == 0x7000E);
+  assert!((&{KeyboardKeypad::KeyboardL                          .usage()}).usage_value() == 0x7000F);
+  assert!((&{KeyboardKeypad::KeyboardM                          .usage()}).usage_value() == 0x70010);
+  assert!((&{KeyboardKeypad::KeyboardN                          .usage()}).usage_value() == 0x70011);
+  assert!((&{KeyboardKeypad::KeyboardO                          .usage()}).usage_value() == 0x70012);
+  assert!((&{KeyboardKeypad::KeyboardP                          .usage()}).usage_value() == 0x70013);
+  assert!((&{KeyboardKeypad::KeyboardQ                          .usage()}).usage_value() == 0x70014);
+  assert!((&{KeyboardKeypad::KeyboardR                          .usage()}).usage_value() == 0x70015);
+  assert!((&{KeyboardKeypad::KeyboardS                          .usage()}).usage_value() == 0x70016);
+  assert!((&{KeyboardKeypad::KeyboardT                          .usage()}).usage_value() == 0x70017);
+  assert!((&{KeyboardKeypad::KeyboardU                          .usage()}).usage_value() == 0x70018);
+  assert!((&{KeyboardKeypad::KeyboardV                          .usage()}).usage_value() == 0x70019);
+  assert!((&{KeyboardKeypad::KeyboardW                          .usage()}).usage_value() == 0x7001A);
+  assert!((&{KeyboardKeypad::KeyboardX                          .usage()}).usage_value() == 0x7001B);
+  assert!((&{KeyboardKeypad::KeyboardY                          .usage()}).usage_value() == 0x7001C);
+  assert!((&{KeyboardKeypad::KeyboardZ                          .usage()}).usage_value() == 0x7001D);
+  assert!((&{KeyboardKeypad::KeyboardDashandUnderscore          .usage()}).usage_value() == 0x7002D);
+  assert!((&{KeyboardKeypad::KeyboardPeriodandGreaterThan       .usage()}).usage_value() == 0x70037);
+  assert!((&{KeyboardKeypad::KeyboardLeftAposandDouble          .usage()}).usage_value() == 0x70034);
+  assert!((&{KeyboardKeypad::KeyboardSemiColonandColon          .usage()}).usage_value() == 0x70033);
+  assert!((&{KeyboardKeypad::KeyboardForwardSlashandQuestionMark.usage()}).usage_value() == 0x70038);
+  assert!((&{KeyboardKeypad::KeyboardSpacebar                   .usage()}).usage_value() == 0x7002C);
+  assert!((&{KeyboardKeypad::KeyboardTab                        .usage()}).usage_value() == 0x7002B);
+  assert!((&{KeyboardKeypad::KeyboardDownArrow                  .usage()}).usage_value() == 0x70051);
+  assert!((&{KeyboardKeypad::KeyboardLeftArrow                  .usage()}).usage_value() == 0x70050);
+  assert!((&{KeyboardKeypad::KeyboardRightArrow                 .usage()}).usage_value() == 0x7004F);
+  assert!((&{KeyboardKeypad::KeyboardUpArrow                    .usage()}).usage_value() == 0x70052);
+  assert!((&{KeyboardKeypad::KeyboardDeleteForward              .usage()}).usage_value() == 0x7004C);
+  assert!((&{KeyboardKeypad::KeyboardEnd                        .usage()}).usage_value() == 0x7004D);
+  assert!((&{KeyboardKeypad::KeyboardEscape                     .usage()}).usage_value() == 0x70029);
+  assert!((&{KeyboardKeypad::KeyboardHome                       .usage()}).usage_value() == 0x7004A);
+  assert!((&{KeyboardKeypad::KeyboardInsert                     .usage()}).usage_value() == 0x70049);
+  assert!((&{KeyboardKeypad::KeyboardPageDown                   .usage()}).usage_value() == 0x7004E);
+  assert!((&{KeyboardKeypad::KeyboardPageUp                     .usage()}).usage_value() == 0x7004B);
+  assert!((&{KeyboardKeypad::KeyboardScrollLock                 .usage()}).usage_value() == 0x70047);
   assert!((&{KeyboardKeypad::KeyboardF1                         .usage()}).usage_value() == 0x7003A);
   assert!((&{KeyboardKeypad::KeyboardF10                        .usage()}).usage_value() == 0x70043);
   assert!((&{KeyboardKeypad::KeyboardF11                        .usage()}).usage_value() == 0x70044);
@@ -279,57 +307,9 @@ fn test_code() {
   assert!((&{KeyboardKeypad::KeyboardF7                         .usage()}).usage_value() == 0x70040);
   assert!((&{KeyboardKeypad::KeyboardF8                         .usage()}).usage_value() == 0x70041);
   assert!((&{KeyboardKeypad::KeyboardF9                         .usage()}).usage_value() == 0x70042);
-  assert!((&{KeyboardKeypad::KeyboardForwardSlashandQuestionMark.usage()}).usage_value() == 0x70038);
-  assert!((&{KeyboardKeypad::KeyboardG                          .usage()}).usage_value() == 0x7000A);
-  assert!((&{KeyboardKeypad::KeyboardGraveAccentandTilde        .usage()}).usage_value() == 0x70035);
-  assert!((&{KeyboardKeypad::KeyboardH                          .usage()}).usage_value() == 0x7000B);
-  assert!((&{KeyboardKeypad::KeyboardHelp                       .usage()}).usage_value() == 0x70075);
-  assert!((&{KeyboardKeypad::KeyboardHome                       .usage()}).usage_value() == 0x7004A);
-  assert!((&{KeyboardKeypad::KeyboardI                          .usage()}).usage_value() == 0x7000C);
-  assert!((&{KeyboardKeypad::KeyboardInsert                     .usage()}).usage_value() == 0x70049);
-  assert!((&{KeyboardKeypad::KeyboardJ                          .usage()}).usage_value() == 0x7000D);
-  assert!((&{KeyboardKeypad::KeyboardK                          .usage()}).usage_value() == 0x7000E);
-  assert!((&{KeyboardKeypad::KeyboardL                          .usage()}).usage_value() == 0x7000F);
-  assert!((&{KeyboardKeypad::KeyboardLeftAlt                    .usage()}).usage_value() == 0x700E2);
-  assert!((&{KeyboardKeypad::KeyboardLeftAposandDouble          .usage()}).usage_value() == 0x70034);
-  assert!((&{KeyboardKeypad::KeyboardLeftArrow                  .usage()}).usage_value() == 0x70050);
-  assert!((&{KeyboardKeypad::KeyboardLeftBrace                  .usage()}).usage_value() == 0x7002F);
-  assert!((&{KeyboardKeypad::KeyboardLeftControl                .usage()}).usage_value() == 0x700E0);
-  assert!((&{KeyboardKeypad::KeyboardLeftGUI                    .usage()}).usage_value() == 0x700E3);
-  assert!((&{KeyboardKeypad::KeyboardLeftShift                  .usage()}).usage_value() == 0x700E1);
-  assert!((&{KeyboardKeypad::KeyboardM                          .usage()}).usage_value() == 0x70010);
-  assert!((&{KeyboardKeypad::KeyboardN                          .usage()}).usage_value() == 0x70011);
-  assert!((&{KeyboardKeypad::KeyboardNonUSBackslashandPipe      .usage()}).usage_value() == 0x70064);
-  assert!((&{KeyboardKeypad::KeyboardO                          .usage()}).usage_value() == 0x70012);
-  assert!((&{KeyboardKeypad::KeyboardP                          .usage()}).usage_value() == 0x70013);
-  assert!((&{KeyboardKeypad::KeyboardPageDown                   .usage()}).usage_value() == 0x7004E);
-  assert!((&{KeyboardKeypad::KeyboardPageUp                     .usage()}).usage_value() == 0x7004B);
-  assert!((&{KeyboardKeypad::KeyboardPause                      .usage()}).usage_value() == 0x70048);
-  assert!((&{KeyboardKeypad::KeyboardPeriodandGreaterThan       .usage()}).usage_value() == 0x70037);
-  assert!((&{KeyboardKeypad::KeyboardPrintScreen                .usage()}).usage_value() == 0x70046);
-  assert!((&{KeyboardKeypad::KeyboardQ                          .usage()}).usage_value() == 0x70014);
-  assert!((&{KeyboardKeypad::KeyboardR                          .usage()}).usage_value() == 0x70015);
-  assert!((&{KeyboardKeypad::KeyboardReturnEnter                .usage()}).usage_value() == 0x70028);
-  assert!((&{KeyboardKeypad::KeyboardRightAlt                   .usage()}).usage_value() == 0x700E6);
-  assert!((&{KeyboardKeypad::KeyboardRightArrow                 .usage()}).usage_value() == 0x7004F);
-  assert!((&{KeyboardKeypad::KeyboardRightBrace                 .usage()}).usage_value() == 0x70030);
-  assert!((&{KeyboardKeypad::KeyboardRightControl               .usage()}).usage_value() == 0x700E4);
-  assert!((&{KeyboardKeypad::KeyboardRightGUI                   .usage()}).usage_value() == 0x700E7);
-  assert!((&{KeyboardKeypad::KeyboardRightShift                 .usage()}).usage_value() == 0x700E5);
-  assert!((&{KeyboardKeypad::KeyboardS                          .usage()}).usage_value() == 0x70016);
-  assert!((&{KeyboardKeypad::KeyboardScrollLock                 .usage()}).usage_value() == 0x70047);
-  assert!((&{KeyboardKeypad::KeyboardSelect                     .usage()}).usage_value() == 0x70077);
-  assert!((&{KeyboardKeypad::KeyboardSemiColonandColon          .usage()}).usage_value() == 0x70033);
-  assert!((&{KeyboardKeypad::KeyboardSpacebar                   .usage()}).usage_value() == 0x7002C);
-  assert!((&{KeyboardKeypad::KeyboardT                          .usage()}).usage_value() == 0x70017);
-  assert!((&{KeyboardKeypad::KeyboardTab                        .usage()}).usage_value() == 0x7002B);
-  assert!((&{KeyboardKeypad::KeyboardU                          .usage()}).usage_value() == 0x70018);
-  assert!((&{KeyboardKeypad::KeyboardUpArrow                    .usage()}).usage_value() == 0x70052);
-  assert!((&{KeyboardKeypad::KeyboardV                          .usage()}).usage_value() == 0x70019);
-  assert!((&{KeyboardKeypad::KeyboardW                          .usage()}).usage_value() == 0x7001A);
-  assert!((&{KeyboardKeypad::KeyboardX                          .usage()}).usage_value() == 0x7001B);
-  assert!((&{KeyboardKeypad::KeyboardY                          .usage()}).usage_value() == 0x7001C);
-  assert!((&{KeyboardKeypad::KeyboardZ                          .usage()}).usage_value() == 0x7001D);
+  assert!((&{GenericDesktop::SystemFunctionShift                .usage()}).usage_value() == 0x10097);
+  assert!((&{GenericDesktop::SystemFunctionShiftLock            .usage()}).usage_value() == 0x10098);
+  assert!((&{KeyboardKeypad::KeypadNumLockandClear              .usage()}).usage_value() == 0x70053);
   assert!((&{KeyboardKeypad::Keypad0andInsert                   .usage()}).usage_value() == 0x70062);
   assert!((&{KeyboardKeypad::Keypad1andEnd                      .usage()}).usage_value() == 0x70059);
   assert!((&{KeyboardKeypad::Keypad2andDownArrow                .usage()}).usage_value() == 0x7005A);
@@ -340,49 +320,69 @@ fn test_code() {
   assert!((&{KeyboardKeypad::Keypad7andHome                     .usage()}).usage_value() == 0x7005F);
   assert!((&{KeyboardKeypad::Keypad8andUpArrow                  .usage()}).usage_value() == 0x70060);
   assert!((&{KeyboardKeypad::Keypad9andPageUp                   .usage()}).usage_value() == 0x70061);
-  assert!((&{KeyboardKeypad::KeypadDash                         .usage()}).usage_value() == 0x70056);
-  assert!((&{KeyboardKeypad::KeypadForwardSlash                 .usage()}).usage_value() == 0x70054);
-  assert!((&{KeyboardKeypad::KeypadNumLockandClear              .usage()}).usage_value() == 0x70053);
-  assert!((&{KeyboardKeypad::KeypadPeriodandDelete              .usage()}).usage_value() == 0x70063);
   assert!((&{KeyboardKeypad::KeypadPlus                         .usage()}).usage_value() == 0x70057);
-  assert!((&{KeyboardKeypad::KeypadStar                         .usage()}).usage_value() == 0x70055);
-  assert!((&{Consumer::Eject                                    .usage()}).usage_value() == 0xC00B8);
-  assert!((&{KeyboardKeypad::KeyboardFind                       .usage()}).usage_value() == 0x7007E);
-  assert!((&{GenericDesktop::SystemFunctionShift                .usage()}).usage_value() == 0x10097);
-  assert!((&{KeyboardKeypad::KeyboardPower                      .usage()}).usage_value() == 0x70066);
-  assert!((&{KeyboardKeypad::KeyboardAgain                      .usage()}).usage_value() == 0x70079);
-  assert!((&{KeyboardKeypad::KeyboardUndo                       .usage()}).usage_value() == 0x7007A);
-  assert!((&{KeyboardKeypad::KeyboardInternational1             .usage()}).usage_value() == 0x70087);
-  assert!((&{KeyboardKeypad::KeypadEquals                       .usage()}).usage_value() == 0x70067);
-  assert!((&{KeyboardKeypad::KeyboardInternational4             .usage()}).usage_value() == 0x7008A);
-  assert!((&{KeyboardKeypad::KeyboardInternational2             .usage()}).usage_value() == 0x70088);
-  assert!((&{KeyboardKeypad::KeyboardLANG1                      .usage()}).usage_value() == 0x70090);
-  assert!((&{KeyboardKeypad::KeyboardLANG2                      .usage()}).usage_value() == 0x70091);
-  assert!((&{KeyboardKeypad::KeyboardInternational5             .usage()}).usage_value() == 0x7008B);
-  assert!((&{KeyboardKeypad::KeypadComma                        .usage()}).usage_value() == 0x70085);
-  assert!((&{Consumer::ALLocalMachineBrowser                    .usage()}).usage_value() == 0xC0194);
-  assert!((&{Consumer::ALCalculator                             .usage()}).usage_value() == 0xC0192);
-  assert!((&{KeyboardKeypad::KeyboardInternational3             .usage()}).usage_value() == 0x70089);
-  assert!((&{KeyboardKeypad::KeyboardLANG3                      .usage()}).usage_value() == 0x70092);
-  assert!((&{KeyboardKeypad::KeyboardLANG4                      .usage()}).usage_value() == 0x70093);
-  assert!((&{KeyboardKeypad::KeyboardLANG5                      .usage()}).usage_value() == 0x70094);
   assert!((&{KeyboardKeypad::KeypadBackspace                    .usage()}).usage_value() == 0x700BB);
   assert!((&{KeyboardKeypad::KeypadClear                        .usage()}).usage_value() == 0x700D8);
   assert!((&{KeyboardKeypad::KeypadClearEntry                   .usage()}).usage_value() == 0x700D9);
+  assert!((&{KeyboardKeypad::KeypadComma                        .usage()}).usage_value() == 0x70085);
+  assert!((&{KeyboardKeypad::KeypadPeriodandDelete              .usage()}).usage_value() == 0x70063);
+  assert!((&{KeyboardKeypad::KeypadForwardSlash                 .usage()}).usage_value() == 0x70054);
   assert!((&{KeyboardKeypad::KeypadENTER                        .usage()}).usage_value() == 0x70058);
+  assert!((&{KeyboardKeypad::KeypadEquals                       .usage()}).usage_value() == 0x70067);
   assert!((&{TelephonyDevice::PhoneKeyPound                     .usage()}).usage_value() == 0xB00BB);
   assert!((&{KeyboardKeypad::KeypadMemoryAdd                    .usage()}).usage_value() == 0x700D3);
   assert!((&{KeyboardKeypad::KeypadMemoryClear                  .usage()}).usage_value() == 0x700D2);
   assert!((&{KeyboardKeypad::KeypadMemoryRecall                 .usage()}).usage_value() == 0x700D1);
   assert!((&{KeyboardKeypad::KeypadMemoryStore                  .usage()}).usage_value() == 0x700D0);
   assert!((&{KeyboardKeypad::KeypadMemorySubtract               .usage()}).usage_value() == 0x700D4);
+  assert!((&{KeyboardKeypad::KeypadStar                         .usage()}).usage_value() == 0x70055);
   assert!((&{KeyboardKeypad::KeypadLeftBracket                  .usage()}).usage_value() == 0x700B6);
   assert!((&{KeyboardKeypad::KeypadRightBracket                 .usage()}).usage_value() == 0x700B7);
   assert!((&{TelephonyDevice::PhoneKeyStar                      .usage()}).usage_value() == 0xB00BA);
-  assert!((&{GenericDesktop::SystemFunctionShiftLock            .usage()}).usage_value() == 0x10098);
-  assert!((&{GenericDesktop::SystemWakeUp                       .usage()}).usage_value() == 0x10083);
+  assert!((&{KeyboardKeypad::KeypadDash                         .usage()}).usage_value() == 0x70056);
+  assert!((&{KeyboardKeypad::KeyboardAgain                      .usage()}).usage_value() == 0x70079);
+  assert!((&{KeyboardKeypad::KeyboardClear                      .usage()}).usage_value() == 0x7009C);
+  assert!((&{KeyboardKeypad::KeyboardApplication                .usage()}).usage_value() == 0x70065);
   assert!((&{KeyboardKeypad::KeyboardCopy                       .usage()}).usage_value() == 0x7007C);
   assert!((&{KeyboardKeypad::KeyboardCut                        .usage()}).usage_value() == 0x7007B);
+  assert!((&{KeyboardKeypad::KeyboardFind                       .usage()}).usage_value() == 0x7007E);
+  assert!((&{KeyboardKeypad::KeyboardHelp                       .usage()}).usage_value() == 0x70075);
+  assert!((&{KeyboardKeypad::KeyboardExecute                    .usage()}).usage_value() == 0x70074);
   assert!((&{KeyboardKeypad::KeyboardPaste                      .usage()}).usage_value() == 0x7007D);
   assert!((&{KeyboardKeypad::KeyboardCrSelProps                 .usage()}).usage_value() == 0x700A3);
+  assert!((&{KeyboardKeypad::KeyboardSelect                     .usage()}).usage_value() == 0x70077);
+  assert!((&{KeyboardKeypad::KeyboardUndo                       .usage()}).usage_value() == 0x7007A);
+  assert!((&{Consumer::VolumeDecrement                          .usage()}).usage_value() == 0xC00EA);
+  assert!((&{Consumer::Mute                                     .usage()}).usage_value() == 0xC00E2);
+  assert!((&{Consumer::VolumeIncrement                          .usage()}).usage_value() == 0xC00E9);
+  assert!((&{Consumer::Eject                                    .usage()}).usage_value() == 0xC00B8);
+  assert!((&{Consumer::PlayPause                                .usage()}).usage_value() == 0xC00CD);
+  assert!((&{Consumer::ALConsumerControlConfiguration           .usage()}).usage_value() == 0xC0183);
+  assert!((&{Consumer::Stop                                     .usage()}).usage_value() == 0xC00B7);
+  assert!((&{Consumer::ScanNextTrack                            .usage()}).usage_value() == 0xC00B5);
+  assert!((&{Consumer::ScanPreviousTrack                        .usage()}).usage_value() == 0xC00B6);
+  assert!((&{Consumer::ACBack                                   .usage()}).usage_value() == 0xC0224);
+  assert!((&{Consumer::ACBookmarks                              .usage()}).usage_value() == 0xC022A);
+  assert!((&{Consumer::ACForward                                .usage()}).usage_value() == 0xC0225);
+  assert!((&{Consumer::ACHome                                   .usage()}).usage_value() == 0xC0223);
+  assert!((&{Consumer::ACRefresh                                .usage()}).usage_value() == 0xC0227);
+  assert!((&{Consumer::ACSearch                                 .usage()}).usage_value() == 0xC0221);
+  assert!((&{Consumer::ACStop                                   .usage()}).usage_value() == 0xC0226);
+  assert!((&{KeyboardKeypad::KeyboardCancel                     .usage()}).usage_value() == 0x7009B);
+  assert!((&{Consumer::ALLocalMachineBrowser                    .usage()}).usage_value() == 0xC0194);
+  assert!((&{Consumer::ALCalculator                             .usage()}).usage_value() == 0xC0192);
+  assert!((&{Consumer::ALEmailReader                            .usage()}).usage_value() == 0xC018A);
+  assert!((&{KeyboardKeypad::KeyboardPause                      .usage()}).usage_value() == 0x70048);
+  assert!((&{KeyboardKeypad::KeyboardPower                      .usage()}).usage_value() == 0x70066);
+  assert!((&{KeyboardKeypad::KeyboardPrintScreen                .usage()}).usage_value() == 0x70046);
+  assert!((&{GenericDesktop::SystemSleep                        .usage()}).usage_value() == 0x10082);
+  assert!((&{GenericDesktop::SystemWakeUp                       .usage()}).usage_value() == 0x10083);
+  assert!((&{KeyboardKeypad::KeyboardInternational4             .usage()}).usage_value() == 0x7008A);
+  assert!((&{KeyboardKeypad::KeyboardInternational2             .usage()}).usage_value() == 0x70088);
+  assert!((&{KeyboardKeypad::KeyboardLANG1                      .usage()}).usage_value() == 0x70090);
+  assert!((&{KeyboardKeypad::KeyboardLANG2                      .usage()}).usage_value() == 0x70091);
+  assert!((&{KeyboardKeypad::KeyboardLANG3                      .usage()}).usage_value() == 0x70092);
+  assert!((&{KeyboardKeypad::KeyboardLANG4                      .usage()}).usage_value() == 0x70093);
+  assert!((&{KeyboardKeypad::KeyboardLANG5                      .usage()}).usage_value() == 0x70094);
+  assert!((&{KeyboardKeypad::KeyboardInternational5             .usage()}).usage_value() == 0x7008B);
 }

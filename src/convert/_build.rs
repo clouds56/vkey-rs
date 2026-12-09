@@ -1,46 +1,11 @@
-use std::{borrow::Cow, path::Path};
+use std::{borrow::Cow, collections::{HashMap, HashSet}, path::Path};
 
 use askama::Template;
 
+#[path = "table.rs"]
+mod table;
 
-struct Line<S> {
-  pub hut: S,
-  pub hut_code: S,
-  pub winput: S,
-  pub vk: S,
-  pub vk_code: S,
-  pub win_make1code: S,
-  pub enigo: S,
-  pub enigo_attr: S,
-  pub keysym: S,
-  pub keysym_code: S,
-  pub cg: S,
-  pub cg_code: S,
-  pub winit: S,
-  pub bevy: S,
-}
-
-impl<T> From<Vec<T>> for Line<T> {
-  fn from(v: Vec<T>) -> Self {
-    let mut v = v.into_iter();
-    Self {
-      hut: v.next().unwrap(),
-      hut_code: v.next().unwrap(),
-      winput: v.next().unwrap(),
-      vk: v.next().unwrap(),
-      vk_code: v.next().unwrap(),
-      win_make1code: v.next().unwrap(),
-      enigo: v.next().unwrap(),
-      enigo_attr: v.next().unwrap(),
-      keysym: v.next().unwrap(),
-      keysym_code: v.next().unwrap(),
-      cg: v.next().unwrap(),
-      cg_code: v.next().unwrap(),
-      winit: v.next().unwrap(),
-      bevy: v.next().unwrap(),
-    }
-  }
-}
+use table::{Cell, Line, Table};
 
 mod filters {
   use super::RustExpr;
@@ -349,42 +314,48 @@ impl KeyType {
     }
   }
 
-  pub fn get_line<'a>(self, line: &'a Line<&'a str>) -> &'a str {
-    match self {
-      KeyType::HUT => line.hut,
-      KeyType::Winput => line.winput,
-      KeyType::WinVk => line.vk,
-      KeyType::WinScan => line.win_make1code,
-      KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => line.enigo,
-      KeyType::Keysym => line.keysym,
-      KeyType::CG => line.cg,
-      KeyType::Winit => line.winit,
-      KeyType::Bevy => line.bevy,
-    }
+  pub fn get_line<'a>(self, line: &Line<'a>) -> Cell<'a> {
+    line.cells[match self {
+      KeyType::HUT => 0,
+      KeyType::Winput => 2,
+      KeyType::WinVk => 3,
+      KeyType::WinScan => 5,
+      KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => 6,
+      KeyType::Keysym => 8,
+      KeyType::CG => 10,
+      KeyType::Winit => 12,
+      KeyType::Bevy => 13,
+    }]
   }
 
-  pub fn get_attr<'a>(self, line: &'a Line<&'a str>) -> Option<&'a str> {
+  pub fn get_attr<'a>(self, line: &Line<'a>) -> Option<&'a str> {
     match self {
-      KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => Some(line.enigo_attr),
+      KeyType::Enigo | KeyType::EnigoDep | KeyType::EnigoMirror => Some(line.cells[7].text),
       _ => None,
     }
   }
 
-  pub fn get_code<'a>(self, line: &'a Line<&'a str>) -> Option<&'a str> {
-    match self {
-      KeyType::HUT => line.hut_code,
-      KeyType::Winput => line.vk_code,
-      KeyType::WinVk => line.vk_code,
-      KeyType::WinScan => line.win_make1code,
-      KeyType::Keysym => line.keysym_code,
-      KeyType::CG => line.cg_code,
+  pub fn get_code<'a>(self, line: &Line<'a>) -> Option<&'a str> {
+    Some(line.cells[match self {
+      KeyType::HUT => 1,
+      KeyType::Winput | KeyType::WinVk => 4,
+      KeyType::WinScan => 5,
+      KeyType::Keysym => 9,
+      KeyType::CG => 11,
       _ => return None,
-    }.into()
+    }].text)
+  }
+
+  fn identity<'a>(self, line: &Line<'a>) -> CodeIdentity<'a> {
+    match self.get_code(line).filter(|code| self.is_valid(code)) {
+      Some(code) => CodeIdentity::Number(self.parse_code_unchecked(code)),
+      None => CodeIdentity::Name(self.get_line(line).text.trim_end_matches('*')),
+    }
   }
 
   pub fn as_key_expr(self) -> Option<RustExpr> {
     match (self, self.as_value_expr()) {
-      (KeyType::HUT, Some(v)) | (KeyType::WinVk, Some(v)) => Some(RustExpr::new(format!("k if k == {}", v.0))),
+      (KeyType::HUT | KeyType::WinVk | KeyType::CG, Some(v)) => Some(RustExpr::new(format!("k if k == {}", v.0))),
       (_, v) => v,
     }
   }
@@ -497,38 +468,111 @@ impl TryFrom<KeyType> for KeyCodeInfo {
 #[derive(Debug, Clone, Copy)]
 struct Gen(KeyType, KeyType);
 
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+enum CodeIdentity<'a> {
+  Number(u64),
+  Name(&'a str),
+}
+
 impl Gen {
-  pub fn build_entry<'a>(self, line: &'a Line<&'a str>) -> Option<Entry<'a, Cow<'a, str>>> {
+  fn build_entry<'a>(self, source: &Line<'a>, target: &Line<'a>) -> Option<Entry<'a, Cow<'a, str>>> {
     let from = self.0;
     let to = self.1;
-    let k = from.get_line(line);
-    let v = to.get_line(line);
-    if !self.kv_is_valid(&(k, v)) {
+    let k = from.get_line(source).text;
+    let v = to.get_line(target).text;
+    if !from.is_valid(k) || !to.is_valid(v) {
       return None;
     }
-    let attr = from.get_attr(line);
-    let attr2 = to.get_attr(line);
     Some(Entry {
       k: from.parse_content_unchecked(k),
       v: to.parse_content_unchecked(v),
-      attr_k: attr.and_then(|i| from.get_attr_unchecked(i)),
-      attr_v: attr2.and_then(|i| to.get_attr_unchecked(i)),
+      attr_k: from.get_attr(source).and_then(|i| from.get_attr_unchecked(i)),
+      attr_v: to.get_attr(target).and_then(|i| to.get_attr_unchecked(i)),
       marked: std::marker::PhantomData,
     })
   }
 
-  pub fn build_kv<'a>(self, csv: &'a [Line<&'a str>]) -> Vec<Entry<'a, Cow<'a, str>>> {
-    csv.iter().filter_map(|line| self.build_entry(line)).collect()
+  pub fn build_kv<'a>(self, table: &Table<'a>) -> Vec<Entry<'a, Cow<'a, str>>> {
+    let (from, to) = (self.0, self.1);
+    let sources = table.lines.iter().filter(|line| from.is_valid(from.get_line(line).text)).collect::<Vec<_>>();
+    let primary = sources.iter().filter(|line| !from.get_line(line).secondary())
+      .map(|line| (from.identity(line), line.key)).collect::<HashSet<_>>();
+    let mut entries = Vec::new();
+    let mut gates: HashMap<CodeIdentity<'_>, Vec<Option<String>>> = HashMap::new();
+    let mut add = |source: &Line<'a>, target: &Line<'a>| {
+      let identity = from.identity(source);
+      let Some(mut entry) = self.build_entry(source, target) else { return; };
+      let previous = gates.entry(identity).or_default();
+      if previous.contains(&None) {
+        return;
+      }
+      let predicate = {
+        let mut attributes = [&entry.attr_k, &entry.attr_v].into_iter().filter_map(|attr| {
+          attr.as_deref().map(|attr| attr.strip_prefix("#[cfg(").unwrap().strip_suffix(")]").unwrap())
+        });
+        attributes.next().map(|first| match attributes.next() {
+          Some(second) => format!("all({first}, {second})"),
+          None => first.to_owned(),
+        })
+      };
+      if previous.contains(&predicate) {
+        return;
+      }
+      if !previous.is_empty() {
+        let earlier = previous.iter().filter_map(Option::as_deref).collect::<Vec<_>>().join(", ");
+        let guard = match &predicate {
+          Some(pred) => format!("all({pred}, not(any({earlier})))"),
+          None => format!("not(any({earlier}))"),
+        };
+        entry.attr_k = Some(Cow::Owned(format!("#[cfg({guard})]")));
+        entry.attr_v = None;
+      }
+      previous.push(predicate);
+      entries.push(entry);
+    };
+    // Keep secondary rows within the primary source's key group. A shared
+    // virtual key such as VK_RETURN can also occur under a different key.
+    for secondary in [false, true] {
+      for source in &sources {
+        if from.get_line(source).secondary() == secondary && primary.contains(&(from.identity(source), source.key)) {
+          add(source, source);
+        }
+      }
+    }
+    // Look up fallback destinations once, after every direct candidate.
+    let mut fallback_targets: HashMap<&str, Vec<&Line<'a>>> = HashMap::new();
+    for target in &table.lines {
+      if to.is_valid(to.get_line(target).text) {
+        fallback_targets.entry(target.key).or_default().push(target);
+      }
+    }
+    let mut source_codes: HashMap<&str, HashSet<CodeIdentity<'_>>> = HashMap::new();
+    for source in &sources {
+      source_codes.entry(source.key).or_default().insert(from.identity(source));
+    }
+    for source in sources {
+      // A group with multiple codes in this source column needs explicit rows.
+      // For example, XKB Menu and Alt_L share legacy AltLeft rows.
+      if source_codes[source.key].len() != 1 {
+        continue;
+      }
+      let Some(targets) = table.fallbacks.get(source.key).and_then(|key| fallback_targets.get(key)) else { continue; };
+      let secondary = targets.iter().all(|target| to.get_line(target).secondary());
+      let mut candidates = targets.iter().filter(|target| to.get_line(target).secondary() == secondary);
+      let Some(first) = candidates.next() else { continue; };
+      if candidates.clone().all(|other| to.identity(other) == to.identity(first)) {
+        for target in std::iter::once(first).chain(candidates) {
+          add(source, target);
+        }
+      }
+    }
+    entries
   }
 
-  pub fn kv_is_valid<K: AsRef<str>, V: AsRef<str>>(self, (k, v): &(K, V)) -> bool {
-    self.0.is_valid(k) && self.1.is_valid(v) && !k.as_ref().trim().ends_with('*')
-  }
-
-  pub fn build_convert_impl<'a>(self, csv: &'a [Line<&'a str>]) -> String {
+  pub fn build_convert_impl(self, table: &Table<'_>) -> String {
     let from = self.0;
     let to = self.1;
-    let map = self.build_kv(csv);
+    let map = self.build_kv(table);
     ConvertImplTemplate::create(from.name(), to.name(), from.as_key_expr(), to.as_value_expr())
       .build(map)
   }
@@ -601,7 +645,7 @@ impl Gen {
     format!("mod generated_{}_to_{} {{\n  {}\n}}\n\n", format!("{:?}", from).to_lowercase(), format!("{:?}", to).to_lowercase(), content.trim())
   }
 
-  pub fn build_as_code(self, csv: &[Line<&str>]) -> String {
+  pub fn build_as_code(self, csv: &[Line<'_>]) -> String {
     let from = self.0;
     let to = self.1;
     let Some(code_info) = to.as_code_info() else {
@@ -610,10 +654,10 @@ impl Gen {
     let map = csv.iter().filter_map(|line| {
       let k = from.get_line(line);
       let v = to.get_code(line).unwrap();
-      if !self.kv_is_valid(&(k, v)) {
+      if !from.is_valid(k.text) || !to.is_valid(v) || k.secondary() {
         return None;
       }
-      Some((from.parse_content_unchecked(k), to.parse_code_unchecked(v)))
+      Some((from.parse_content_unchecked(k.text), to.parse_code_unchecked(v)))
     }).collect::<Vec<_>>();
     AsCodeImplTemplate::create(from.name(), code_info, from.as_value_expr())
       .build(map)
@@ -684,8 +728,7 @@ pub fn main() {
   println!("cargo:rerun-if-changed={csv_path}");
 
   let csv_content = std::fs::read_to_string(csv_path).expect("Failed to read convert.csv");
-  let csv = csv_content.lines().filter(|i| !i.trim().is_empty() && !i.trim().starts_with(";"))
-      .map(|i| i.split(',').collect::<Vec<_>>().into()).collect::<Vec<Line<_>>>();
+  let table = table::read(&csv_content).unwrap_or_else(|error| panic!("{error}"));
 
   let mut index_mod = INDEX_MOD_HEADER.trim_start().to_string();
   for (from, to) in [
@@ -710,11 +753,16 @@ pub fn main() {
     (KeyType::EnigoMirror, KeyType::CG),
     (KeyType::EnigoDep, KeyType::CG),
 
+    (KeyType::Keysym, KeyType::EnigoMirror),
+    (KeyType::Keysym, KeyType::EnigoDep),
+    (KeyType::CG, KeyType::EnigoMirror),
+    (KeyType::CG, KeyType::EnigoDep),
+
     (KeyType::Bevy, KeyType::Winit),
     (KeyType::Winit, KeyType::Bevy),
   ] {
     let filename = format!("generated.{from:?}_to_{to:?}.rs");
-    let content = Gen(from, to).build_convert_impl(&csv);
+    let content = Gen(from, to).build_convert_impl(&table);
     save_file(format!("{output_path}/{filename}"), content)
       .expect("Failed to write generated.rs");
 
@@ -726,7 +774,7 @@ pub fn main() {
   let mut index_mod = INDEX_MOD_HEADER.trim_start().to_string();
   for ty in [KeyType::HUT, KeyType::Winput, KeyType::WinVk, KeyType::WinScan, KeyType::Keysym, KeyType::CG] {
     let filename = format!("generated.{ty:?}.rs");
-    let content = Gen(ty, ty).build_as_code(&csv);
+    let content = Gen(ty, ty).build_as_code(&table.lines);
     save_file(format!("{output_path2}/{filename}"), content)
       .expect("Failed to write generated.rs");
 

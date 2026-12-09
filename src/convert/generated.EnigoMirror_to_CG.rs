@@ -3,9 +3,32 @@
 
 pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
   let result = match value {
-    Enigo::VolumeMute     => CGKeyCode( KeyCode::MUTE                       ),
-    Enigo::VolumeDown     => CGKeyCode( KeyCode::VOLUME_DOWN                ),
-    Enigo::VolumeUp       => CGKeyCode( KeyCode::VOLUME_UP                  ),
+    #[cfg(any(for_windows, for_linux))]
+    Enigo::LMenu          => CGKeyCode( KeyCode::OPTION                     ),
+    Enigo::Alt            => CGKeyCode( KeyCode::OPTION                     ),
+    Enigo::Option         => CGKeyCode( KeyCode::OPTION                     ),
+    #[cfg(for_windows)]
+    Enigo::RMenu          => CGKeyCode( KeyCode::RIGHT_OPTION               ),
+    #[cfg(for_macos)]
+    Enigo::ROption        => CGKeyCode( KeyCode::RIGHT_OPTION               ),
+    Enigo::CapsLock       => CGKeyCode( KeyCode::CAPS_LOCK                  ),
+    Enigo::Control        => CGKeyCode( KeyCode::CONTROL                    ),
+    Enigo::LControl       => CGKeyCode( KeyCode::CONTROL                    ),
+    Enigo::RControl       => CGKeyCode( KeyCode::RIGHT_CONTROL              ),
+    #[cfg(for_windows)]
+    Enigo::LWin           => CGKeyCode( KeyCode::COMMAND                    ),
+    Enigo::Command        => CGKeyCode( KeyCode::COMMAND                    ),
+    Enigo::Meta           => CGKeyCode( KeyCode::COMMAND                    ),
+    Enigo::Super          => CGKeyCode( KeyCode::COMMAND                    ),
+    Enigo::Windows        => CGKeyCode( KeyCode::COMMAND                    ),
+    #[cfg(for_windows)]
+    Enigo::RWin           => CGKeyCode( KeyCode::RIGHT_COMMAND              ),
+    #[cfg(for_macos)]
+    Enigo::RCommand       => CGKeyCode( KeyCode::RIGHT_COMMAND              ),
+    Enigo::LShift         => CGKeyCode( KeyCode::SHIFT                      ),
+    Enigo::Shift          => CGKeyCode( KeyCode::SHIFT                      ),
+    Enigo::RShift         => CGKeyCode( KeyCode::RIGHT_SHIFT                ),
+    Enigo::Backspace      => CGKeyCode( KeyCode::DELETE                     ),
     #[cfg(for_windows)]
     Enigo::Num0           => CGKeyCode( KeyCodeExt::kVK_ANSI_0              ),
     #[cfg(for_windows)]
@@ -26,24 +49,71 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::Num8           => CGKeyCode( KeyCodeExt::kVK_ANSI_8              ),
     #[cfg(for_windows)]
     Enigo::Num9           => CGKeyCode( KeyCodeExt::kVK_ANSI_9              ),
+    Enigo::Return         => CGKeyCode( KeyCode::RETURN                     ),
     #[cfg(for_windows)]
     Enigo::A              => CGKeyCode( KeyCodeExt::kVK_ANSI_A              ),
     #[cfg(for_windows)]
     Enigo::B              => CGKeyCode( KeyCodeExt::kVK_ANSI_B              ),
     #[cfg(for_windows)]
     Enigo::C              => CGKeyCode( KeyCodeExt::kVK_ANSI_C              ),
-    Enigo::CapsLock       => CGKeyCode( KeyCode::CAPS_LOCK                  ),
     #[cfg(for_windows)]
     Enigo::D              => CGKeyCode( KeyCodeExt::kVK_ANSI_D              ),
-    Enigo::Backspace      => CGKeyCode( KeyCode::DELETE                     ),
-    Enigo::Delete         => CGKeyCode( KeyCode::FORWARD_DELETE             ),
-    Enigo::DownArrow      => CGKeyCode( KeyCode::DOWN_ARROW                 ),
     #[cfg(for_windows)]
     Enigo::E              => CGKeyCode( KeyCodeExt::kVK_ANSI_E              ),
-    Enigo::End            => CGKeyCode( KeyCode::END                        ),
-    Enigo::Escape         => CGKeyCode( KeyCode::ESCAPE                     ),
     #[cfg(for_windows)]
     Enigo::F              => CGKeyCode( KeyCodeExt::kVK_ANSI_F              ),
+    #[cfg(for_windows)]
+    Enigo::G              => CGKeyCode( KeyCodeExt::kVK_ANSI_G              ),
+    #[cfg(for_windows)]
+    Enigo::H              => CGKeyCode( KeyCodeExt::kVK_ANSI_H              ),
+    #[cfg(for_windows)]
+    Enigo::I              => CGKeyCode( KeyCodeExt::kVK_ANSI_I              ),
+    #[cfg(for_windows)]
+    Enigo::J              => CGKeyCode( KeyCodeExt::kVK_ANSI_J              ),
+    #[cfg(for_windows)]
+    Enigo::K              => CGKeyCode( KeyCodeExt::kVK_ANSI_K              ),
+    #[cfg(for_windows)]
+    Enigo::L              => CGKeyCode( KeyCodeExt::kVK_ANSI_L              ),
+    #[cfg(for_windows)]
+    Enigo::M              => CGKeyCode( KeyCodeExt::kVK_ANSI_M              ),
+    #[cfg(for_windows)]
+    Enigo::N              => CGKeyCode( KeyCodeExt::kVK_ANSI_N              ),
+    #[cfg(for_windows)]
+    Enigo::O              => CGKeyCode( KeyCodeExt::kVK_ANSI_O              ),
+    #[cfg(for_windows)]
+    Enigo::P              => CGKeyCode( KeyCodeExt::kVK_ANSI_P              ),
+    #[cfg(for_windows)]
+    Enigo::Q              => CGKeyCode( KeyCodeExt::kVK_ANSI_Q              ),
+    #[cfg(for_windows)]
+    Enigo::R              => CGKeyCode( KeyCodeExt::kVK_ANSI_R              ),
+    #[cfg(for_windows)]
+    Enigo::S              => CGKeyCode( KeyCodeExt::kVK_ANSI_S              ),
+    #[cfg(for_windows)]
+    Enigo::T              => CGKeyCode( KeyCodeExt::kVK_ANSI_T              ),
+    #[cfg(for_windows)]
+    Enigo::U              => CGKeyCode( KeyCodeExt::kVK_ANSI_U              ),
+    #[cfg(for_windows)]
+    Enigo::V              => CGKeyCode( KeyCodeExt::kVK_ANSI_V              ),
+    #[cfg(for_windows)]
+    Enigo::W              => CGKeyCode( KeyCodeExt::kVK_ANSI_W              ),
+    #[cfg(for_windows)]
+    Enigo::X              => CGKeyCode( KeyCodeExt::kVK_ANSI_X              ),
+    #[cfg(for_windows)]
+    Enigo::Y              => CGKeyCode( KeyCodeExt::kVK_ANSI_Y              ),
+    #[cfg(for_windows)]
+    Enigo::Z              => CGKeyCode( KeyCodeExt::kVK_ANSI_Z              ),
+    Enigo::Space          => CGKeyCode( KeyCode::SPACE                      ),
+    Enigo::Tab            => CGKeyCode( KeyCode::TAB                        ),
+    Enigo::DownArrow      => CGKeyCode( KeyCode::DOWN_ARROW                 ),
+    Enigo::LeftArrow      => CGKeyCode( KeyCode::LEFT_ARROW                 ),
+    Enigo::RightArrow     => CGKeyCode( KeyCode::RIGHT_ARROW                ),
+    Enigo::UpArrow        => CGKeyCode( KeyCode::UP_ARROW                   ),
+    Enigo::Delete         => CGKeyCode( KeyCode::FORWARD_DELETE             ),
+    Enigo::End            => CGKeyCode( KeyCode::END                        ),
+    Enigo::Escape         => CGKeyCode( KeyCode::ESCAPE                     ),
+    Enigo::Home           => CGKeyCode( KeyCode::HOME                       ),
+    Enigo::PageDown       => CGKeyCode( KeyCode::PAGE_DOWN                  ),
+    Enigo::PageUp         => CGKeyCode( KeyCode::PAGE_UP                    ),
     Enigo::F1             => CGKeyCode( KeyCode::F1                         ),
     Enigo::F10            => CGKeyCode( KeyCode::F10                        ),
     Enigo::F11            => CGKeyCode( KeyCode::F11                        ),
@@ -64,80 +134,8 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     Enigo::F7             => CGKeyCode( KeyCode::F7                         ),
     Enigo::F8             => CGKeyCode( KeyCode::F8                         ),
     Enigo::F9             => CGKeyCode( KeyCode::F9                         ),
-    #[cfg(for_windows)]
-    Enigo::G              => CGKeyCode( KeyCodeExt::kVK_ANSI_G              ),
-    #[cfg(for_windows)]
-    Enigo::H              => CGKeyCode( KeyCodeExt::kVK_ANSI_H              ),
-    Enigo::Help           => CGKeyCode( KeyCode::HELP                       ),
-    Enigo::Home           => CGKeyCode( KeyCode::HOME                       ),
-    #[cfg(for_windows)]
-    Enigo::I              => CGKeyCode( KeyCodeExt::kVK_ANSI_I              ),
-    #[cfg(for_windows)]
-    Enigo::J              => CGKeyCode( KeyCodeExt::kVK_ANSI_J              ),
-    #[cfg(for_windows)]
-    Enigo::K              => CGKeyCode( KeyCodeExt::kVK_ANSI_K              ),
-    #[cfg(for_windows)]
-    Enigo::L              => CGKeyCode( KeyCodeExt::kVK_ANSI_L              ),
-    #[cfg(any(for_windows, for_linux))]
-    Enigo::LMenu          => CGKeyCode( KeyCode::OPTION                     ),
-    Enigo::Alt            => CGKeyCode( KeyCode::OPTION                     ),
-    Enigo::Option         => CGKeyCode( KeyCode::OPTION                     ),
-    Enigo::LeftArrow      => CGKeyCode( KeyCode::LEFT_ARROW                 ),
-    Enigo::Control        => CGKeyCode( KeyCode::CONTROL                    ),
-    Enigo::LControl       => CGKeyCode( KeyCode::CONTROL                    ),
-    #[cfg(for_windows)]
-    Enigo::LWin           => CGKeyCode( KeyCode::COMMAND                    ),
-    Enigo::Command        => CGKeyCode( KeyCode::COMMAND                    ),
-    Enigo::Meta           => CGKeyCode( KeyCode::COMMAND                    ),
-    Enigo::Super          => CGKeyCode( KeyCode::COMMAND                    ),
-    Enigo::Windows        => CGKeyCode( KeyCode::COMMAND                    ),
-    Enigo::LShift         => CGKeyCode( KeyCode::SHIFT                      ),
-    Enigo::Shift          => CGKeyCode( KeyCode::SHIFT                      ),
-    #[cfg(for_windows)]
-    Enigo::M              => CGKeyCode( KeyCodeExt::kVK_ANSI_M              ),
-    #[cfg(for_windows)]
-    Enigo::N              => CGKeyCode( KeyCodeExt::kVK_ANSI_N              ),
-    #[cfg(for_windows)]
-    Enigo::O              => CGKeyCode( KeyCodeExt::kVK_ANSI_O              ),
-    #[cfg(for_windows)]
-    Enigo::P              => CGKeyCode( KeyCodeExt::kVK_ANSI_P              ),
-    Enigo::PageDown       => CGKeyCode( KeyCode::PAGE_DOWN                  ),
-    Enigo::PageUp         => CGKeyCode( KeyCode::PAGE_UP                    ),
-    #[cfg(for_windows)]
-    Enigo::Q              => CGKeyCode( KeyCodeExt::kVK_ANSI_Q              ),
-    #[cfg(for_windows)]
-    Enigo::R              => CGKeyCode( KeyCodeExt::kVK_ANSI_R              ),
-    Enigo::Return         => CGKeyCode( KeyCode::RETURN                     ),
-    #[cfg(for_windows)]
-    Enigo::RMenu          => CGKeyCode( KeyCode::RIGHT_OPTION               ),
     #[cfg(for_macos)]
-    Enigo::ROption        => CGKeyCode( KeyCode::RIGHT_OPTION               ),
-    Enigo::RightArrow     => CGKeyCode( KeyCode::RIGHT_ARROW                ),
-    Enigo::RControl       => CGKeyCode( KeyCode::RIGHT_CONTROL              ),
-    #[cfg(for_windows)]
-    Enigo::RWin           => CGKeyCode( KeyCode::RIGHT_COMMAND              ),
-    #[cfg(for_macos)]
-    Enigo::RCommand       => CGKeyCode( KeyCode::RIGHT_COMMAND              ),
-    Enigo::RShift         => CGKeyCode( KeyCode::RIGHT_SHIFT                ),
-    #[cfg(for_windows)]
-    Enigo::S              => CGKeyCode( KeyCodeExt::kVK_ANSI_S              ),
-    Enigo::Space          => CGKeyCode( KeyCode::SPACE                      ),
-    #[cfg(for_windows)]
-    Enigo::T              => CGKeyCode( KeyCodeExt::kVK_ANSI_T              ),
-    Enigo::Tab            => CGKeyCode( KeyCode::TAB                        ),
-    #[cfg(for_windows)]
-    Enigo::U              => CGKeyCode( KeyCodeExt::kVK_ANSI_U              ),
-    Enigo::UpArrow        => CGKeyCode( KeyCode::UP_ARROW                   ),
-    #[cfg(for_windows)]
-    Enigo::V              => CGKeyCode( KeyCodeExt::kVK_ANSI_V              ),
-    #[cfg(for_windows)]
-    Enigo::W              => CGKeyCode( KeyCodeExt::kVK_ANSI_W              ),
-    #[cfg(for_windows)]
-    Enigo::X              => CGKeyCode( KeyCodeExt::kVK_ANSI_X              ),
-    #[cfg(for_windows)]
-    Enigo::Y              => CGKeyCode( KeyCodeExt::kVK_ANSI_Y              ),
-    #[cfg(for_windows)]
-    Enigo::Z              => CGKeyCode( KeyCodeExt::kVK_ANSI_Z              ),
+    Enigo::Function       => CGKeyCode( KeyCode::FUNCTION                   ),
     #[cfg(for_windows)]
     Enigo::Numpad0        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad0        ),
     #[cfg(for_windows)]
@@ -159,23 +157,25 @@ pub fn enigo_to_cgkeycode(value: Enigo) -> Option<CGKeyCode> {
     #[cfg(for_windows)]
     Enigo::Numpad9        => CGKeyCode( KeyCodeExt::kVK_ANSI_Keypad9        ),
     #[cfg(for_windows)]
-    Enigo::Subtract       => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMinus    ),
-    #[cfg(for_windows)]
-    Enigo::Divide         => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   ),
+    Enigo::Add            => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     ),
     #[cfg(for_windows)]
     Enigo::Decimal        => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDecimal  ),
     #[cfg(for_windows)]
-    Enigo::Add            => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadPlus     ),
+    Enigo::Divide         => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadDivide   ),
+    #[cfg(for_windows)]
+    Enigo::OEMNECEqual    => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   ),
     #[cfg(for_windows)]
     Enigo::Multiply       => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMultiply ),
-    #[cfg(for_macos)]
-    Enigo::Function       => CGKeyCode( KeyCode::FUNCTION                   ),
+    #[cfg(for_windows)]
+    Enigo::Subtract       => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadMinus    ),
+    Enigo::Help           => CGKeyCode( KeyCode::HELP                       ),
+    Enigo::VolumeDown     => CGKeyCode( KeyCode::VOLUME_DOWN                ),
+    Enigo::VolumeMute     => CGKeyCode( KeyCode::MUTE                       ),
+    Enigo::VolumeUp       => CGKeyCode( KeyCode::VOLUME_UP                  ),
     #[cfg(for_macos)]
     Enigo::Launchpad      => CGKeyCode( CGKeyCode(131).0                    ),
     #[cfg(for_macos)]
     Enigo::MissionControl => CGKeyCode( CGKeyCode(160).0                    ),
-    #[cfg(for_windows)]
-    Enigo::OEMNECEqual    => CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   ),
     _ => return None,
   };
   Some(result)

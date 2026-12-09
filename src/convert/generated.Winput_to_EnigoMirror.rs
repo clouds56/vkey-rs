@@ -4,43 +4,42 @@
 pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
   let result = match value {
     #[cfg(for_windows)]
-    Vk::MouseLeft        => Enigo::LButton          ,
-    #[cfg(for_windows)]
-    Vk::MouseRight       => Enigo::RButton          ,
-    #[cfg(for_windows)]
-    Vk::MouseMiddle      => Enigo::MButton          ,
-    #[cfg(for_windows)]
     Vk::MouseX1          => Enigo::XButton1         ,
     #[cfg(for_windows)]
     Vk::MouseX2          => Enigo::XButton2         ,
     #[cfg(for_windows)]
-    Vk::BrowserBack      => Enigo::BrowserBack      ,
+    Vk::MouseLeft        => Enigo::LButton          ,
     #[cfg(for_windows)]
-    Vk::BrowserFavorites => Enigo::BrowserFavorites ,
+    Vk::MouseMiddle      => Enigo::MButton          ,
     #[cfg(for_windows)]
-    Vk::BrowserForward   => Enigo::BrowserForward   ,
-    #[cfg(for_windows)]
-    Vk::BrowserHome      => Enigo::BrowserHome      ,
-    #[cfg(for_windows)]
-    Vk::BrowserRefresh   => Enigo::BrowserRefresh   ,
-    #[cfg(for_windows)]
-    Vk::BrowserSearch    => Enigo::BrowserSearch    ,
-    #[cfg(for_windows)]
-    Vk::BrowserStop      => Enigo::BrowserStop      ,
-    #[cfg(for_windows)]
-    Vk::StartMail        => Enigo::LaunchMail       ,
-    #[cfg(for_windows)]
-    Vk::SelectMedia      => Enigo::LaunchMediaSelect,
-    Vk::VolumeMute       => Enigo::VolumeMute       ,
-    Vk::MediaPlayPause   => Enigo::MediaPlayPause   ,
-    Vk::NextTrack        => Enigo::MediaNextTrack   ,
-    Vk::PrevTrack        => Enigo::MediaPrevTrack   ,
+    Vk::MouseRight       => Enigo::RButton          ,
     #[cfg(any(for_windows, for_linux))]
-    Vk::MediaStop        => Enigo::MediaStop        ,
-    Vk::VolumeDown       => Enigo::VolumeDown       ,
-    Vk::VolumeUp         => Enigo::VolumeUp         ,
+    Vk::LeftMenu         => Enigo::LMenu            ,
+    Vk::Alt              => Enigo::Alt              ,
     #[cfg(for_windows)]
-    Vk::Sleep            => Enigo::Sleep            ,
+    Vk::RightMenu        => Enigo::RMenu            ,
+    Vk::CapsLock         => Enigo::CapsLock         ,
+    Vk::Control          => Enigo::Control          ,
+    Vk::LeftControl      => Enigo::LControl         ,
+    Vk::RightControl     => Enigo::RControl         ,
+    #[cfg(for_windows)]
+    Vk::LeftWin          => Enigo::LWin             ,
+    #[cfg(for_windows)]
+    Vk::RightWin         => Enigo::RWin             ,
+    Vk::LeftShift        => Enigo::LShift           ,
+    Vk::Shift            => Enigo::Shift            ,
+    Vk::RightShift       => Enigo::RShift           ,
+    #[cfg(for_windows)]
+    Vk::Oem3             => Enigo::OEM3             ,
+    #[cfg(for_windows)]
+    Vk::Oem5             => Enigo::OEM5             ,
+    Vk::Backspace        => Enigo::Backspace        ,
+    #[cfg(for_windows)]
+    Vk::Oem4             => Enigo::OEM4             ,
+    #[cfg(for_windows)]
+    Vk::Oem6             => Enigo::OEM6             ,
+    #[cfg(for_windows)]
+    Vk::Comma            => Enigo::OEMComma         ,
     #[cfg(for_windows)]
     Vk::_0               => Enigo::Num0             ,
     #[cfg(for_windows)]
@@ -61,40 +60,89 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::_8               => Enigo::Num8             ,
     #[cfg(for_windows)]
     Vk::_9               => Enigo::Num9             ,
+    Vk::Enter            => Enigo::Return           ,
+    #[cfg(for_windows)]
+    Vk::Plus             => Enigo::OEMPlus          ,
+    #[cfg(for_windows)]
+    Vk::Oem102           => Enigo::OEM102           ,
     #[cfg(for_windows)]
     Vk::A                => Enigo::A                ,
     #[cfg(for_windows)]
-    Vk::Apps             => Enigo::Apps             ,
-    #[cfg(for_windows)]
     Vk::B                => Enigo::B                ,
     #[cfg(for_windows)]
-    Vk::Oem5             => Enigo::OEM5             ,
-    #[cfg(for_windows)]
     Vk::C                => Enigo::C                ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Cancel           => Enigo::Cancel           ,
-    Vk::CapsLock         => Enigo::CapsLock         ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Clear            => Enigo::Clear            ,
-    #[cfg(for_windows)]
-    Vk::Comma            => Enigo::OEMComma         ,
     #[cfg(for_windows)]
     Vk::D                => Enigo::D                ,
     #[cfg(for_windows)]
-    Vk::Minus            => Enigo::OEMMinus         ,
-    Vk::Backspace        => Enigo::Backspace        ,
-    Vk::Delete           => Enigo::Delete           ,
-    Vk::DownArrow        => Enigo::DownArrow        ,
-    #[cfg(for_windows)]
     Vk::E                => Enigo::E                ,
-    Vk::End              => Enigo::End              ,
-    #[cfg(for_windows)]
-    Vk::Plus             => Enigo::OEMPlus          ,
-    Vk::Escape           => Enigo::Escape           ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Execute          => Enigo::Execute          ,
     #[cfg(for_windows)]
     Vk::F                => Enigo::F                ,
+    #[cfg(for_windows)]
+    Vk::G                => Enigo::G                ,
+    #[cfg(for_windows)]
+    Vk::H                => Enigo::H                ,
+    #[cfg(for_windows)]
+    Vk::I                => Enigo::I                ,
+    #[cfg(for_windows)]
+    Vk::J                => Enigo::J                ,
+    #[cfg(for_windows)]
+    Vk::K                => Enigo::K                ,
+    #[cfg(for_windows)]
+    Vk::L                => Enigo::L                ,
+    #[cfg(for_windows)]
+    Vk::M                => Enigo::M                ,
+    #[cfg(for_windows)]
+    Vk::N                => Enigo::N                ,
+    #[cfg(for_windows)]
+    Vk::O                => Enigo::O                ,
+    #[cfg(for_windows)]
+    Vk::P                => Enigo::P                ,
+    #[cfg(for_windows)]
+    Vk::Q                => Enigo::Q                ,
+    #[cfg(for_windows)]
+    Vk::R                => Enigo::R                ,
+    #[cfg(for_windows)]
+    Vk::S                => Enigo::S                ,
+    #[cfg(for_windows)]
+    Vk::T                => Enigo::T                ,
+    #[cfg(for_windows)]
+    Vk::U                => Enigo::U                ,
+    #[cfg(for_windows)]
+    Vk::V                => Enigo::V                ,
+    #[cfg(for_windows)]
+    Vk::W                => Enigo::W                ,
+    #[cfg(for_windows)]
+    Vk::X                => Enigo::X                ,
+    #[cfg(for_windows)]
+    Vk::Y                => Enigo::Y                ,
+    #[cfg(for_windows)]
+    Vk::Z                => Enigo::Z                ,
+    #[cfg(for_windows)]
+    Vk::Minus            => Enigo::OEMMinus         ,
+    #[cfg(for_windows)]
+    Vk::Period           => Enigo::OEMPeriod        ,
+    #[cfg(for_windows)]
+    Vk::Oem7             => Enigo::OEM7             ,
+    #[cfg(for_windows)]
+    Vk::Oem1             => Enigo::OEM1             ,
+    #[cfg(for_windows)]
+    Vk::Oem2             => Enigo::OEM2             ,
+    Vk::Space            => Enigo::Space            ,
+    Vk::Tab              => Enigo::Tab              ,
+    Vk::DownArrow        => Enigo::DownArrow        ,
+    Vk::LeftArrow        => Enigo::LeftArrow        ,
+    Vk::RightArrow       => Enigo::RightArrow       ,
+    Vk::UpArrow          => Enigo::UpArrow          ,
+    Vk::Delete           => Enigo::Delete           ,
+    Vk::End              => Enigo::End              ,
+    Vk::Escape           => Enigo::Escape           ,
+    Vk::Home             => Enigo::Home             ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Insert           => Enigo::Insert           ,
+    Vk::PageDown         => Enigo::PageDown         ,
+    Vk::PageUp           => Enigo::PageUp           ,
+    #[cfg(for_windows)]
+    Vk::Scroll           => Enigo::Scroll           ,
     Vk::F1               => Enigo::F1               ,
     Vk::F10              => Enigo::F10              ,
     Vk::F11              => Enigo::F11              ,
@@ -123,97 +171,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::F7               => Enigo::F7               ,
     Vk::F8               => Enigo::F8               ,
     Vk::F9               => Enigo::F9               ,
-    #[cfg(for_windows)]
-    Vk::Oem2             => Enigo::OEM2             ,
-    #[cfg(for_windows)]
-    Vk::G                => Enigo::G                ,
-    #[cfg(for_windows)]
-    Vk::Oem3             => Enigo::OEM3             ,
-    #[cfg(for_windows)]
-    Vk::H                => Enigo::H                ,
-    Vk::Help             => Enigo::Help             ,
-    Vk::Home             => Enigo::Home             ,
-    #[cfg(for_windows)]
-    Vk::I                => Enigo::I                ,
     #[cfg(any(for_windows, for_linux))]
-    Vk::Insert           => Enigo::Insert           ,
-    #[cfg(for_windows)]
-    Vk::J                => Enigo::J                ,
-    #[cfg(for_windows)]
-    Vk::K                => Enigo::K                ,
-    #[cfg(for_windows)]
-    Vk::L                => Enigo::L                ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::LeftMenu         => Enigo::LMenu            ,
-    Vk::Alt              => Enigo::Alt              ,
-    #[cfg(for_windows)]
-    Vk::Oem7             => Enigo::OEM7             ,
-    Vk::LeftArrow        => Enigo::LeftArrow        ,
-    #[cfg(for_windows)]
-    Vk::Oem4             => Enigo::OEM4             ,
-    Vk::Control          => Enigo::Control          ,
-    Vk::LeftControl      => Enigo::LControl         ,
-    #[cfg(for_windows)]
-    Vk::LeftWin          => Enigo::LWin             ,
-    Vk::LeftShift        => Enigo::LShift           ,
-    Vk::Shift            => Enigo::Shift            ,
-    #[cfg(for_windows)]
-    Vk::M                => Enigo::M                ,
-    #[cfg(for_windows)]
-    Vk::N                => Enigo::N                ,
-    #[cfg(for_windows)]
-    Vk::Oem102           => Enigo::OEM102           ,
-    #[cfg(for_windows)]
-    Vk::O                => Enigo::O                ,
-    #[cfg(for_windows)]
-    Vk::P                => Enigo::P                ,
-    Vk::PageDown         => Enigo::PageDown         ,
-    Vk::PageUp           => Enigo::PageUp           ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Pause            => Enigo::Pause            ,
-    #[cfg(for_windows)]
-    Vk::Period           => Enigo::OEMPeriod        ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::PrintScreen      => Enigo::PrintScr         ,
-    #[cfg(for_windows)]
-    Vk::Q                => Enigo::Q                ,
-    #[cfg(for_windows)]
-    Vk::R                => Enigo::R                ,
-    Vk::Enter            => Enigo::Return           ,
-    #[cfg(for_windows)]
-    Vk::RightMenu        => Enigo::RMenu            ,
-    Vk::RightArrow       => Enigo::RightArrow       ,
-    #[cfg(for_windows)]
-    Vk::Oem6             => Enigo::OEM6             ,
-    Vk::RightControl     => Enigo::RControl         ,
-    #[cfg(for_windows)]
-    Vk::RightWin         => Enigo::RWin             ,
-    Vk::RightShift       => Enigo::RShift           ,
-    #[cfg(for_windows)]
-    Vk::S                => Enigo::S                ,
-    #[cfg(for_windows)]
-    Vk::Scroll           => Enigo::Scroll           ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Select           => Enigo::Select           ,
-    #[cfg(for_windows)]
-    Vk::Oem1             => Enigo::OEM1             ,
-    Vk::Space            => Enigo::Space            ,
-    #[cfg(for_windows)]
-    Vk::T                => Enigo::T                ,
-    Vk::Tab              => Enigo::Tab              ,
-    #[cfg(for_windows)]
-    Vk::U                => Enigo::U                ,
-    Vk::UpArrow          => Enigo::UpArrow          ,
-    #[cfg(for_windows)]
-    Vk::V                => Enigo::V                ,
-    #[cfg(for_windows)]
-    Vk::W                => Enigo::W                ,
-    #[cfg(for_windows)]
-    Vk::X                => Enigo::X                ,
-    #[cfg(for_windows)]
-    Vk::Y                => Enigo::Y                ,
-    #[cfg(for_windows)]
-    Vk::Z                => Enigo::Z                ,
+    Vk::Numlock          => Enigo::Numlock          ,
     #[cfg(for_windows)]
     Vk::Numpad0          => Enigo::Numpad0          ,
     #[cfg(for_windows)]
@@ -235,19 +194,68 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     #[cfg(for_windows)]
     Vk::Numpad9          => Enigo::Numpad9          ,
     #[cfg(for_windows)]
-    Vk::Subtract         => Enigo::Subtract         ,
+    Vk::Add              => Enigo::Add              ,
     #[cfg(for_windows)]
-    Vk::Divide           => Enigo::Divide           ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Numlock          => Enigo::Numlock          ,
+    Vk::Separator        => Enigo::Separator        ,
     #[cfg(for_windows)]
     Vk::Decimal          => Enigo::Decimal          ,
     #[cfg(for_windows)]
-    Vk::Add              => Enigo::Add              ,
+    Vk::Divide           => Enigo::Divide           ,
     #[cfg(for_windows)]
     Vk::Multiply         => Enigo::Multiply         ,
     #[cfg(for_windows)]
+    Vk::Subtract         => Enigo::Subtract         ,
+    #[cfg(for_windows)]
     Vk::Accept           => Enigo::Accept           ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Clear            => Enigo::Clear            ,
+    #[cfg(for_windows)]
+    Vk::Apps             => Enigo::Apps             ,
+    Vk::Help             => Enigo::Help             ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Execute          => Enigo::Execute          ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Print            => Enigo::Print            ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Select           => Enigo::Select           ,
+    Vk::VolumeDown       => Enigo::VolumeDown       ,
+    Vk::VolumeMute       => Enigo::VolumeMute       ,
+    Vk::VolumeUp         => Enigo::VolumeUp         ,
+    Vk::MediaPlayPause   => Enigo::MediaPlayPause   ,
+    #[cfg(for_windows)]
+    Vk::SelectMedia      => Enigo::LaunchMediaSelect,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::MediaStop        => Enigo::MediaStop        ,
+    Vk::NextTrack        => Enigo::MediaNextTrack   ,
+    Vk::PrevTrack        => Enigo::MediaPrevTrack   ,
+    #[cfg(for_windows)]
+    Vk::BrowserBack      => Enigo::BrowserBack      ,
+    #[cfg(for_windows)]
+    Vk::BrowserFavorites => Enigo::BrowserFavorites ,
+    #[cfg(for_windows)]
+    Vk::BrowserForward   => Enigo::BrowserForward   ,
+    #[cfg(for_windows)]
+    Vk::BrowserHome      => Enigo::BrowserHome      ,
+    #[cfg(for_windows)]
+    Vk::BrowserRefresh   => Enigo::BrowserRefresh   ,
+    #[cfg(for_windows)]
+    Vk::BrowserSearch    => Enigo::BrowserSearch    ,
+    #[cfg(for_windows)]
+    Vk::BrowserStop      => Enigo::BrowserStop      ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Cancel           => Enigo::Cancel           ,
+    #[cfg(for_windows)]
+    Vk::StartApp1        => Enigo::LaunchApp1       ,
+    #[cfg(for_windows)]
+    Vk::StartApp2        => Enigo::LaunchApp2       ,
+    #[cfg(for_windows)]
+    Vk::StartMail        => Enigo::LaunchMail       ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::Pause            => Enigo::Pause            ,
+    #[cfg(any(for_windows, for_linux))]
+    Vk::PrintScreen      => Enigo::PrintScr         ,
+    #[cfg(for_windows)]
+    Vk::Sleep            => Enigo::Sleep            ,
     #[cfg(for_windows)]
     Vk::Convert          => Enigo::Convert          ,
     #[cfg(for_windows)]
@@ -266,14 +274,18 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::ModeChange       => Enigo::ModeChange       ,
     #[cfg(for_windows)]
     Vk::NonConvert       => Enigo::NonConvert       ,
-    #[cfg(any(for_windows, for_linux))]
-    Vk::Print            => Enigo::Print            ,
-    #[cfg(for_windows)]
-    Vk::Separator        => Enigo::Separator        ,
-    #[cfg(for_windows)]
-    Vk::StartApp1        => Enigo::LaunchApp1       ,
-    #[cfg(for_windows)]
-    Vk::StartApp2        => Enigo::LaunchApp2       ,
+    #[cfg(all(for_macos, not(any(for_windows))))]
+    Vk::RightMenu        => Enigo::ROption          ,
+    #[cfg(not(any(for_windows)))]
+    Vk::LeftWin          => Enigo::Command          ,
+    #[cfg(all(for_macos, not(any(for_windows))))]
+    Vk::RightWin         => Enigo::RCommand         ,
+    #[cfg(all(for_linux, not(any(for_windows))))]
+    Vk::Scroll           => Enigo::ScrollLock       ,
+    #[cfg(all(for_windows, not(any(any(for_windows, for_linux)))))]
+    Vk::PrintScreen      => Enigo::Snapshot         ,
+    #[cfg(not(any(for_windows, for_macos)))]
+    Vk::RightMenu        => Enigo::Alt              ,
     _ => return None,
   };
   Some(result)
