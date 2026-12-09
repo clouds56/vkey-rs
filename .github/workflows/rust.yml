@@ -24,6 +24,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: Check conversion table
+      if: matrix.os == 'ubuntu-latest' && matrix.features == ''
+      run: |
+        python3 scripts/check_convert_csv.py
+        python3 -m unittest discover -s scripts -p test_check_convert_csv.py
     - name: Build
       run: cargo build --verbose ${{ matrix.features }}
     - name: Run tests

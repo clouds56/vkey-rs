@@ -347,6 +347,8 @@ pub fn enigo_to_virtual_key(value: Enigo) -> Option<VIRTUAL_KEY> {
     Enigo::Hangul                       => keys::VK_HANGUL                         ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Hanja                        => keys::VK_HANJA                          ,
+    #[cfg(target_os = "linux")]
+    Enigo::ScriptSwitch                 => keys::VK_MODECHANGE                     ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::ModeChange                   => keys::VK_MODECHANGE                     ,
     #[cfg(target_os = "windows")]

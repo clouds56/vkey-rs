@@ -289,6 +289,8 @@ pub fn enigo_to_vk(value: Enigo) -> Option<Vk> {
     Enigo::Hangul            => Vk::Kana            ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Hanja             => Vk::Kanji           ,
+    #[cfg(target_os = "linux")]
+    Enigo::ScriptSwitch      => Vk::ModeChange      ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::ModeChange        => Vk::ModeChange      ,
     #[cfg(target_os = "windows")]

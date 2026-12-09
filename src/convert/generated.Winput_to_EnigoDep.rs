@@ -284,6 +284,8 @@ pub fn vk_to_enigo(value: Vk) -> Option<Enigo> {
     Vk::Scroll           => Enigo::ScrollLock       ,
     #[cfg(all(target_os = "windows", not(any(any(target_os = "windows", target_os = "linux")))))]
     Vk::PrintScreen      => Enigo::Snapshot         ,
+    #[cfg(all(target_os = "linux", not(any(any(target_os = "windows", target_os = "linux")))))]
+    Vk::ModeChange       => Enigo::ScriptSwitch     ,
     #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     Vk::RightMenu        => Enigo::Alt              ,
     _ => return None,

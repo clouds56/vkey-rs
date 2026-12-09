@@ -75,8 +75,11 @@ def check_table(source: TextIO) -> list[str]:
   for key, rows in groups.items():
     inherited = {}
     numbers = {}
+    numeric_columns_with_values = set()
     for column in columns:
       if column in NUMERIC_COLUMNS:
+        if any(row.cells[column] for row in rows):
+          numeric_columns_with_values.add(column)
         for row in rows:
           value = row.cells[column]
           if value:
@@ -84,6 +87,14 @@ def check_table(source: TextIO) -> list[str]:
               numbers[row.line, column] = parse_number(value)
             except ValueError:
               errors.append(f"line {row.line}: {key} {column} needs an explicit numeric value, got {value!r}")
+          elif column in numeric_columns_with_values:
+            errors.append(f"line {row.line}: {key} needs an explicit {column}")
+        continue
+      if column not in SOURCE_CODES:
+        for row in rows:
+          value = row.cells[column]
+          if value == "-" or "*" in value:
+            errors.append(f"line {row.line}: {key} {column} does not support '-' or '*'")
         continue
       literal_rows = [row for row in rows if is_literal(row.cells[column])]
       placeholder_rows = [row for row in rows if row.cells[column].startswith(PLACEHOLDERS)]
@@ -93,14 +104,20 @@ def check_table(source: TextIO) -> list[str]:
           errors.append(
             f"line {row.line}: {key} {column} has {row.cells[column]} alongside a value on line {literal_rows[0].line}"
           )
+      donor = None
       if len(values) == 1 and not placeholder_rows:
         inherited[column] = next(iter(values))
+        donor = next((row for row in literal_rows if not row.cells[column].endswith("*")), literal_rows[0])
       for row in rows:
         value = row.cells[column]
+        if donor is not None and row is not donor and value != "-":
+          errors.append(f"line {row.line}: {key} {column} must use '-' for the value on line {donor.line}")
+        if len(values) > 1 and not value:
+          errors.append(f"line {row.line}: {key} {column} has multiple values in the group and needs a literal on each row")
         if value == "-" and column not in inherited:
           errors.append(f"line {row.line}: {key} {column} requires one literal value to use '-'")
         if "*" in value and (
-          column not in SOURCE_CODES or value.count("*") != 1 or not value.endswith("*") or not is_literal(value[:-1])
+          value.count("*") != 1 or not value.endswith("*") or not is_literal(value[:-1])
         ):
           errors.append(f"line {row.line}: {key} {column} has an invalid '*' marker in {value!r}")
 
@@ -113,7 +130,7 @@ def check_table(source: TextIO) -> list[str]:
         )
         for column in columns
       }
-      signature = tuple(resolved.values())
+      signature = tuple(numbers.get((row.line, column), value) for column, value in resolved.items())
       if signature in duplicates:
         errors.append(f"line {row.line}: duplicate row for {key}, first on line {duplicates[signature]}")
       else:
@@ -124,7 +141,7 @@ def check_table(source: TextIO) -> list[str]:
           continue
         literal = resolved[column]
         code = numbers.get((row.line, numeric_column)) if numeric_column else None
-        if numeric_column in resolved and not resolved[numeric_column]:
+        if numeric_column in resolved and numeric_column not in numeric_columns_with_values:
           errors.append(f"line {row.line}: {key} {column} {literal} needs an explicit {numeric_column}")
         if code is not None:
           previous_code, previous_line = known_codes.setdefault((column, literal), (code, row.line))
@@ -143,10 +160,9 @@ def check_table(source: TextIO) -> list[str]:
         first_line = group_primaries.setdefault((column, literal), row.line)
         if code is not None:
           first_line = min(first_line, group_primaries.setdefault((column, code), row.line))
-        if first_line != row.line:
+        if first_line != row.line and column not in inherited:
           errors.append(
-            f"line {row.line}: {key} {column} repeats a primary code from line {first_line}. "
-            "Use '-' or '*' to mark the secondary row."
+            f"line {row.line}: {key} {column} repeats a primary code from line {first_line}. Use '*' when spellings differ."
           )
 
   for line, key, column, literal, code in secondary:

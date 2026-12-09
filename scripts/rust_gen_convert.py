@@ -134,14 +134,18 @@ def parse_rs_const(code: str, line_starts: str = "const ", line_contains: str = 
       result.append((key, value))
   return result
 
+def resolved_code(column: str) -> pl.Expr:
+  value = pl.col(column).str.strip_chars_end("*")
+  donor = value.filter(value != "-").first().over("key")
+  return pl.when(value == "-").then(donor).otherwise(value).alias(column)
+
 def df_check_key_map(df: pl.DataFrame, df_map: pl.DataFrame):
   col_key = df_map.columns[0]
   col_value = df_map.columns[1]
   col_key_right = f"{col_key}_right"
   col_value_right = f"{col_value}_right"
-  mismatched_keys = df.with_columns(
-    pl.col(col_key).str.strip_chars('*').alias("_key"),
-  ).join(df_map, left_on="_key", right_on=col_key, how="right", nulls_equal=True).select([col_key, col_value, col_key_right, col_value_right]).filter(pl.col(col_value).eq_missing(pl.col(col_value_right)).not_())
+  resolved = df.with_columns(resolved_code(col_key).alias("_key"), resolved_code(col_value))
+  mismatched_keys = resolved.join(df_map, left_on="_key", right_on=col_key, how="right", nulls_equal=True).select([col_key, col_value, col_key_right, col_value_right]).filter(pl.col(col_value).eq_missing(pl.col(col_value_right)).not_())
   if not mismatched_keys.is_empty():
     print(f"Mismatch found in {col_key} => {col_value} mapping:")
     print(mismatched_keys)
@@ -439,7 +443,7 @@ def check_numeric_cache(df: pl.DataFrame, cdef: CodeDef):
     # The lookup can also omit an E0 prefix supplied by a keyboard event.
     df = df.filter(~pl.col("vk").str.ends_with('*').fill_null(False))
   fields = [cdef.col_key, cdef.col_value]
-  for key, value in df_as_null(df.select(fields)).drop_nulls().iter_rows():
+  for key, value in df_as_null(df.with_columns(resolved_code(cdef.col_key)).select(fields)).drop_nulls().iter_rows():
     expected = cached.get(key.rstrip('*'))
     if expected and int(value, 0) not in expected:
       reference = ", ".join(f"{code:#x}" for code in sorted(expected))

@@ -268,11 +268,15 @@ pub fn enigo_to_keysym(value: Enigo) -> Option<Keysym> {
     #[cfg(any(for_windows, for_linux))]
     Enigo::PrintScr          => Keysym::Print                ,
     #[cfg(for_windows)]
+    Enigo::Snapshot          => Keysym::Print                ,
+    #[cfg(for_windows)]
     Enigo::Sleep             => Keysym::XF86_Sleep           ,
     #[cfg(for_linux)]
     Enigo::SysReq            => Keysym::Sys_Req              ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Kanji             => Keysym::Kanji                ,
+    #[cfg(for_windows)]
+    Enigo::Hangeul           => Keysym::Hangul               ,
     #[cfg(any(for_windows, for_linux))]
     Enigo::Hangul            => Keysym::Hangul               ,
     #[cfg(any(for_windows, for_linux))]

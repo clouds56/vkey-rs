@@ -27,6 +27,14 @@ class ConversionGroups(TestCase):
     )
     self.assertIn("line 4: LeftAlt xkeysym::Keysym requires one literal value to use '-'", errors)
 
+  def test_mixed_literals_reject_missing_values(self):
+    errors = self.check(
+      "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
+      "LeftAlt,Keysym::Menu,0xFF67,Enigo::LMenu,\n"
+      "LeftAlt,,,Enigo::Option,\n"
+    )
+    self.assertIn("line 4: LeftAlt xkeysym::Keysym has multiple values in the group", errors)
+
   def test_placeholder_conflicts_with_a_literal(self):
     self.assertIn("todo!(Keysym) alongside a value", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
@@ -36,7 +44,7 @@ class ConversionGroups(TestCase):
   def test_duplicate_after_inheritance(self):
     self.assertIn("duplicate row for LeftAlt", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
-      "LeftAlt,-,0xFFE9,Enigo::Alt,\n"
+      "LeftAlt,-,65513,-,\n"
     ))
 
   def test_split_group(self):
@@ -51,6 +59,23 @@ class ConversionGroups(TestCase):
       "LeftAlt,Keysym::Alt_L*,0xFFE9,Enigo::Alt,\n"
     ))
 
+  def test_group_with_a_shared_starred_literal_uses_inheritance(self):
+    rows = (
+      "Alt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
+      "LeftAlt,Keysym::Alt_L*,0xFFE9,Enigo::LMenu,\n"
+      "LeftAlt,{},0xFFE9,Enigo::Option,\n"
+    )
+    self.assertIn("must use '-' for the value on line 3", self.check(rows.format("Keysym::Alt_L*")))
+    self.assertEqual(self.check(rows.format("-")), "")
+
+  def test_group_with_a_shared_literal_rejects_blanks_and_repeats(self):
+    for value in ("", "Keysym::Alt_L", "Keysym::Alt_L*"):
+      with self.subTest(value=value):
+        self.assertIn("must use '-' for the value on line 2", self.check(
+          "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
+          f"LeftAlt,{value},0xFFE9,Enigo::Option,\n"
+        ))
+
   def test_star_cannot_mark_inheritance(self):
     self.assertIn("invalid '*' marker in '-*'", self.check(
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
@@ -59,8 +84,8 @@ class ConversionGroups(TestCase):
 
   def test_repeated_primary(self):
     self.assertIn("repeats a primary code", self.check(
-      "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
-      "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Option,\n"
+      "ModeChange,Keysym::script_switch,0xFF7E,Enigo::ScriptSwitch,\n"
+      "ModeChange,Keysym::Mode_switch,0xFF7E,Enigo::ModeChange,\n"
     ))
 
   def test_conflicting_numbers_for_one_symbol(self):
@@ -82,3 +107,11 @@ class ConversionGroups(TestCase):
       "LeftAlt,Keysym::Alt_L,0xFFE9,Enigo::Alt,\n"
       "LeftAlt,-,,Enigo::Option,\n"
     ))
+
+  def test_shared_scan_code_must_be_explicit(self):
+    errors = check_table(StringIO(
+      ";key,make1code,enigo::Key,\n"
+      "LeftAlt,0x38,Enigo::Alt,\n"
+      "LeftAlt,,Enigo::Option,\n"
+    ))
+    self.assertEqual(errors, ["line 3: LeftAlt needs an explicit make1code"])
