@@ -106,6 +106,9 @@ pub fn cgkeycode_to_u16(value: &CGKeyCode) -> u16 {
     assert!((&{CGKeyCode( KeyCode::FUNCTION                   )}).0 == 0x3F);
     assert!((&{CGKeyCode( CGKeyCode(131).0                    )}).0 == 0x83);
     assert!((&{CGKeyCode( CGKeyCode(160).0                    )}).0 == 0xA0);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   )}).0 == 0x51);
+    assert!((&{CGKeyCode( CGKeyCode(0x5D).0                   )}).0 == 0x5D);
+    assert!((&{CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEnter    )}).0 == 0x4C);
   }
   value.0
 }
@@ -219,6 +222,9 @@ impl crate::numeric::AsCode<CGKeyCode> for crate::numeric::Coder {
       0x3F => Some(CGKeyCode( KeyCode::FUNCTION                   )),
       0x83 => Some(CGKeyCode( CGKeyCode(131).0                    )),
       0xA0 => Some(CGKeyCode( CGKeyCode(160).0                    )),
+      0x51 => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEquals   )),
+      0x5D => Some(CGKeyCode( CGKeyCode(0x5D).0                   )),
+      0x4C => Some(CGKeyCode( KeyCodeExt::kVK_ANSI_KeypadEnter    )),
       _ => None,
     }
   }

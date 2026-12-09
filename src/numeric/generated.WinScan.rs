@@ -171,6 +171,9 @@ pub fn make1code_to_u32(value: &Make1Code) -> u32 {
     assert!((&{Make1Code( 0x62   )}).0 == 0x62);
     assert!((&{Make1Code( 0xE06B )}).0 == 0xE06B);
     assert!((&{Make1Code( 0xE021 )}).0 == 0xE021);
+    assert!((&{Make1Code( 0x7D   )}).0 == 0x7D);
+    assert!((&{Make1Code( 0xE01C )}).0 == 0xE01C);
+    assert!((&{Make1Code( 0xE063 )}).0 == 0xE063);
   }
   value.0
 }
@@ -322,6 +325,9 @@ impl crate::numeric::AsCode<Make1Code> for crate::numeric::Coder {
       0x5A => Some(Make1Code( 0x5A   )),
       0xE06B => Some(Make1Code( 0xE06B )),
       0xE021 => Some(Make1Code( 0xE021 )),
+      0x7D => Some(Make1Code( 0x7D   )),
+      0xE01C => Some(Make1Code( 0xE01C )),
+      0xE063 => Some(Make1Code( 0xE063 )),
       _ => None,
     }
   }

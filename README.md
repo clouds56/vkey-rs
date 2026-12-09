@@ -35,5 +35,23 @@ let physical: PhysicalKey = BevyKeyCode::KeyW.convert_key().unwrap();
 assert_eq!(physical.convert_key::<BevyKeyCode>(), Some(BevyKeyCode::KeyW));
 ```
 
+### Maintaining the conversion table
+
+Reuse an existing row when its platform codes identify the same key. Match by HID usage or a verified platform scan code where possible. Enigo variants can describe a logical key, so compare their platform mappings before using a matching name. A cell ending in `*` can be a conversion destination and is skipped as a source.
+
+Regenerate the Rust files with `cargo check --no-default-features --features generating_convert`. The numeric caches used by `scripts/rust_gen_convert.py` are reference snapshots. Windows scan codes in that cache come from virtual-key lookups, which can collapse physical distinctions.
+
+| Keys | Row choice |
+| --- | --- |
+| `AltLeft` and `ContextMenu` | Left Alt uses the row with `Alt_L`. Enigo's Linux `LMenu` sends `Menu`, the context-menu keysym. |
+| `Enter` and `NumpadEnter` | Windows shares `VK_RETURN`. The keypad uses scan `E01C`, HID `07:58`, and `KP_Enter`. The shared virtual key keeps main Enter as its canonical mapping. |
+| `NumpadClear`, `NumLock`, and `NumpadMultiply` | Keypad `C`/`AC` uses `07:D8`, and keyboard keypad multiply uses `07:55`. The Apple keypad key labelled Clear uses `NumLock`. The phone `NumpadStar` and `NumpadHash` use Telephony usages `0B:BA` and `0B:BB`. |
+| `Lang1`–`Lang5` | The Korean layout matches Enigo `Hangul` and `Hanja` for `Lang1` and `Lang2`. The Japanese `Lang3`–`Lang5` have their own HID usages. The Windows `0076` scan already denotes `F24`. |
+| `MediaSelect` | The button uses `0C:0183` and scan `E06D`. `0C:0087` identifies the Media Selection collection. |
+| `Copy`, `Cut`, `Paste`, and `Props` | These are dedicated editing keys. Enigo's OEM Copy command and Windows `VK_CRSEL` are separate table entries. |
+| `F25`–`F35` | XKB defines keysyms and the Winit and Bevy enums have these names. USB Keyboard/Keypad assigns function-key usages through `F24`, so these rows use `na!(HUT)`. |
+
+The legacy `Super`, `Hyper`, `Turbo`, `Resume`, and `Suspend` cases, and the separately named `Hiragana` and `Katakana` cases, have Winit/Bevy entries. Give them other platform codes only when an implementation identifies those variants separately. [W3C physical key definitions](https://www.w3.org/TR/uievents-code/) · [USB HID usages](https://usb.org/hid) · [Windows scan codes](https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input)
+
 # Limitations
 we would also like to add conversion between "mirror" types and "dep" types.

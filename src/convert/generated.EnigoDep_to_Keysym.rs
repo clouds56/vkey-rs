@@ -247,6 +247,8 @@ pub fn enigo_to_keysym(value: Enigo) -> Option<Keysym> {
     Enigo::Begin             => Keysym::Begin                ,
     #[cfg(target_os = "linux")]
     Enigo::Break             => Keysym::Break                ,
+    #[cfg(target_os = "macos")]
+    Enigo::Eject             => Keysym::XF86_Eject           ,
     #[cfg(target_os = "linux")]
     Enigo::Find              => Keysym::Find                 ,
     #[cfg(target_os = "linux")]
@@ -263,6 +265,8 @@ pub fn enigo_to_keysym(value: Enigo) -> Option<Keysym> {
     Enigo::SysReq            => Keysym::Sys_Req              ,
     #[cfg(target_os = "linux")]
     Enigo::Undo              => Keysym::Undo                 ,
+    #[cfg(target_os = "windows")]
+    Enigo::OEMNECEqual       => Keysym::KP_Equal             ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     Enigo::Hangul            => Keysym::Hangul               ,
     #[cfg(any(target_os = "windows", target_os = "linux"))]

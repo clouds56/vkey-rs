@@ -144,6 +144,7 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::F35                  }).raw() == 0xFFE0);
     assert!((&{Keysym::Begin                }).raw() == 0xFF58);
     assert!((&{Keysym::Break                }).raw() == 0xFF6B);
+    assert!((&{Keysym::XF86_Eject           }).raw() == 0x1008FF2C);
     assert!((&{Keysym::Find                 }).raw() == 0xFF68);
     assert!((&{Keysym::Linefeed             }).raw() == 0xFF0A);
     assert!((&{Keysym::XF86_AudioMicMute    }).raw() == 0x1008FFB2);
@@ -152,6 +153,7 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::Shift_Lock           }).raw() == 0xFFE6);
     assert!((&{Keysym::Sys_Req              }).raw() == 0xFF15);
     assert!((&{Keysym::Undo                 }).raw() == 0xFF65);
+    assert!((&{Keysym::KP_Equal             }).raw() == 0xFFBD);
     assert!((&{Keysym::Hangul               }).raw() == 0xFF31);
     assert!((&{Keysym::Kanji                }).raw() == 0xFF21);
     assert!((&{Keysym::Hangul_Hanja         }).raw() == 0xFF34);
@@ -159,6 +161,11 @@ pub fn keysym_to_u32(value: &Keysym) -> u32 {
     assert!((&{Keysym::Print                }).raw() == 0xFF61);
     assert!((&{Keysym::XF86_Launch1         }).raw() == 0x1008FF41);
     assert!((&{Keysym::XF86_Launch2         }).raw() == 0x1008FF42);
+    assert!((&{Keysym::KP_Enter             }).raw() == 0xFF8D);
+    assert!((&{Keysym::XF86_WakeUp          }).raw() == 0x1008FF2B);
+    assert!((&{Keysym::XF86_Copy            }).raw() == 0x1008FF57);
+    assert!((&{Keysym::XF86_Cut             }).raw() == 0x1008FF58);
+    assert!((&{Keysym::XF86_Paste           }).raw() == 0x1008FF6D);
   }
   value.raw()
 }
@@ -310,6 +317,7 @@ impl crate::numeric::AsCode<Keysym> for crate::numeric::Coder {
       0xFFE0 => Some(Keysym::F35                  ),
       0xFF58 => Some(Keysym::Begin                ),
       0xFF6B => Some(Keysym::Break                ),
+      0x1008FF2C => Some(Keysym::XF86_Eject           ),
       0xFF68 => Some(Keysym::Find                 ),
       0xFF0A => Some(Keysym::Linefeed             ),
       0x1008FFB2 => Some(Keysym::XF86_AudioMicMute    ),
@@ -318,12 +326,18 @@ impl crate::numeric::AsCode<Keysym> for crate::numeric::Coder {
       0xFFE6 => Some(Keysym::Shift_Lock           ),
       0xFF15 => Some(Keysym::Sys_Req              ),
       0xFF65 => Some(Keysym::Undo                 ),
+      0xFFBD => Some(Keysym::KP_Equal             ),
       0xFF31 => Some(Keysym::Hangul               ),
       0xFF21 => Some(Keysym::Kanji                ),
       0xFF34 => Some(Keysym::Hangul_Hanja         ),
       0xFF7E => Some(Keysym::Mode_switch          ),
       0x1008FF41 => Some(Keysym::XF86_Launch1         ),
       0x1008FF42 => Some(Keysym::XF86_Launch2         ),
+      0xFF8D => Some(Keysym::KP_Enter             ),
+      0x1008FF2B => Some(Keysym::XF86_WakeUp          ),
+      0x1008FF57 => Some(Keysym::XF86_Copy            ),
+      0x1008FF58 => Some(Keysym::XF86_Cut             ),
+      0x1008FF6D => Some(Keysym::XF86_Paste           ),
       _ => None,
     }
   }
