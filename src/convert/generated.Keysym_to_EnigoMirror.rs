@@ -277,6 +277,7 @@ pub fn keysym_to_enigo(value: Keysym) -> Option<Enigo> {
     Keysym::Mode_switch           => Enigo::ModeChange       ,
     #[cfg(not(any(for_windows, for_macos)))]
     Keysym::Alt_R                 => Enigo::Alt              ,
+    Keysym::KP_Enter              => Enigo::Return           ,
     _ => return None,
   };
   Some(result)

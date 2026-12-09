@@ -16,6 +16,33 @@ fn keypad_enter_preserves_the_main_enter_virtual_key_mapping() {
 }
 
 #[test]
+fn keypad_backspace_falls_back_to_the_windows_backspace_key() {
+  let keypad = KeyboardKeypad::KeypadBackspace.usage();
+  let main = KeyboardKeypad::KeyboardDelete.usage();
+  assert_eq!(keypad.convert_key::<Vk>(), Some(Vk::Backspace));
+  assert_eq!(Vk::Backspace.convert_key::<Usage>(), Some(main));
+}
+
+#[test]
+fn control_and_shift_use_left_for_unsided_codes() {
+  for (generic, left, right, left_usage, right_usage) in [
+    (
+      Vk::Control, Vk::LeftControl, Vk::RightControl,
+      KeyboardKeypad::KeyboardLeftControl, KeyboardKeypad::KeyboardRightControl,
+    ),
+    (
+      Vk::Shift, Vk::LeftShift, Vk::RightShift,
+      KeyboardKeypad::KeyboardLeftShift, KeyboardKeypad::KeyboardRightShift,
+    ),
+  ] {
+    assert_eq!(generic.convert_key::<Usage>(), Some(left_usage.usage()));
+    assert_eq!(left.convert_key::<Usage>(), Some(left_usage.usage()));
+    assert_eq!(right.convert_key::<Usage>(), Some(right_usage.usage()));
+    assert_eq!(right_usage.usage().convert_key::<Vk>(), Some(right));
+  }
+}
+
+#[test]
 fn media_select_uses_the_consumer_control_selector() {
   let selector = Consumer::ALConsumerControlConfiguration.usage();
 

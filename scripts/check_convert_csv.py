@@ -73,6 +73,14 @@ def check_table(source: TextIO) -> list[str]:
   secondary = []
   known_codes = {}
   for key, rows in groups.items():
+    fallback_rows = [row for row in rows if row.cells.get("fallback")]
+    for row in fallback_rows:
+      target = row.cells["fallback"]
+      if target == key or target not in groups:
+        errors.append(f"line {row.line}: {key} has invalid fallback {target!r}")
+    for row in fallback_rows[1:]:
+      errors.append(f"line {row.line}: {key} already has a fallback on line {fallback_rows[0].line}")
+
     inherited = {}
     numbers = {}
     numeric_columns_with_values = set()

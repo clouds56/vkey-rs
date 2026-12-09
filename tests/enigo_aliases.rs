@@ -3,7 +3,7 @@
 use vkey::{
   ConvertExt,
   deps::xkeysym::Keysym,
-  mirror::{enigo::Key, macos::KeyCode, macos_ext::CGKeyCode},
+  mirror::{enigo::Key, macos::KeyCode, macos_ext::{CGKeyCode, KeyCodeExt}},
 };
 
 #[test]
@@ -43,6 +43,14 @@ fn shared_keysyms_use_explicit_enigo_priorities() {
   assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ScriptSwitch));
   #[cfg(all(feature = "target_windows", not(feature = "target_linux")))]
   assert_eq!(Keysym::Mode_switch.convert_key::<Key>(), Some(Key::ModeChange));
+}
+
+#[test]
+fn keypad_enter_uses_the_unsided_enigo_return() {
+  assert_eq!(Keysym::KP_Enter.convert_key::<Key>(), Some(Key::Return));
+  assert_eq!(CGKeyCode::from(KeyCodeExt::kVK_ANSI_KeypadEnter).convert_key::<Key>(), Some(Key::Return));
+  assert_eq!(Key::Return.convert_key::<Keysym>(), Some(Keysym::Return));
+  assert_eq!(Key::Return.convert_key::<CGKeyCode>(), Some(CGKeyCode::new(KeyCode::RETURN)));
 }
 
 #[cfg(feature = "target_windows")]

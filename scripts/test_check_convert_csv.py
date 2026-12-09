@@ -69,6 +69,26 @@ class ConversionGroups(TestCase):
       "LeftAlt,-,0xFFE9,Enigo::Option,\n"
     ))
 
+  def test_fallback_must_name_another_group_once(self):
+    errors = check_table(StringIO(
+      ";key,enigo::Key,fallback,\n"
+      "AltLeft,Enigo::Alt,Alt,\n"
+      "AltLeft,Enigo::Option,Missing,\n"
+      "Alt,Enigo::LMenu,Alt,\n"
+    ))
+    self.assertEqual(errors, [
+      "line 3: AltLeft has invalid fallback 'Missing'",
+      "line 3: AltLeft already has a fallback on line 2",
+      "line 4: Alt has invalid fallback 'Alt'",
+    ])
+
+  def test_reciprocal_fallbacks_are_valid(self):
+    self.assertEqual(check_table(StringIO(
+      ";key,enigo::Key,fallback,\n"
+      "Alt,Enigo::Alt,AltLeft,\n"
+      "AltLeft,Enigo::LMenu,Alt,\n"
+    )), [])
+
   def test_star_without_primary(self):
     self.assertIn("Keysym::Alt_L* has no unstarred code", self.check(
       "LeftAlt,Keysym::Alt_L*,0xFFE9,Enigo::Alt,\n"
